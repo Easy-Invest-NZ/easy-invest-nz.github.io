@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Easy Invest report builder</title>
+<meta name="claude:search" content="An interactive share valuation calculator where you enter your own forecast for a company: revenue, profit margin, share buybacks or dilution, exit P/E and dividend. It instantly shows the implied value, yearly return, a rating, a buying-price ladder, reality checks and a sensitivity grid. Clean white page with a yellow key-figure panel. Also known as a DIY stock valuation model, a what-if return calculator or an investment thesis builder.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#5b6470,#9aa4b0);--line:light-dark(#e3e7ec,#2a3139);--panel:light-dark(#f4f6f8,#171d23);--yel:#ffd84a;--yink:#101418;--good:light-dark(#11733c,#5fd08f);--warn:light-dark(#9a5b00,#f2b44b);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 8px;font-weight:800}
+h2{font-size:20px;margin:0 0 12px}
+p{margin:0 0 10px}
+.mute{color:var(--mute)}
+.scroll{overflow-x:auto}
+button{font:600 15px Manrope,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
+.note{font-size:14px;color:var(--mute);max-width:70ch}
+</style>
+<header class="band" style="padding-bottom:12px">
+ <div class="wrap top">
+  <div>
+   <p style="margin:0 0 10px"><a href="./" style="color:inherit;font-weight:700">← Easy Invest NZ</a></p>
+   <h1>Easy Invest report builder</h1>
+   <p class="note">Put in your own forecast and see what it means for the share price you're paying. Built on your assumptions, not Easy Invest's. A tool for testing your own view, not advice.</p>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+   <button id="copy" class="pri">Copy summary</button>
+   <button id="reset">Load sample</button>
+  </div>
+ </div>
+</header>
+
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,3vw,40px)}
+@media(max-width:880px){.grid{grid-template-columns:minmax(0,1fr)}}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:16px 0 8px}
+legend{font-weight:700;font-size:17px;padding:0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 14px;margin-top:10px}
+label{display:block;font-size:14px;color:var(--mute);font-weight:600}
+input,select{display:block;width:100%;font:500 16px Manrope,sans-serif;min-height:44px;padding:8px 10px;margin-top:4px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.hint{font-size:13px;color:var(--mute);margin-top:4px}
+.seg{display:flex;gap:6px;margin-top:6px}.seg button{flex:1;min-height:40px;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.helper{background:var(--panel);border-radius:12px;padding:12px;margin-top:12px;font-size:14px}
+.saved{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.saved span{display:inline-flex;align-items:center;gap:4px;background:var(--panel);border-radius:999px;padding:4px 6px 4px 12px;font-size:14px}
+.saved button{min-height:32px;padding:0 10px;font-size:13px;border-radius:999px}
+</style>
+<main class="band" style="padding-top:8px">
+ <div class="wrap grid">
+  <form id="f" autocomplete="off">
+   <fieldset style="border-top:0;padding-top:0"><legend>Step 1: get today's numbers from Claude</legend>
+    <div id="aiBox" hidden style="margin-bottom:12px"><label for="aiq">Company or ticker</label><div style="display:flex;gap:8px;margin-top:4px"><input id="aiq" placeholder="e.g. AMD" style="margin:0"><button type="button" id="aiGo" class="pri">Fill in with Claude</button></div><p class="hint" id="aimsg" style="margin:6px 0 0">Claude looks up today's figures and fills in a starting forecast. Uses your own Claude allowance.</p><p class="hint" id="aisrc" style="margin:4px 0 0"></p></div>
+    <p class="hint" id="aiOff">Signed in to Claude? <a href="https://claude.ai/artifact/WZhUronnKRdvxad5ycwP6s">Open the Claude version</a> to fill it in automatically with one tap.</p>
+    <p class="hint">In a chat with Claude (with the Easy Invest skill), type <b>builder numbers for</b> and the company, for example <b>builder numbers for AMD</b>. Claude replies with one line starting <b>EI1;</b>. Copy that whole line, paste it here and tap Fill in. Then change the forecast to your own view.</p>
+    <button type="button" id="askCopy" style="margin-bottom:8px">Copy "builder numbers for" to paste into Claude</button>
+    <div style="display:flex;gap:8px"><input id="paste" placeholder="EI1;name=…;price=…" aria-label="Builder numbers from Claude"><button type="button" id="fillIt">Fill in</button></div>
+    <p class="hint" id="pmsg"></p>
+   </fieldset>
+   <fieldset><legend>Company and price</legend>
+    <div class="row">
+     <div><label for="name">Company or ticker</label><input id="name" value="Sample Co"></div>
+     <div><label for="cur">Currency</label><select id="cur"><option>US$</option><option>NZ$</option><option>A$</option></select></div>
+     <div><label for="price">Share price today</label><input id="price" type="number" step="any" inputmode="decimal" value="78"></div>
+     <div><label for="shares">Shares on issue now (millions)</label><input id="shares" type="number" step="any" inputmode="decimal" value="1000"></div>
+    </div>
+   </fieldset>
+   <fieldset><legend>Where the business is now</legend>
+    <div class="row">
+     <div><label for="rev0">Latest yearly revenue (millions)</label><input id="rev0" type="number" step="any" inputmode="decimal" value="20000"></div>
+     <div><label for="ni0">Latest yearly net income (millions)</label><input id="ni0" type="number" step="any" inputmode="decimal" value="3000"></div>
+     <div><label for="y0">Which year is that?</label><input id="y0" type="number" step="1" inputmode="numeric" value="2026"></div>
+     <div><label for="H">Forecast year</label><input id="H" type="number" step="1" inputmode="numeric" value="2029"></div>
+    </div>
+   </fieldset>
+   <fieldset><legend>Your forecast for the forecast year</legend>
+    <label style="margin-top:6px">Revenue, as</label>
+    <div class="seg" role="group" aria-label="Revenue input"><button type="button" id="mG" aria-pressed="true">Growth a year</button><button type="button" id="mR" aria-pressed="false">A dollar figure</button></div>
+    <div class="row">
+     <div id="gBox"><label for="g">Revenue growth a year (%)</label><input id="g" type="number" step="any" inputmode="decimal" value="12"></div>
+     <div id="rBox" hidden><label for="revH">Revenue in forecast year (millions)</label><input id="revH" type="number" step="any" inputmode="decimal" value="28000"></div>
+     <div><label for="m">Net margin (%)</label><input id="m" type="number" step="any" inputmode="decimal" value="17"></div>
+     <div><label for="s">Share count change a year (%)</label><input id="s" type="number" step="any" inputmode="decimal" value="-1.5"><div class="hint">Negative = buybacks. Positive = dilution.</div></div>
+     <div><label for="dy">Dividend yield (%)</label><input id="dy" type="number" step="any" inputmode="decimal" value="1"></div>
+    </div>
+   </fieldset>
+   <fieldset><legend>What the market pays then</legend>
+    <div class="row">
+     <div><label for="pe">Exit P/E</label><input id="pe" type="number" step="any" inputmode="decimal" value="22"></div>
+     <div><label for="pl">Peer margin range (%)</label><div style="display:flex;gap:6px"><input id="pl" type="number" step="any" inputmode="decimal" value="12" aria-label="Peer margin low"><input id="ph" type="number" step="any" inputmode="decimal" value="20" aria-label="Peer margin high"></div><div class="hint">Mature, profitable peers. Optional.</div></div>
+    </div>
+    <div class="helper">
+     <b>Help me pick a P/E.</b> Expected profit growth a year <i>after</i> the forecast year:
+     <div style="display:flex;gap:8px;align-items:end;margin-top:6px"><div style="flex:1"><label for="pg" class="mute">Growth after (%)</label><input id="pg" type="number" step="any" inputmode="decimal" value="12"></div><button type="button" id="usePe">Use <span id="sugPe">—</span>×</button></div>
+     <div class="hint">From the Easy Invest growth table: about 7× for no growth, 15–20× for 10–15%, 25–30× for 20–25%.</div>
+    </div>
+   </fieldset>
+   <fieldset><legend>Saved scenarios</legend>
+    <div style="display:flex;gap:8px"><input id="sname" placeholder="Name this scenario" aria-label="Scenario name"><button type="button" id="save">Save</button></div>
+    <div class="saved" id="saved"></div>
+    <p class="hint">Saved in this browser only.</p>
+   </fieldset>
+  </form>
+
+  <section aria-live="polite">
+   <style>
+   .key{background:var(--yel);color:var(--yink);border-radius:16px;padding:clamp(18px,3vw,28px)}
+   .key .big{font-size:clamp(44px,8vw,72px);font-weight:800;line-height:1}
+   .key .rate{font-size:22px;font-weight:800;margin-top:6px}
+   .kf{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:16px;border-top:1px solid rgba(16,20,24,.2);padding-top:12px}
+   .kf b{display:block;font-size:22px}.kf span{font-size:13px}
+   .ladder{margin-top:24px}
+   .lrow{display:grid;grid-template-columns:8.5em minmax(0,1fr) 6em;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+   .bar{height:14px;border-radius:7px;background:var(--panel);position:relative}
+   .bar i{position:absolute;inset:0 auto 0 0;border-radius:7px;background:var(--ink);opacity:.85}
+   .lrow.now .bar i{background:var(--yel);opacity:1}
+   .chk{margin-top:24px}.chk li{margin:6px 0}
+   .ok{color:var(--good)}.wa{color:var(--warn)}.no{color:var(--bad)}
+   table{border-collapse:collapse;width:100%;font-size:14px}
+   th,td{padding:8px;text-align:center;border-bottom:1px solid var(--line)}
+   th{font-weight:700}td.c{font-weight:700}
+   td.B{background:light-dark(#dff3e6,#173323)}td.W{background:light-dark(#fff3cf,#3a3014)}td.A{background:light-dark(#fde2df,#3a1a18)}
+   td.me{outline:3px solid var(--ink);outline-offset:-3px}
+   </style>
+   <div class="key">
+    <div style="font-weight:700">Yearly return if you buy today, on your numbers</div>
+    <div class="big" id="ret">—</div>
+    <div class="rate" id="rating">—</div>
+    <div class="kf">
+     <div><b id="val">—</b><span>Value per share, end of <span class="yH">2029</span></span></div>
+     <div><b id="eps">—</b><span>Earnings per share, <span class="yH">2029</span></span></div>
+     <div><b id="ni">—</b><span>Net income, <span class="yH">2029</span></span></div>
+     <div><b id="zone">—</b><span>Where today's price sits</span></div>
+    </div>
+   </div>
+
+   <div class="ladder"><h2>Buying-price ladder</h2>
+    <div id="lad"></div>
+    <p class="hint">Prices that would earn 12%, 15% and 20% a year on your value, including the dividend.</p>
+   </div>
+
+   <div class="chk"><h2>Reality checks</h2><ul id="checks"></ul></div>
+
+   <div class="chk"><h2>What you need to believe</h2><p id="need"></p></div>
+
+   <div class="chk"><h2>If you're a bit wrong</h2>
+    <p class="hint" style="margin-bottom:8px">Yearly return as your margin and exit P/E move. Your case is outlined.</p>
+    <div class="scroll"><table id="sens"></table></div>
+   </div>
+   <p class="hint" style="margin-top:20px">Sample numbers for a made-up company are loaded to start. Ratings use the Easy Invest rule: BUY at 12.5%+ a year, BUY (marginal) 12–12.5%, WATCH 8–12%, AVOID under 8%. General education, not personal advice.</p>
+  </section>
+ </div>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const ids=['name','cur','price','shares','rev0','ni0','y0','H','g','revH','m','s','dy','pe','pl','ph','pg'];
+const sample={name:'Sample Co',cur:'US$',price:78,shares:1000,rev0:20000,ni0:3000,y0:2026,H:2029,g:12,revH:28000,m:17,s:-1.5,dy:1,pe:22,pl:12,ph:20,pg:12,mode:'g'};
+let mode='g';
+const num=i=>parseFloat($(i).value);
+const cur=()=>$('cur').value;
+const money=(x,d=2)=>isFinite(x)?cur()+x.toLocaleString('en-NZ',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const mil=x=>!isFinite(x)?'—':Math.abs(x)>=1000?cur()+(x/1000).toLocaleString('en-NZ',{maximumFractionDigits:1})+'bn':cur()+Math.round(x).toLocaleString('en-NZ')+'m';
+const pct=(x,d=1)=>isFinite(x)?(x*100).toFixed(d)+'%':'—';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function tablePE(g){g*=100;const b=[[0,7],[1,7],[5,10],[10,14],[10,15],[15,20],[20,25],[25,30],[30,35],[35,40]];
+ if(g<1)return 7;if(g>35)return 1.35*g;
+ for(let i=1;i<b.length;i++){const[a0,p0]=b[i-1],[a1,p1]=b[i];if(g<=a1&&a1>a0)return p0+(p1-p0)*(g-a0)/(a1-a0);}return 40;}
+function rateOf(r){return r>=.125?['BUY','B']:r>=.12?['BUY (marginal)','B']:r>=.08?['WATCH','W']:['AVOID','A'];}
+function years(H){const now=new Date(),end=new Date(H,11,31);return Math.max((end-now)/(365.25*864e5),.25);}
+function calc(o){
+ const t=years(o.H),n=Math.max(o.H-o.y0,0);
+ const revH=o.mode==='g'?o.rev0*Math.pow(1+o.g,n):o.revH;
+ const ni=revH*o.m,shH=o.shares*Math.pow(1+o.s,t),eps=ni/shH,val=eps*o.pe;
+ const ret=val>0?Math.pow(val/o.price,1/t)-1+o.dy:NaN;
+ const lad=[.12,.15,.2].map(r=>val/Math.pow(1+r-o.dy,t));
+ return{t,n,revH,ni,shH,eps,val,ret,lad};}
+function read(){const o={};ids.forEach(i=>o[i]=$(i).type==='number'?num(i):$(i).value);
+ ['g','m','s','dy','pg','pl','ph'].forEach(k=>o[k]=o[k]/100);o.mode=mode;return o;}
+function draw(){
+ const o=read();document.querySelectorAll('.yH').forEach(e=>e.textContent=o.H);
+ $('sugPe').textContent=isFinite(o.pg)?tablePE(o.pg).toFixed(1):'—';
+ if(![o.price,o.shares,o.rev0,o.m,o.pe].every(isFinite)||o.price<=0||o.shares<=0){$('ret').textContent='—';$('rating').textContent='Fill in the numbers';return;}
+ const c=calc(o);
+ $('val').textContent=money(c.val);$('eps').textContent=money(c.eps);$('ni').textContent=mil(c.ni);
+ if(!(c.val>0)){$('ret').textContent='n/a';$('rating').textContent='Losses at the forecast year: no value on these numbers';}
+ else{$('ret').textContent=pct(c.ret);$('rating').textContent=rateOf(c.ret)[0];}
+ const p=o.price,[a,b,d]=c.lad;
+ $('zone').textContent=!(c.val>0)?'—':p<=d?'Load the boat':p<=b?'Buy more':p<=a?'Start buying':'Wait';
+ const rows=[['Today\'s price',p,1],['Start buying (12%)',a],['Buy more (15%)',b],['Load the boat (20%)',d],['Your value',c.val]];
+ const mx=Math.max(...rows.map(r=>r[1]).filter(isFinite),1);
+ $('lad').innerHTML=rows.map(([l,v,now])=>`<div class="lrow${now?' now':''}"><span>${l}</span><div class="bar"><i style="width:${isFinite(v)&&v>0?Math.min(v/mx*100,100):0}%"></i></div><b style="text-align:end">${money(v)}</b></div>`).join('');
+ const ck=[],m0=o.ni0/o.rev0,cg=c.n>0?Math.pow(c.revH/o.rev0,1/c.n)-1:0;
+ if(cg>.45)ck.push(['no',`Revenue growth of ${pct(cg)} a year is very rare: only about 1.5% of companies sustain over 45% a year for three years.`]);
+ else if(cg>.25)ck.push(['wa',`Revenue growth of ${pct(cg)} a year is fast. Few large companies keep that up for long.`]);
+ else ck.push(['ok',`Revenue growth of ${pct(cg)} a year, to ${mil(c.revH)} in ${o.H}.`]);
+ if(isFinite(o.ph)&&o.m>o.ph)ck.push(['no',`Your ${pct(o.m)} margin is above the top of the peer range (${pct(o.pl,0)}–${pct(o.ph,0)}). It needs a clear reason.`]);
+ else if(isFinite(o.pl)&&o.m<o.pl)ck.push(['wa',`Your ${pct(o.m)} margin is below the peer range (${pct(o.pl,0)}–${pct(o.ph,0)}): a cautious case.`]);
+ else if(isFinite(o.pl))ck.push(['ok',`Your ${pct(o.m)} margin sits inside the peer range (${pct(o.pl,0)}–${pct(o.ph,0)}).`]);
+ if(isFinite(m0)&&o.rev0>0){const dm=o.m-m0;ck.push([Math.abs(dm)>.08?'wa':'ok',`Today's net margin is ${pct(m0)}, so you're assuming ${dm>=0?'a rise':'a fall'} of ${(Math.abs(dm)*100).toFixed(1)} points.`]);}
+ if(o.pe>40)ck.push(['wa',`An exit P/E of ${o.pe.toFixed(1)}× needs very strong growth after ${o.H}. On the growth table, ${o.pe.toFixed(0)}× fits roughly ${(o.pe/1.35).toFixed(0)}%+ a year.`]);
+ const sug=tablePE(o.pg);if(isFinite(sug)&&o.pe>sug*1.25)ck.push(['wa',`Your exit P/E is well above the ${sug.toFixed(1)}× the growth table gives for ${pct(o.pg,0)} growth after ${o.H}.`]);
+ if(o.s>.02)ck.push(['wa',`Shares growing ${pct(o.s)} a year dilutes you: each share owns a smaller slice.`]);
+ $('checks').innerHTML=ck.map(([k,t])=>`<li class="${k}">${esc(t)}</li>`).join('');
+ const reqV=p*Math.pow(1+.12-o.dy,c.t),reqNI=reqV/o.pe*c.shH,reqRev=o.m>0?reqNI/o.m:NaN,reqG=c.n>0&&reqRev>0?Math.pow(reqRev/o.rev0,1/c.n)-1:NaN;
+ $('need').textContent=o.m>0?`To earn 12% a year from ${money(p)} at a ${o.pe.toFixed(1)}× exit P/E and a ${pct(o.m)} margin, the business needs about ${mil(reqRev)} of revenue in ${o.H} (${pct(reqG)} growth a year), against your ${mil(c.revH)}.`:'Set a positive margin to work this out.';
+ const ms=[-.03,-.015,0,.015,.03],ps=[.75,.9,1,1.1,1.25];
+ $('sens').innerHTML='<tr><th>Margin \\ P/E</th>'+ps.map(f=>`<th>${(o.pe*f).toFixed(1)}×</th>`).join('')+'</tr>'+ms.map(dm=>'<tr><th>'+pct(o.m+dm)+'</th>'+ps.map(f=>{const r=calc({...o,m:o.m+dm,pe:o.pe*f}).ret,k=isFinite(r)?rateOf(r)[1]:'A';return`<td class="${k}${!dm&&f===1?' me':''}">${isFinite(r)?pct(r):'n/a'}</td>`}).join('')+'</tr>').join('');
+ window._sum=`${o.name}: Easy Invest report builder (my numbers)\nPrice ${money(p)} · forecast year ${o.H}\nRevenue ${mil(c.revH)} · net margin ${pct(o.m)} · net income ${mil(c.ni)}\nShares ${pct(o.s)} a year · EPS ${money(c.eps)} · exit P/E ${o.pe.toFixed(1)}×\nValue ${money(c.val)} · return ${pct(c.ret)} a year · ${$('rating').textContent}\nStart buying ${money(a)} · buy more ${money(b)} · load the boat ${money(d)}\nMy assumptions, not advice.`;
+}
+function setMode(x){mode=x;$('mG').setAttribute('aria-pressed',x==='g');$('mR').setAttribute('aria-pressed',x==='r');$('gBox').hidden=x!=='g';$('rBox').hidden=x!=='r';draw();}
+function fill(o){ids.forEach(i=>{if(o[i]!==undefined)$(i).value=o[i]});setMode(o.mode||'g');}
+const KEY='ei-builder-v1';
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}};
+const store=v=>{try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}};
+function list(){const s=load();$('saved').innerHTML=Object.keys(s).map(k=>`<span>${esc(k)}<button type="button" data-l="${esc(k)}">Load</button><button type="button" data-d="${esc(k)}" aria-label="Delete ${esc(k)}">✕</button></span>`).join('')||'<span class="hint" style="background:none;padding:0">None yet.</span>';}
+$('f').addEventListener('input',draw);$('f').addEventListener('submit',e=>e.preventDefault());
+$('mG').onclick=()=>setMode('g');$('mR').onclick=()=>setMode('r');
+$('usePe').onclick=()=>{const v=tablePE(num('pg')/100);if(isFinite(v)){$('pe').value=v.toFixed(1);draw();}};
+const AI={s:null,web:false,busy:false};
+(async()=>{try{AI.s=await window.claude?.use?.("sample")}catch(e){AI.s=null}
+ if(AI.s){try{const L=await AI.s.limits();AI.web=!!(L&&L.webSearch)}catch(e){}}
+ const b=document.getElementById('aiBox'),o=document.getElementById('aiOff');if(b)b.hidden=!AI.s;if(o)o.hidden=!!AI.s;})();
+function aiSources(list){const el=document.getElementById('aisrc');if(!el)return;el.textContent='';(list||[]).filter(x=>x&&/^https:\/\//.test(x.url||'')).slice(0,6).forEach((x,i)=>{if(i)el.append(' · ');const a=document.createElement('a');a.href=x.url;a.textContent=x.title||x.url;a.target='_blank';a.rel='noopener';el.append(a)});if(el.childNodes.length)el.prepend('Sources: ');}
+async function aiAsk(prompt){const m=document.getElementById('aimsg');if(!AI.s){m.textContent='Open this page on claude.ai while signed in to use this.';return null}
+ if(AI.busy)return null;AI.busy=true;const btn=document.getElementById('aiGo');btn.disabled=true;m.textContent='Claude is looking up the latest figures. This can take a minute or two…';
+ try{const v=await AI.s.json(prompt,{webSearch:AI.web,modelTier:'complex'});return v}
+ catch(e){m.textContent=e&&e.code==='not_granted'?'Claude wasn\'t allowed to run here. Allow it when asked, or use the paste box.':e&&e.code==='rate_limited'?'You\'ve hit your Claude limit for now. Try again later, or use the paste box.':'Claude couldn\'t get the figures this time. Try again, or use the paste box.';return null}
+ finally{AI.busy=false;btn.disabled=false}}
+const aiNote='Use only figures from sources you find now; never guess. If a figure cannot be found, use null. Today is '+new Date().toLocaleDateString('en-NZ',{day:'numeric',month:'long',year:'numeric'})+'.';
+
+$('aiGo').onclick=async()=>{const q=$('aiq').value.trim();if(!q){$('aimsg').textContent='Type a company or ticker first.';return}
+ const H=new Date().getFullYear()+3;
+ const v=await aiAsk(`You fill in a share valuation calculator for the listed company "${q}". ${aiNote} Return ONLY a JSON object with these keys: name (company name and ticker), cur ("US$", "NZ$" or "A$" matching the listing; convert money to it), price (latest close), priceDate (date of that close), shares (diluted shares on issue, millions), rev0 (revenue for the latest full fiscal year, millions), ni0 (net income for that year, millions, GAAP/reported), y0 (that fiscal year, number), g (analysts' consensus revenue growth a year from y0 to ${H}, percent), m (expected net margin in ${H}, percent, from consensus earnings where available), s (average yearly change in diluted share count over the last 3 years, percent, negative for buybacks), dy (dividend yield percent, 0 if none), pg (a sensible expected yearly earnings growth rate for the 5 years after ${H}, percent), pl and ph (low and high average net margin percent of 3 to 5 mature, profitable peers), sources (array of {title,url} you used). Numbers as plain numbers, no units.`);
+ if(!v||typeof v!=='object')return;const o={mode:'g',H};let k=0;
+ ['name','cur','price','shares','rev0','ni0','y0','g','m','s','dy','pg','pl','ph'].forEach(f=>{const x=v[f];if(x!==null&&x!==undefined&&x!==''&&(f==='name'||f==='cur'||isFinite(+x))){o[f]=f==='name'||f==='cur'?String(x):+x;k++}});
+ if(o.cur&&!['US$','NZ$','A$'].includes(o.cur))delete o.cur;
+ if(isFinite(o.pg))o.pe=+tablePE(o.pg/100).toFixed(1);
+ fill(o);aiSources(v.sources);
+ $('aimsg').textContent=`Filled in ${k} fields for ${o.name||q}${v.priceDate?' (price as of '+v.priceDate+')':''}. The forecast is a starting point: change it to your own view. Check any figure that looks off.`;};
+
+$('reset').onclick=()=>fill(sample);
+$('askCopy').onclick=async()=>{const b=$('askCopy'),t=b.textContent;try{await navigator.clipboard.writeText('builder numbers for ');b.textContent='Copied: now paste it into Claude and add the company';}catch(e){b.textContent='Type "builder numbers for" and the company in Claude';}setTimeout(()=>b.textContent=t,3000);};
+$('fillIt').onclick=()=>{const raw=$('paste').value.trim();if(!/^EI1;/.test(raw)){$('pmsg').textContent='That line should start with EI1; ask Claude for builder numbers.';return;}
+ const o={mode:'g'};let k=0;raw.slice(4).split(';').forEach(p=>{const j=p.indexOf('=');if(j<1)return;const key=p.slice(0,j).trim(),val=p.slice(j+1).trim();if(key==='mode'&&/^[gr]$/.test(val))o.mode=val;else if(ids.includes(key)){o[key]=val;k++;}});
+ if(o.cur&&![...$('cur').options].some(x=>x.value===o.cur))delete o.cur;
+ fill(o);$('pmsg').textContent=`Filled in ${k} fields${o.name?' for '+o.name:''}. Now adjust the forecast to your own view.`;};
+$('save').onclick=()=>{const n=$('sname').value.trim()||$('name').value||'Scenario';const s=load(),o={};ids.forEach(i=>o[i]=$(i).value);o.mode=mode;s[n]=o;store(s);$('sname').value='';list();};
+$('saved').onclick=e=>{const l=e.target.dataset.l,d=e.target.dataset.d,s=load();if(l&&s[l])fill(s[l]);if(d){delete s[d];store(s);list();}};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(window._sum||'');$('copy').textContent='Copied';}catch(e){$('copy').textContent='Copy blocked';}setTimeout(()=>$('copy').textContent='Copy summary',1500);};
+addEventListener('claude:export',e=>e.detail.setRows('#sens',[...$('sens').rows].slice(1).map(r=>{const o={Margin:r.cells[0].textContent};[...$('sens').rows[0].cells].slice(1).forEach((h,i)=>o['P/E '+h.textContent]=r.cells[i+1].textContent);return o;})));
+list();setMode('g');
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

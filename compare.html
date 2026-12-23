@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Easy Invest stock comparer</title>
+<meta name="claude:search" content="A side-by-side stock comparison grid for two to four listed companies. Metrics run down the page in groups (valuation, growth, profitability, financial health, shareholder returns) with each company in its own column, the best value on each row highlighted, and a column showing what many stocks typically trade at, so you can see at a glance whether a number is cheap, normal or rich. Also known as a stock comparison table, peer comparison grid or valuation checker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#5b6470,#9aa4b0);--line:light-dark(#e3e7ec,#2a3139);--panel:light-dark(#f4f6f8,#171d23);--yel:#ffd84a;--yink:#101418;--good:light-dark(#11733c,#5fd08f);--goodbg:light-dark(#dff3e6,#173323);--bad:light-dark(#b3261e,#ff8a80);--mid:light-dark(#5b6470,#9aa4b0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,4vw,44px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 8px;font-weight:800}
+p{margin:0 0 10px}.hint{font-size:13px;color:var(--mute)}
+button{font:600 15px Manrope,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+input{display:block;width:100%;font:500 16px Manrope,sans-serif;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band" style="padding-bottom:8px">
+ <div class="wrap">
+  <p style="margin:0 0 10px"><a href="./" style="color:inherit;font-weight:700">← Easy Invest NZ</a></p>
+  <h1>Easy Invest stock comparer</h1>
+  <p class="hint" style="font-size:15px;max-width:72ch">Every metric side by side, the best on each row highlighted, and what many stocks typically trade at, so you can see if a number is cheap, normal or rich. General education, not advice.</p>
+ </div>
+</header>
+
+<style>
+.paste{background:var(--panel);border-radius:14px;padding:14px}
+.pr{display:flex;gap:8px;flex-wrap:wrap}.pr input{flex:1 1 260px}
+</style>
+<section class="band" style="padding-top:8px;padding-bottom:12px">
+ <div class="wrap">
+  <div class="paste">
+   <b>Get real numbers from Claude.</b>
+   <div id="aiBox" hidden style="margin-bottom:12px"><label for="aiq">Companies or tickers (up to 4)</label><div style="display:flex;gap:8px;margin-top:4px"><input id="aiq" placeholder="e.g. AMD, NVDA, TSM" style="margin:0"><button type="button" id="aiGo" class="pri">Fill in with Claude</button></div><p class="hint" id="aimsg" style="margin:6px 0 0">Claude looks up today's figures for each company and adds them. Uses your own Claude allowance.</p><p class="hint" id="aisrc" style="margin:4px 0 0"></p></div>
+    <p class="hint" id="aiOff">Signed in to Claude? <a href="https://claude.ai/artifact/9Cz6564fVVugDVui4aeAqH">Open the Claude version</a> to fill it in automatically with one tap.</p>
+
+   <p class="hint">In a Claude chat with the Easy Invest skill, type <b>compare numbers for AMD, NVIDIA and TSMC</b> (up to 4). Claude replies with one line per company starting <b>SC2;</b>. Paste them all here and tap Add.</p>
+   <div class="pr"><input id="paste" placeholder="SC2;ticker=…;price=…" aria-label="Compare numbers from Claude"><button id="add" class="pri">Add</button><button id="copyAsk">Copy "compare numbers for"</button><button id="sample">Load sample</button><button id="clear">Clear</button></div>
+   <p class="hint" id="pmsg" style="margin:6px 0 0"></p>
+  </div>
+ </div>
+</section>
+
+<style>
+.key{background:var(--yel);color:var(--yink);border-radius:16px;padding:clamp(16px,3vw,24px);display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 22px}
+.key div{font-size:15px}.key b{display:block;font-size:13px;opacity:.75}.key span{font-size:22px;font-weight:800}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:15px;margin-top:20px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:end;white-space:nowrap;vertical-align:middle}
+th:first-child,td:first-child{text-align:start;position:sticky;left:0;background:var(--bg);z-index:1;white-space:normal;min-width:9.5em}
+thead th{font-size:16px;font-weight:800;border-bottom:2px solid var(--ink);background:var(--bg)}
+thead th small{display:block;font-weight:500;font-size:13px;color:var(--mute)}
+tr.grp td{font-weight:800;font-size:14px;background:var(--panel);border-bottom:0;padding-top:14px}
+tr.grp td:first-child{background:var(--panel)}
+td.best{background:var(--goodbg);font-weight:800}
+td .t{display:block;font-size:12px;font-weight:700}
+.t.g{color:var(--good)}.t.b{color:var(--bad)}.t.m{color:var(--mid)}
+td.bench{color:var(--mute);font-size:14px;text-align:start;border-left:2px solid var(--line);white-space:normal;min-width:10em}
+th.bench{text-align:start;border-left:2px solid var(--line)}
+td.lbl small{display:block;color:var(--mute);font-size:12px;font-weight:500}
+.rm{min-height:30px;padding:0 10px;font-size:12px;margin-top:4px;border-radius:999px}
+</style>
+<main class="band" style="padding-top:0">
+ <div class="wrap" aria-live="polite">
+  <div class="key" id="key"></div>
+  <div class="scroll"><table id="grid" class="grid"></table></div>
+  <p class="hint" style="margin-top:14px">Green cell = best of these companies on that row. Under each number: how it sits against the typical range (green = better than typical for an investor, red = worse). "Many stocks trade at" ranges are Easy Invest rules of thumb for established companies, not exact market averages; fast growers and young companies often sit outside them. A cheap number isn't automatically a bargain: always ask why.</p>
+ </div>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// key, label, note, unit, direction (+1 higher is better, -1 lower is better, 0 neutral), typical low, high, typical text
+const G=[
+ ['Size and price',[['price','Share price','','$',0],['mcap','Market value','','$bn',0]]],
+ ['Valuation',[['pe','P/E (trailing)','Price ÷ last 12 months\' earnings','×',-1,15,25,'15–25×'],['fpe','Forward P/E','Price ÷ next year\'s earnings','×',-1,15,25,'15–25×'],['peg','PEG','Forward P/E ÷ expected growth','',-1,1,2,'1–2'],['ps','Price to sales','Market value ÷ revenue','×',-1,1,4,'1–4×'],['pfcf','Price to free cash flow','Market value ÷ free cash flow','×',-1,15,25,'15–25×']]],
+ ['Growth',[['g1','Revenue growth, last year','','%',1,5,10,'5–10%'],['g3','Expected revenue growth','A year, next ~3 years','%',1,5,10,'5–10%'],['eg','Expected EPS growth','A year, next ~3 years','%',1,7,12,'7–12%']]],
+ ['Profitability',[['gm','Gross margin','','%',1,30,50,'30–50%'],['om','Operating margin','','%',1,10,20,'10–20%'],['nm','Net margin','','%',1,8,12,'8–12%'],['fcfm','Free cash flow margin','','%',1,8,15,'8–15%'],['roe','Return on equity','','%',1,10,20,'10–20%'],['roic','Return on invested capital','','%',1,8,15,'8–15%']]],
+ ['Financial health',[['netcash','Net cash (debt)','Cash minus debt; negative = net debt','$bn',1],['de','Debt to equity','','',-1,0,1,'Under 1'],['cr','Current ratio','Short-term assets ÷ short-term bills','',1,1,2,'1–2']]],
+ ['Shareholder returns',[['shch','Share count change','A year; negative = buybacks','%',-1,-2,1,'−2% to +1%'],['dy','Dividend yield','','%',0,1,3,'1–3%']]],
+ ['Easy Invest',[['q','Quality score','From the latest report','/10',1,5,7,'5–7 typical'],['ret','Base return','A year, from the latest report','%',1,8,12,'12%+ = BUY'],['rating','Rating','','txt',0]]]];
+const NUM=['price','mcap','pe','fpe','ps','pfcf','g1','g3','eg','gm','om','nm','fcfm','roe','roic','netcash','de','cr','shch','dy','q','ret'];
+const SAMPLE=['SC2;ticker=ALPHA;name=Alpha Chips (sample);cur=US$;price=120;mcap=300;pe=38;fpe=28;ps=7.5;pfcf=34;g1=30;g3=22;eg=26;gm=62;om=30;nm=24;fcfm=22;roe=28;roic=24;netcash=12;de=0.2;cr=3.1;shch=0.5;dy=0.3;asof=sample',
+ 'SC2;ticker=BETA;name=Beta Semis (sample);cur=US$;price=60;mcap=90;pe=16;fpe=14;ps=3.6;pfcf=19;g1=6;g3=9;eg=10;gm=44;om=16;nm=11;fcfm=14;roe=15;roic=11;netcash=-8;de=0.7;cr=1.6;shch=-2.5;dy=2.1;asof=sample',
+ 'SC2;ticker=GAMMA;name=Gamma AI (sample);cur=US$;price=45;mcap=60;pe=;fpe=;ps=20;pfcf=;g1=70;g3=45;eg=;gm=55;om=-12;nm=-8;fcfm=-5;roe=-6;roic=-4;netcash=4;de=0.1;cr=4.2;shch=4.5;dy=0;asof=sample'];
+let S=[];
+function parse(l){l=l.trim();const v2=/^SC2;/.test(l),v1=/^SC1;/.test(l);if(!v1&&!v2)return null;const o={};
+ l.slice(4).split(';').forEach(p=>{const j=p.indexOf('=');if(j<1)return;o[p.slice(0,j).trim()]=p.slice(j+1).trim()});
+ if(v1){o.g3=o.g;if(o.fcfy&&+o.fcfy>0)o.pfcf=String(100/+o.fcfy);if(o.nd!==undefined&&o.nd!=='')o.netcash=String(-o.nd);}
+ NUM.forEach(k=>o[k]=o[k]===undefined||o[k]===''?NaN:+o[k]);
+ o.peg=o.fpe>0&&o.g3>0?o.fpe/(isFinite(o.eg)&&o.eg>0?o.eg:o.g3):NaN;
+ return o.ticker?o:null;}
+const toLine=o=>'SC2;'+['ticker','name','cur',...NUM,'rating','asof'].map(k=>k+'='+(typeof o[k]==='number'&&!isFinite(o[k])?'':o[k]??'')).join(';');
+function fmt(v,u,s){if(u==='txt')return esc(v||'—');if(!isFinite(v))return'—';const c=esc(s.cur||'');
+ if(u==='$')return c+v.toLocaleString('en',{maximumFractionDigits:2});if(u==='$bn')return(v<0?'−':'')+c+Math.abs(v).toLocaleString('en',{maximumFractionDigits:1})+'bn';
+ if(u==='%')return v.toFixed(1)+'%';if(u==='×')return v.toFixed(1)+'×';if(u==='/10')return v.toFixed(1);return v.toFixed(2);}
+function tag(v,dir,lo,hi){if(!isFinite(v)||lo===undefined||!dir)return'';const pos=v<lo?'low':v>hi?'high':'typ';
+ if(pos==='typ')return'<span class="t m">typical</span>';const good=(pos==='high')===(dir>0);return`<span class="t ${good?'g':'b'}">${pos==='low'?'below':'above'} typical</span>`;}
+function draw(){
+ const n=S.length;
+ if(!n){$('key').innerHTML='<div><span>Add companies to compare</span></div>';$('grid').innerHTML='';return;}
+ let h='<thead><tr><th>Metric</th>'+S.map((s,i)=>`<th>${esc(s.ticker)}<small>${esc(s.name||'')}${s.asof&&s.asof!=='sample'?' · '+esc(s.asof):''}</small><button class="rm" data-rm="${i}" aria-label="Remove ${esc(s.ticker)}">Remove</button></th>`).join('')+'<th class="bench">Many stocks trade at</th></tr></thead><tbody>';
+ const lead={};
+ G.forEach(([g,rows])=>{const shown=rows.filter(r=>S.some(s=>r[3]==='txt'?s[r[0]]:isFinite(s[r[0]])));if(!shown.length)return;
+  h+=`<tr class="grp"><td colspan="${n+2}">${g}</td></tr>`;
+  shown.forEach(([k,l,note,u,dir,lo,hi,txt])=>{
+   let best=-1;if(dir&&n>1){const ok=S.map((s,i)=>[s[k],i]).filter(([v])=>isFinite(v)&&!((k==='pe'||k==='fpe'||k==='pfcf'||k==='peg')&&v<=0));if(ok.length>1)best=ok.reduce((a,b)=>dir*b[0]>dir*a[0]?b:a)[1];}
+   if(best>=0)lead[k]=best;
+   h+=`<tr><td class="lbl">${l}${note?'<small>'+note+'</small>':''}</td>`+S.map((s,i)=>`<td class="${i===best?'best':''}">${fmt(s[k],u,s)}${tag(s[k],dir,lo,hi)}</td>`).join('')+`<td class="bench">${txt||''}</td></tr>`;});});
+ $('grid').innerHTML=h+'</tbody>';
+ const nm=k=>lead[k]!==undefined?esc(S[lead[k]].ticker):'—';
+ const cheap=lead.peg!==undefined?'peg':'fpe';
+ $('key').innerHTML=n<2?'<div><span>Add one more company to compare</span></div>':[['Cheapest for its growth',cheap],['Fastest growth','g3'],['Most profitable','nm'],['Best returns on capital','roic'],['Strongest balance sheet','netcash']].map(([t,k])=>`<div><b>${t}</b><span>${nm(k)}</span></div>`).join('');
+}
+const KEY='ei-cmp-v2';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S.map(toLine)))}catch(e){}};
+const AI={s:null,web:false,busy:false};
+(async()=>{try{AI.s=await window.claude?.use?.("sample")}catch(e){AI.s=null}
+ if(AI.s){try{const L=await AI.s.limits();AI.web=!!(L&&L.webSearch)}catch(e){}}
+ const b=document.getElementById('aiBox'),o=document.getElementById('aiOff');if(b)b.hidden=!AI.s;if(o)o.hidden=!!AI.s;})();
+function aiSources(list){const el=document.getElementById('aisrc');if(!el)return;el.textContent='';(list||[]).filter(x=>x&&/^https:\/\//.test(x.url||'')).slice(0,6).forEach((x,i)=>{if(i)el.append(' · ');const a=document.createElement('a');a.href=x.url;a.textContent=x.title||x.url;a.target='_blank';a.rel='noopener';el.append(a)});if(el.childNodes.length)el.prepend('Sources: ');}
+async function aiAsk(prompt){const m=document.getElementById('aimsg');if(!AI.s){m.textContent='Open this page on claude.ai while signed in to use this.';return null}
+ if(AI.busy)return null;AI.busy=true;const btn=document.getElementById('aiGo');btn.disabled=true;m.textContent='Claude is looking up the latest figures. This can take a minute or two…';
+ try{const v=await AI.s.json(prompt,{webSearch:AI.web,modelTier:'complex'});return v}
+ catch(e){m.textContent=e&&e.code==='not_granted'?'Claude wasn\'t allowed to run here. Allow it when asked, or use the paste box.':e&&e.code==='rate_limited'?'You\'ve hit your Claude limit for now. Try again later, or use the paste box.':'Claude couldn\'t get the figures this time. Try again, or use the paste box.';return null}
+ finally{AI.busy=false;btn.disabled=false}}
+const aiNote='Use only figures from sources you find now; never guess. If a figure cannot be found, use null. Today is '+new Date().toLocaleDateString('en-NZ',{day:'numeric',month:'long',year:'numeric'})+'.';
+
+$('aiGo').onclick=async()=>{const q=$('aiq').value.trim();if(!q){$('aimsg').textContent='Type one to four companies or tickers first.';return}
+ const v=await aiAsk(`Look up these listed companies for a side-by-side comparison: ${q}. ${aiNote} Use one source and one date for all where you can, trailing 12 months for margins and returns. Return ONLY a JSON object {companies:[...], sources:[{title,url}]}, where each company has: ticker, name, cur ("US$", "NZ$" or "A$"), price, mcap (billions), pe (trailing P/E, null if loss-making), fpe (forward P/E, null if loss-making), ps, pfcf (null if free cash flow negative), g1 (last fiscal year revenue growth %), g3 (consensus revenue growth a year next ~3 years %), eg (consensus EPS growth a year next ~3 years %), gm, om, nm, fcfm, roe, roic (all %), netcash (cash minus debt, billions, negative = net debt), de (debt to equity), cr (current ratio), shch (yearly share count change %, negative = buybacks), dy (dividend yield %), asof (price date). Numbers as plain numbers.`);
+ const list=v&&Array.isArray(v.companies)?v.companies:Array.isArray(v)?v:null;if(!list||!list.length){if(v)$('aimsg').textContent='Claude couldn\'t find those companies. Check the names, or use the paste box.';return}
+ if(S.some(s=>s.asof==='sample'))S=[];let k=0;
+ list.slice(0,4).forEach(c=>{if(!c||!c.ticker)return;const line='SC2;'+['ticker','name','cur',...NUM,'asof'].map(f=>f+'='+(c[f]==null?'':String(c[f]).replace(/[;=]/g,' '))).join(';');const o=parse(line);if(!o)return;if(!['US$','NZ$','A$'].includes(o.cur))o.cur='';const i=S.findIndex(s=>s.ticker.toUpperCase()===o.ticker.toUpperCase());if(i>=0){S[i]=o;k++}else if(S.length<4){S.push(o);k++}});
+ draw();save();aiSources(v.sources);$('aiq').value='';
+ $('aimsg').textContent=`Added ${k} compan${k===1?'y':'ies'}. Easy Invest scores and ratings come from your reports, so they stay blank here. Check any figure that looks off.`;};
+
+$('add').onclick=()=>{const ls=$('paste').value.split(/\s*(?=SC[12];)/).map(parse).filter(Boolean);if(!ls.length){$('pmsg').textContent='Each line should start with SC2; ask Claude for "compare numbers for" your companies.';return;}
+ if(S.some(s=>s.asof==='sample'))S=[];let k=0;
+ ls.forEach(o=>{const i=S.findIndex(s=>s.ticker.toUpperCase()===o.ticker.toUpperCase());if(i>=0){S[i]=o;k++}else if(S.length<4){S.push(o);k++}});
+ $('paste').value='';$('pmsg').textContent=`Added ${k} compan${k===1?'y':'ies'}${ls.length>k?'. Up to 4: remove one to add more':''}.`;draw();save();};
+$('sample').onclick=()=>{S=SAMPLE.map(parse);draw();save();};
+$('clear').onclick=()=>{S=[];draw();save();};
+$('grid').onclick=e=>{const r=e.target.dataset.rm;if(r!==undefined){S.splice(+r,1);draw();save();}};
+$('copyAsk').onclick=async()=>{const b=$('copyAsk'),t=b.textContent;try{await navigator.clipboard.writeText('compare numbers for ');b.textContent='Copied: paste into Claude and add the companies';}catch(e){b.textContent='Type "compare numbers for" and the companies in Claude';}setTimeout(()=>b.textContent=t,3000);};
+addEventListener('claude:export',e=>e.detail.setRows('#grid',G.flatMap(([g,rows])=>rows.map(([k,l,,u])=>Object.fromEntries([['Metric',l],...S.map(s=>[s.ticker,u==='txt'?(s[k]||''):isFinite(s[k])?String(s[k]):''])])))));
+const boot=d=>{let L=d&&d.L;if(!L){try{L=JSON.parse(localStorage.getItem(KEY))}catch(e){}}S=(L&&L.length?L:SAMPLE).map(parse).filter(Boolean);draw();};
+window.claude?.hot?.snapshot?.(()=>({L:S.map(toLine)}));
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot();
+}
+</script>
+</body>
+</html>
