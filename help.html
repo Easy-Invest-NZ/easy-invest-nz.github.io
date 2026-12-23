@@ -110,6 +110,6 @@ code{background:var(--panel);border-radius:6px;padding:2px 6px}
 <script>
 const q=document.getElementById('q');q.addEventListener('input',()=>{const t=q.value.trim().toLowerCase();let n=0;document.querySelectorAll('details').forEach(d=>{const m=!t||d.textContent.toLowerCase().includes(t);d.hidden=!m;if(m)n++;d.open=!!t&&m});document.querySelectorAll('main h2').forEach(h=>{let e=h.nextElementSibling,any=false;while(e&&e.tagName==='DETAILS'){if(!e.hidden)any=true;e=e.nextElementSibling}h.hidden=!any});document.getElementById('none').hidden=n>0});
 </script>
-<footer class="band" style="padding-block:24px;border-top:1px solid var(--line)"><div class="wrap mute" style="font-size:14px">© 2026 Easy Invest NZ · General education, not financial advice.</div></footer>
+<footer class="band" style="padding-block:24px;border-top:1px solid var(--line)"><div class="wrap mute" style="font-size:14px">© 2026 Easy Invest NZ · General education, not financial advice. · <a href="privacy.html">Privacy &amp; disclaimer</a></div></footer>
 <script data-goatcounter="https://easyinvestnz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>
