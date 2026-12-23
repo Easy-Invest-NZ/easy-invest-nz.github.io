@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compound growth calculator · Easy Invest NZ</title>
+<meta name="description" content="Easy Invest NZ: learn about shares and research companies, built for Kiwi and Australian investors. Free tools: report builder, ETF comparer and stock comparer, plus a Claude skill with an investor quiz, an 80-module learning journey and company reports.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#5b6470,#9aa4b0);--line:light-dark(#e3e7ec,#2a3139);--panel:light-dark(#f4f6f8,#171d23);--yel:#ffd84a;--yink:#101418}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(36px,6vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(38px,6vw,60px);line-height:1.04;margin:0 0 16px;font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.08;margin:0 0 12px;font-weight:800}
+h3{font-size:20px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.mute{color:var(--mute)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;font-weight:700;text-decoration:none;border:2px solid var(--ink)}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style><style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+nav img{height:44px;width:auto;border-radius:8px;display:block}
+nav a{text-decoration:none;font-weight:600;font-size:15px}
+</style>
+</head><body>
+<div style="background:#ffd84a;color:#101418;text-align:center;font-size:14px;font-weight:700;padding:8px 16px">Education only. Nothing on this site is a recommendation to buy or sell, or personal financial advice.</div>
+<nav><div class="wrap"><a href="index.html" style="display:block"><img src="logo.png" alt="Easy Invest NZ home"></a><b style="margin-right:auto"></b><a href="index.html#tools">Tools</a><a href="index.html#samples">Sample reports</a><a href="index.html#skill">Get the skill</a><a href="quiz.html">Quiz</a><a href="learn.html">Learn</a><a href="calculator.html">Calculator</a></div></nav>
+<style>
+.q{border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0}
+.q h3{font-size:18px;margin-bottom:10px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:6px 0;cursor:pointer;font-size:16px}
+.opt:has(input:checked){border-color:var(--ink);background:var(--panel);font-weight:700}
+.opt input{margin-top:5px;accent-color:#101418;width:18px;height:18px;flex:none}
+.part{font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-top:32px}
+[hidden]{display:none!important}
+.bar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px max(5vw,16px);display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+button{font:700 16px Manrope,sans-serif;min-height:48px;padding:0 22px;border-radius:12px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}
+.res{background:var(--yel);color:var(--yink);border-radius:20px;padding:clamp(20px,3vw,32px);margin-top:8px}
+.res .big{font-size:clamp(36px,6vw,56px);font-weight:800;line-height:1}
+.miss{border-left:4px solid var(--ink);padding:4px 0 4px 14px;margin:12px 0}
+.ok{color:light-dark(#1E7B34,#6fd08a);font-weight:800}
+</style>
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+.box{border:1px solid var(--line);border-radius:18px;padding:20px}
+label{display:block;font-size:14px;font-weight:700;color:var(--mute);margin:14px 0 6px}
+input,select{width:100%;font:600 17px Manrope,sans-serif;min-height:46px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stg button{font:700 15px Manrope,sans-serif;min-height:52px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;text-align:left;padding:8px 12px;line-height:1.2}
+.stg button small{display:block;font-weight:600;color:var(--mute);font-size:13px}
+.stg button[aria-pressed=true]{border-color:var(--ink);background:var(--yel);color:#101418}
+.stg button[aria-pressed=true] small{color:#101418}
+.big{background:var(--yel);color:#101418;border-radius:20px;padding:clamp(18px,3vw,28px)}
+.big .v{font-size:clamp(38px,6vw,58px);font-weight:800;line-height:1}
+.big .s{font-weight:700;margin-top:6px}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-variant-numeric:tabular-nums}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+tr.me td{font-weight:800;background:var(--panel)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:middle}
+svg text{font:600 12px Manrope,sans-serif;fill:var(--mute)}
+</style>
+<main class="band"><div class="wrap">
+<h1>What could your money grow to?</h1>
+<p style="font-size:19px">Pick the investor you are today, add your own numbers, and see how your money might compound, and how the result changes as you learn more.</p>
+<div class="calc">
+<div class="box">
+ <label>I am a…</label>
+ <div class="stg" id="stg">
+  <button type="button" data-r="4" data-i="0">Starter<small>savings, term deposits · 4%</small></button>
+  <button type="button" data-r="7.5" data-i="1">Builder<small>low-cost index ETFs · 7.5%</small></button>
+  <button type="button" data-r="10" data-i="2">Stock picker<small>researched shares · 10%</small></button>
+  <button type="button" data-r="12" data-i="3">Analyst<small>disciplined valuation · 12%</small></button>
+ </div>
+ <label for="rate">Yearly return (%) <span style="font-weight:500">· change it to your own view</span></label>
+ <input id="rate" type="number" step="0.1" inputmode="decimal" value="7.5">
+ <label for="start">I have now ($)</label>
+ <input id="start" type="number" step="100" inputmode="decimal" value="1000">
+ <div class="row2">
+  <div><label for="add">And I'll add ($)</label><input id="add" type="number" step="10" inputmode="decimal" value="100"></div>
+  <div><label for="freq">Every</label><select id="freq"><option value="52">week</option><option value="26">fortnight</option><option value="12" selected>month</option><option value="1">year</option></select></div>
+ </div>
+ <label for="yrs">For how many years</label>
+ <input id="yrs" type="number" step="1" inputmode="numeric" value="20" min="1" max="60">
+ <label><input id="real" type="checkbox" style="width:auto;min-height:0;margin-right:8px">Show in today's dollars (after 2.5% inflation)</label>
+</div>
+<div>
+ <div class="big"><div class="s" id="lbl">As a Builder, in 20 years you could have</div><div class="v" id="out">$0</div><div class="s" id="sub"></div></div>
+ <svg id="ch" viewBox="0 0 640 260" width="100%" role="img" aria-label="Growth over time for each investor stage"></svg>
+ <table><thead><tr><th>Investor stage</th><th>Return</th><th>You put in</th><th>Growth</th><th>End value</th></tr></thead><tbody id="tb"></tbody></table>
+ <p class="mute" style="font-size:15px;margin-top:16px"><b>These are assumptions, not promises.</b> The Starter, Builder, Stock picker and Analyst rates are illustrations of what each stage might aim for over the long term. Share markets go up and down, and no return is guaranteed. Studies show many people who pick their own shares earn less than a simple index fund, often from fees and buying after prices have already jumped. Learning helps you avoid those mistakes; it doesn't guarantee a higher return. Returns are before tax and fees, compounded once a year, with regular amounts added through the year.</p>
+ <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn pri" href="quiz.html">Find your stage</a><a class="btn" href="learn.html">Start learning</a></div>
+</div>
+</div>
+</div></main>
+<script>
+const $=i=>document.getElementById(i);
+const ST=[["Starter",4,"#9aa4b0"],["Builder",7.5,"#2e6f8e"],["Stock picker",10,"#c08a00"],["Analyst",12,"#101418"]];
+let sel=1;
+const fmt=v=>'$'+Math.round(v).toLocaleString('en-NZ');
+function grow(r,start,yearly,yrs,real){const out=[start];let b=start;const inf=real?0.025:0;for(let y=1;y<=yrs;y++){b=b*(1+r)+yearly*(1+r/2);out.push(b/Math.pow(1+inf,y));}return out}
+function draw(){
+ const r=parseFloat($('rate').value)/100,start=+$('start').value||0,add=+$('add').value||0,f=+$('freq').value,yrs=Math.max(1,Math.min(60,Math.round(+$('yrs').value||1))),real=$('real').checked;
+ const yearly=add*f,inv=start+yearly*yrs;
+ const mine=grow(isFinite(r)?r:0,start,yearly,yrs,real);const end=mine[yrs];
+ const name=ST[sel][0],custom=Math.abs(r*100-ST[sel][1])>1e-9;
+ $('lbl').textContent=`${custom?'At '+(r*100).toFixed(1)+'% a year':(/^[AEIOU]/.test(name)?'As an ':'As a ')+name}, in ${yrs} year${yrs>1?'s':''} you could have`;
+ $('out').textContent=fmt(end);
+ $('sub').textContent=`You put in ${fmt(inv)} · growth ${fmt(end-inv)}${real?' · in today\'s dollars':''}`;
+ const rows=ST.map(([n,rr],i)=>{const s=grow(rr/100,start,yearly,yrs,real);return{n,rr,i,s,end:s[yrs]}});
+ $('tb').innerHTML=rows.map(o=>`<tr class="${o.i===sel?'me':''}"><td><span class="dot" style="background:${ST[o.i][2]}"></span>${o.n}</td><td>${o.rr}%</td><td>${fmt(inv)}</td><td>${fmt(o.end-inv)}</td><td>${fmt(o.end)}</td></tr>`).join('');
+ const W=640,H=260,L=70,R=20,T=14,B=30,mx=Math.max(...rows.map(o=>o.end),end,1);
+ const x=y=>L+(W-L-R)*y/yrs,yv=v=>T+(H-T-B)*(1-v/mx);
+ let g='';for(let k=0;k<=4;k++){const v=mx*k/4;g+=`<line x1="${L}" x2="${W-R}" y1="${yv(v)}" y2="${yv(v)}" stroke="currentColor" opacity=".12"/><text x="${L-8}" y="${yv(v)+4}" text-anchor="end">${v>=1e6?'$'+(v/1e6).toFixed(1)+'m':'$'+Math.round(v/1000)+'k'}</text>`}
+ for(const t of [0,Math.round(yrs/2),yrs])g+=`<text x="${x(t)}" y="${H-8}" text-anchor="middle">${t} yr</text>`;
+ rows.forEach(o=>{g+=`<polyline fill="none" stroke="${ST[o.i][2]}" stroke-width="${o.i===sel?4:2}" points="${o.s.map((v,y)=>x(y)+','+yv(v)).join(' ')}"/>`});
+ $('ch').innerHTML=g;
+ document.querySelectorAll('#stg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===sel));
+}
+document.querySelectorAll('#stg button').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;$('rate').value=b.dataset.r;draw()});
+['rate','start','add','freq','yrs','real'].forEach(i=>$(i).addEventListener('input',draw));
+try{const s=JSON.parse(localStorage.getItem('ei_stage')||'null');if(s){const i=["Starter","Builder","Stock picker","Analyst"].indexOf(s.stage);if(i>=0){sel=i;$('rate').value=ST[i][1]}}}catch(e){}
+draw();
+</script>
+<footer class="band" style="padding-block:24px;border-top:1px solid var(--line)"><div class="wrap mute" style="font-size:14px">© 2026 Easy Invest NZ · General education, not financial advice.</div></footer>
+</body></html>
