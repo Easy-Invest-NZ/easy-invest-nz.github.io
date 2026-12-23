@@ -271,6 +271,7 @@ document.getElementById('libdate').textContent='Preview data as of '+L.asof+' (p
 Object.entries(src).forEach(([t,o])=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');b.innerHTML=t+'<small>'+o.name+'</small>';
 b.dataset.t=t;b.onclick=()=>{const k=x=>String(x).toUpperCase().replace(/[^A-Z0-9]/g,''),i=EI_T.list().findIndex(x=>k(x.ticker)===k(t));if(i>=0){EI_T.rm(i);return;}const p=document.getElementById('paste');p.value=o.ef;document.getElementById('add').click();p.value='';};box.appendChild(b)});const sync=()=>{const k=x=>String(x).toUpperCase().replace(/[^A-Z0-9]/g,''),on=new Set(EI_T.list().map(x=>k(x.ticker)));box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',on.has(k(b.dataset.t))?'true':'false'))};document.addEventListener('ei-draw',()=>setTimeout(sync));sync();})();
 </script>
+<footer style="max-width:1100px;margin:32px auto 0;padding:20px 16px;border-top:1px solid rgba(128,128,128,.3);font-size:14px;opacity:.8">© 2026 Easy Invest NZ · General education, not financial advice. · <a href="privacy.html" style="color:inherit">Privacy &amp; disclaimer</a> · <a href="help.html" style="color:inherit">Help</a></footer>
 <script data-goatcounter="https://easyinvestnz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
