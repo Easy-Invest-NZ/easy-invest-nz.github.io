@@ -61,7 +61,7 @@ label{display:block;font-size:14px;color:var(--mute);font-weight:600}
     <p class="hint" id="aiOff">Signed in to Claude? <a href="https://claude.ai/artifact/BGKxbQkmvieLaEBEDf3PbY">Open the Claude version</a> to fill it in automatically with one tap.</p>
 
    <p class="hint">In a Claude chat with the Easy Invest skill, type <b>ETF numbers for VOO</b> (or any fund). Claude replies with a line starting <b>EF1;</b>. Paste it below and tap Add. Do it once for each fund.</p>
-   <div class="pr"><input id="paste" placeholder="EF1;ticker=…;h=…" aria-label="ETF numbers from Claude"><button id="add" class="pri">Add fund</button><button id="copyAsk">Copy "ETF numbers for"</button><button id="sample">Load sample</button></div>
+   <div class="pr"><input id="paste" placeholder="EF1;ticker=…;h=…" aria-label="ETF numbers from Claude"><button id="add" class="pri">Add fund</button><button id="copyAsk">Copy "ETF numbers for"</button><button id="sample">Start again</button></div>
    <p class="hint" id="pmsg" style="margin:6px 0 0"></p>
   </div>
   <div class="funds" id="funds"></div>
@@ -126,11 +126,13 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:8px;borde
  </div>
 </main>
 
+<script src="library.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const C=['var(--c0)','var(--c1)','var(--c2)'];
+const START=window.EI_LIB?['VOO','VGS'].map(t=>window.EI_LIB.etfs[t].ef):null;
 const SAMPLE=[
  'EF1;ticker=SAMPLE-500;name=Sample broad US fund;fee=0.05;n=500;vol=15;dd=34;r1=9;r3=14;r5=11;r10=12;asof=sample;h=Alpha Tech 7|Beta Soft 6.5|Gamma Chips 6|Delta Shop 4|Epsilon Social 3|Zeta Search 3.5|Eta Bank 1.8|Theta Health 1.5|Iota Energy 1.2|Kappa Retail 1;sec=Technology 33|Financials 13|Health care 10|Consumer 11|Industrials 8|Communication 9|Other 16',
  'EF1;ticker=SAMPLE-100;name=Sample tech-heavy fund;fee=0.20;n=100;vol=21;dd=35;r1=11;r3=19;r5=13;r10=17;asof=sample;h=Alpha Tech 9|Beta Soft 8.5|Gamma Chips 8.8|Delta Shop 5.5|Epsilon Social 3.8|Zeta Search 5|Lambda Semis 2.5|Mu Stream 2|Nu Software 1.8|Xi Coffee 1;sec=Technology 52|Communication 16|Consumer 18|Health care 5|Industrials 4|Other 5'];
@@ -196,7 +198,8 @@ function draw(){document.dispatchEvent(new Event('ei-draw'));
 const KEY='ei-etf-v1';
 function save(){try{localStorage.setItem(KEY,JSON.stringify({L:F.map(toLine),A}))}catch(e){}}
 function boot(){let d=null;try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
- if(d&&d.L&&d.L.length){F=d.L.map(parse).filter(Boolean);A=d.A||[];$('sampleNote').hidden=!F.some(f=>f.asof==='sample');}else{F=SAMPLE.map(parse);A=[50,50];}
+ if(d&&d.L&&d.L.length){F=d.L.map(parse).filter(Boolean);A=d.A||[];$('sampleNote').hidden=!F.some(f=>f.asof==='sample');}else{F=(START||SAMPLE).map(parse);A=[50,50];}
+ $('sampleNote').hidden=!F.some(f=>f.asof==='sample');
  drawFunds();drawAlloc();draw();}
 const AI={s:null,web:false,busy:false};
 (async()=>{try{AI.s=await window.claude?.use?.("sample")}catch(e){AI.s=null}
@@ -223,7 +226,7 @@ $('add').onclick=()=>{const f=parse($('paste').value);if(!f){$('pmsg').textConte
  if(F.some(x=>x.asof==='sample')){F=[];A=[];}
  const i=EI_T.list().findIndex(x=>key(x.ticker)===key(f.ticker));if(i>=0)F[i]=f;else{if(F.length>=3){$('pmsg').textContent='Up to 3 funds. Remove one first.';return;}F.push(f);}
  $('paste').value='';$('pmsg').textContent=`Added ${f.ticker} with ${f.h.length} holdings.`;$('sampleNote').hidden=!F.some(x=>x.asof==='sample');drawFunds();drawAlloc();draw();save();};
-$('sample').onclick=()=>{F=SAMPLE.map(parse);A=[50,50];$('sampleNote').hidden=false;drawFunds();drawAlloc();draw();save();};
+$('sample').onclick=()=>{F=(START||SAMPLE).map(parse);A=[50,50];$('sampleNote').hidden=!F.some(f=>f.asof==='sample');drawFunds();drawAlloc();draw();save();};
 $('copyAsk').onclick=async()=>{const b=$('copyAsk'),t=b.textContent;try{await navigator.clipboard.writeText('ETF numbers for ');b.textContent='Copied: paste into Claude and add the fund';}catch(e){b.textContent='Type "ETF numbers for" and the fund in Claude';}setTimeout(()=>b.textContent=t,3000);};
 $('funds').addEventListener('click',e=>{const r=e.target.dataset.rm;if(r!==undefined){F.splice(+r,1);A.splice(+r,1);drawFunds();drawAlloc();draw();save();}});
 $('funds').addEventListener('input',readEdits);
@@ -244,7 +247,7 @@ window.EI_T={list:()=>F,rm:i=>{F.splice(i,1);A.splice(i,1);drawFunds();drawAlloc
 .chips button small{font-weight:600;opacity:.7;margin-left:4px}
 .up{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#ffd84a;color:#101418;border-radius:12px;padding:12px 14px;margin-top:6px}
 .up b{font-size:16px}.up a{background:#101418;color:#fff;border-radius:10px;padding:10px 14px;font-weight:800;text-decoration:none;white-space:nowrap}
-</style><script src="library.js"></script>
+</style>
 <script>
 (function(){const L=window.EI_LIB;if(!L)return;const box=document.getElementById('chips'),src=L.etfs;
 document.getElementById('libdate').textContent='Preview data as of '+L.asof+' (prices at close). Figures go out of date: check before relying on them.';
