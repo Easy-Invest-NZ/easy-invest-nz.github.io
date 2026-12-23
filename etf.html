@@ -254,5 +254,6 @@ document.getElementById('libdate').textContent='Preview data as of '+L.asof+' (p
 Object.entries(src).forEach(([t,o])=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');b.innerHTML=t+'<small>'+o.name+'</small>';
 b.dataset.t=t;b.onclick=()=>{const k=x=>String(x).toUpperCase().replace(/[^A-Z0-9]/g,''),i=EI_T.list().findIndex(x=>k(x.ticker)===k(t));if(i>=0){EI_T.rm(i);return;}const p=document.getElementById('paste');p.value=o.ef;document.getElementById('add').click();p.value='';};box.appendChild(b)});const sync=()=>{const k=x=>String(x).toUpperCase().replace(/[^A-Z0-9]/g,''),on=new Set(EI_T.list().map(x=>k(x.ticker)));box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',on.has(k(b.dataset.t))?'true':'false'))};document.addEventListener('ei-draw',()=>setTimeout(sync));sync();})();
 </script>
+<script data-goatcounter="https://easyinvestnz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
