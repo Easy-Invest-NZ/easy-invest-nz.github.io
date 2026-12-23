@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help · Easy Invest NZ</title>
+<meta name="description" content="Easy Invest NZ: learn about shares and research companies, built for Kiwi and Australian investors. Free tools: report builder, ETF comparer and stock comparer, plus a Claude skill with an investor quiz, an 80-module learning journey and company reports.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#5b6470,#9aa4b0);--line:light-dark(#e3e7ec,#2a3139);--panel:light-dark(#f4f6f8,#171d23);--yel:#ffd84a;--yink:#101418}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(36px,6vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(38px,6vw,60px);line-height:1.04;margin:0 0 16px;font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.08;margin:0 0 12px;font-weight:800}
+h3{font-size:20px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.mute{color:var(--mute)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;font-weight:700;text-decoration:none;border:2px solid var(--ink)}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style><style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+nav img{height:44px;width:auto;border-radius:8px;display:block}
+nav a{text-decoration:none;font-weight:600;font-size:15px}
+</style>
+</head><body>
+<div style="background:#ffd84a;color:#101418;text-align:center;font-size:14px;font-weight:700;padding:8px 16px">Education only. Nothing on this site is a recommendation to buy or sell, or personal financial advice.</div>
+<nav><div class="wrap"><a href="index.html" style="display:block"><img src="logo.png" alt="Easy Invest NZ home"></a><b style="margin-right:auto"></b><a href="index.html#tools">Tools</a><a href="index.html#samples">Sample reports</a><a href="index.html#skill">Get the skill</a><a href="quiz.html">Quiz</a><a href="learn.html">Learn</a><a href="calculator.html">Calculator</a><a href="help.html">Help</a></div></nav>
+<style>
+.q{border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0}
+.q h3{font-size:18px;margin-bottom:10px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:6px 0;cursor:pointer;font-size:16px}
+.opt:has(input:checked){border-color:var(--ink);background:var(--panel);font-weight:700}
+.opt input{margin-top:5px;accent-color:#101418;width:18px;height:18px;flex:none}
+.part{font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-top:32px}
+[hidden]{display:none!important}
+.bar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px max(5vw,16px);display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+button{font:700 16px Manrope,sans-serif;min-height:48px;padding:0 22px;border-radius:12px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}
+.res{background:var(--yel);color:var(--yink);border-radius:20px;padding:clamp(20px,3vw,32px);margin-top:8px}
+.res .big{font-size:clamp(36px,6vw,56px);font-weight:800;line-height:1}
+.miss{border-left:4px solid var(--ink);padding:4px 0 4px 14px;margin:12px 0}
+.ok{color:light-dark(#1E7B34,#6fd08a);font-weight:800}
+</style>
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+.box{border:1px solid var(--line);border-radius:18px;padding:20px}
+label{display:block;font-size:14px;font-weight:700;color:var(--mute);margin:14px 0 6px}
+input,select{width:100%;font:600 17px Manrope,sans-serif;min-height:46px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stg button{font:700 15px Manrope,sans-serif;min-height:52px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;text-align:left;padding:8px 12px;line-height:1.2}
+.stg button small{display:block;font-weight:600;color:var(--mute);font-size:13px}
+.stg button[aria-pressed=true]{border-color:var(--ink);background:var(--yel);color:#101418}
+.stg button[aria-pressed=true] small{color:#101418}
+.big{background:var(--yel);color:#101418;border-radius:20px;padding:clamp(18px,3vw,28px)}
+.big .v{font-size:clamp(38px,6vw,58px);font-weight:800;line-height:1}
+.big .s{font-weight:700;margin-top:6px}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-variant-numeric:tabular-nums}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+tr.me td{font-weight:800;background:var(--panel)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:middle}
+svg text{font:600 12px Manrope,sans-serif;fill:var(--mute)}
+</style>
+<style>
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:700;font-size:18px;padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;line-height:1;font-weight:600}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute)}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.toc a{border:2px solid var(--ink);border-radius:999px;padding:6px 14px;font-weight:700;text-decoration:none;font-size:15px}
+#q{width:100%;font:600 17px Manrope,sans-serif;min-height:48px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+code{background:var(--panel);border-radius:6px;padding:2px 6px}
+</style>
+<main class="band"><div class="wrap" style="max-width:860px">
+<h1>Help</h1>
+<p style="font-size:19px">Answers to common questions about the tools, the quiz, the Claude skill and the reports.</p>
+<input id="q" type="search" placeholder="Search help, e.g. install, usage, BUY" aria-label="Search help">
+<p id="none" class="mute" hidden style="margin-top:12px">No matches. Try another word, or message @easyinvestnz.</p>
+<div class="toc"><a href="#s0">Getting started</a><a href="#s1">The free tools</a><a href="#s2">The Claude skill</a><a href="#s3">Reading a report</a><a href="#s4">Privacy and advice</a></div>
+<h2 id="s0" style="margin-top:36px">Getting started</h2><details><summary>What is Easy Invest NZ?</summary><p>Free investing education for Kiwis and Aussies: a 6-minute quiz that finds your stage, an 80-module learning path, free tools (report builder, stock comparer, ETF comparer, growth calculator) and sample reports. Everything is general education, not personal financial advice.</p></details><details><summary>Where should I start?</summary><p>Take the <a href='quiz.html'>investor quiz</a>. It places you at one of four stages (Starter, Builder, Stock picker, Analyst) and links you to the right modules on the <a href='learn.html'>Learn page</a>.</p></details><details><summary>Do I need an account?</summary><p>No. The website, quiz, calculator and tools all work without signing up. You only need a Claude account if you want the skill, the Quick report, or the 'Fill in with Claude' buttons.</p></details><details><summary>Is it really free?</summary><p>Yes. Everything on the site is free. The Claude skill is free too; it runs on your own Claude account, and Claude's free plan is enough to start.</p></details><h2 id="s1" style="margin-top:36px">The free tools</h2><details><summary>How do I use the report builder?</summary><p>Open the <a href='builder.html'>report builder</a>, tap a company in the preview library, then change the growth, profit growth, share count and exit P/E to your own view. The verdict appears once you change a number, because it's a verdict on your forecast.</p></details><details><summary>Why does the report builder start where it does?</summary><p>Most companies start from their latest Easy Invest report's base case, so the builder opens on the same numbers as the report. Tesla starts from analysts' forecasts. Change any number you disagree with.</p></details><details><summary>How do I compare stocks or ETFs?</summary><p>Open the <a href='compare.html'>stock comparer</a> or <a href='etf.html'>ETF comparer</a> and tap up to 4 companies or 2 to 3 funds from the preview library. The comparer highlights the best figure on each row; the ETF comparer shows how much funds overlap.</p></details><details><summary>The company or fund I want isn't in the library</summary><p>The preview library has 20 companies and 7 ETFs. For any other listed company or fund, use the 'Claude version' link on each tool (needs a free Claude account) or get the <a href='index.html#skill'>Easy Invest skill</a>, which works on every listed company and fund.</p></details><details><summary>How old is the data?</summary><p>Each tool shows the date the preview figures were taken. They're refreshed about once a month. Prices move every day, so always check current figures before relying on them.</p></details><details><summary>How does the growth calculator work?</summary><p>Pick your stage and the yearly return fills in (Starter 4%, Builder 7%, Stock picker 9%, Analyst 11%). Add what you have, what you'll add and for how long. These rates are assumptions for illustration, not promises; you can change them.</p></details><h2 id="s2" style="margin-top:36px">The Claude skill</h2><details><summary>How do I install the skill?</summary><p>1. <a href='easy-invest-nz-report.skill' download>Download the skill</a>. 2. Open <a href='https://claude.ai'>claude.ai</a> and sign in. 3. In Settings → Capabilities, turn on Code execution and file creation. 4. Open Customize → Skills (or Plugins → Add → Upload on some versions) and upload the file. 5. Start a new chat and type <code>easy invest</code>.</p></details><details><summary>The upload says the file isn't valid</summary><p>Make sure you upload the file ending in <b>.skill</b> exactly as downloaded. If your computer unzipped it or renamed it, download it again. On a phone, it's easier to add skills from a computer.</p></details><details><summary>Claude doesn't seem to use the skill</summary><p>Start a new chat and type <code>easy invest</code>. Check the skill is switched on under Customize → Skills, and that Code execution and file creation is on in Settings → Capabilities.</p></details><details><summary>I ran out of usage on the free plan</summary><p>Full company reports do a lot of research, so the free plan may run out after one or two a day. The quiz, lessons and tools are light. Usage resets over time; see Claude's plans if you want more.</p></details><details><summary>Can I email the skill to a friend?</summary><p>Yes, but some email services block attachments like this. Share the website link instead: they can download it from the Get the skill section.</p></details><details><summary>How do I get the latest version?</summary><p>Download it again from the <a href='index.html#skill'>Get the skill</a> section and upload it in Claude, replacing the old one. The website always has the newest version.</p></details><h2 id="s3" style="margin-top:36px">Reading a report</h2><details><summary>What do BUY, WATCH and AVOID mean?</summary><p>They describe the expected yearly return on the report's base-case numbers: BUY at 12.5% a year or more, WATCH at 8 to 12%, AVOID under 8%. They are not recommendations for you: they don't know your goals or situation.</p></details><details><summary>What is the Business Quality Score?</summary><p>A score out of 10 for the business itself: growth, moat, management, finances and the ten-year outlook. It rates the business, not the share price, so a great business can still be AVOID if the price is too high.</p></details><details><summary>What are the buying prices?</summary><p>Start buying, buy more and load the boat are the share prices where the base case would return 12%, 15% and 20% a year. The bear-case value is a risk measure, not a buying price.</p></details><details><summary>Why are sample reports out of date?</summary><p>They show how the method works at one point in time. Prices and figures change after every result, so treat them as learning examples only. Watch the <a href='index.html#learn'>60-second explainer</a> for a walk-through.</p></details><h2 id="s4" style="margin-top:36px">Privacy and advice</h2><details><summary>Do you store my quiz answers or numbers?</summary><p>No. The quiz, calculator and tools run in your browser. Your stage may be remembered on your own device so the calculator can start on it; nothing is sent to us.</p></details><details><summary>Is this financial advice?</summary><p>No. Everything here is general education about how shares, companies and markets work. It doesn't consider your goals, finances or situation, and it isn't a recommendation to buy or sell. For personal advice, talk to a licensed financial adviser.</p></details><details><summary>How do I get in touch?</summary><p>Follow and message <b>@easyinvestnz</b> on social media.</p></details>
+</div></main>
+<script>
+const q=document.getElementById('q');q.addEventListener('input',()=>{const t=q.value.trim().toLowerCase();let n=0;document.querySelectorAll('details').forEach(d=>{const m=!t||d.textContent.toLowerCase().includes(t);d.hidden=!m;if(m)n++;d.open=!!t&&m});document.querySelectorAll('main h2').forEach(h=>{let e=h.nextElementSibling,any=false;while(e&&e.tagName==='DETAILS'){if(!e.hidden)any=true;e=e.nextElementSibling}h.hidden=!any});document.getElementById('none').hidden=n>0});
+</script>
+<footer class="band" style="padding-block:24px;border-top:1px solid var(--line)"><div class="wrap mute" style="font-size:14px">© 2026 Easy Invest NZ · General education, not financial advice.</div></footer>
+</body></html>
