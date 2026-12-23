@@ -80,12 +80,12 @@ svg text{font:600 12px Manrope,sans-serif;fill:var(--mute)}
  <label>I am a…</label>
  <div class="stg" id="stg">
   <button type="button" data-r="4" data-i="0">Starter<small>savings, term deposits · 4%</small></button>
-  <button type="button" data-r="7.5" data-i="1">Builder<small>low-cost index ETFs · 7.5%</small></button>
-  <button type="button" data-r="10" data-i="2">Stock picker<small>researched shares · 10%</small></button>
-  <button type="button" data-r="12" data-i="3">Analyst<small>disciplined valuation · 12%</small></button>
+  <button type="button" data-r="7" data-i="1">Builder<small>low-cost index ETFs · 7%</small></button>
+  <button type="button" data-r="9" data-i="2">Stock picker<small>researched shares · 9%</small></button>
+  <button type="button" data-r="11" data-i="3">Analyst<small>disciplined valuation · 11%</small></button>
  </div>
  <label for="rate">Yearly return (%) <span style="font-weight:500">· change it to your own view</span></label>
- <input id="rate" type="number" step="0.1" inputmode="decimal" value="7.5">
+ <input id="rate" type="number" step="0.1" inputmode="decimal" value="7">
  <label for="start">I have now ($)</label>
  <input id="start" type="number" step="100" inputmode="decimal" value="1000">
  <div class="row2">
@@ -107,7 +107,7 @@ svg text{font:600 12px Manrope,sans-serif;fill:var(--mute)}
 </div></main>
 <script>
 const $=i=>document.getElementById(i);
-const ST=[["Starter",4,"#9aa4b0"],["Builder",7.5,"#2e6f8e"],["Stock picker",10,"#c08a00"],["Analyst",12,"#101418"]];
+const ST=[["Starter",4,"#9aa4b0"],["Builder",7,"#2e6f8e"],["Stock picker",9,"#c08a00"],["Analyst",11,"#101418"]];
 let sel=1;
 const fmt=v=>'$'+Math.round(v).toLocaleString('en-NZ');
 function grow(r,start,yearly,yrs,real){const out=[start];let b=start;const inf=real?0.025:0;for(let y=1;y<=yrs;y++){b=b*(1+r)+yearly*(1+r/2);out.push(b/Math.pow(1+inf,y));}return out}
