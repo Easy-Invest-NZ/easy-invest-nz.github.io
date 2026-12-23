@@ -163,6 +163,7 @@ input,select{display:block;width:100%;font:500 16px Manrope,sans-serif;min-heigh
    td.B{background:light-dark(#dff3e6,#173323)}td.W{background:light-dark(#fff3cf,#3a3014)}td.A{background:light-dark(#fde2df,#3a1a18)}
    td.me{outline:3px solid var(--ink);outline-offset:-3px}
    </style>
+   <p class="eduline" style="margin:0 0 12px;padding:8px 12px;border-left:4px solid #F4B742;background:rgba(244,183,66,.14);font-weight:700;font-size:15px">For educational purposes only. Not financial advice.</p>
    <div class="key">
     <div style="font-weight:700">Yearly return if you buy today, on your numbers</div>
     <div class="big" id="ret">—</div>
@@ -235,7 +236,7 @@ function create(opts){
 async function save(filename,bytes){const blob=new Blob([bytes],{type:'application/pdf'});let dl=null;try{dl=await window.claude?.use?.('downloads')}catch(e){dl=null}
  if(dl){await dl.save({filename,data:blob});return 'saved'}
  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return 'saved'}
-function header(d,title,sub,date){d.rect(0,0,d.W,74,'#F3F0EB');d.text(d.M,32,'EASY',13,true,'#F4B742');d.text(d.M+38,32,'INVEST NZ',13,true,'#03153F');d.text(d.W-d.M-d.width('@easyinvestnz',8.5,false),32,'@easyinvestnz',8.5,false,'#8A8F98');d.text(d.M,58,title,18,true,'#03153F');if(date)d.text(d.W-d.M-d.width(date,8.5,false),58,date,8.5,false,'#8A8F98');d.y=86;if(sub){d.para(sub,{size:9,col:'#8A8F98'});d.space(4)}}
+function header(d,title,sub,date){d.rect(0,0,d.W,74,'#F3F0EB');d.text(d.M,32,'EASY',13,true,'#F4B742');d.text(d.M+38,32,'INVEST NZ',13,true,'#03153F');d.text(d.W-d.M-d.width('@easyinvestnz',8.5,false),32,'@easyinvestnz',8.5,false,'#8A8F98');d.text(d.M,58,title,18,true,'#03153F');if(date)d.text(d.W-d.M-d.width(date,8.5,false),58,date,8.5,false,'#8A8F98');d.y=86;if(sub){d.para(sub,{size:9,col:'#8A8F98'})}d.rect(d.M,d.y+2,4,16,'#F4B742');d.text(d.M+10,d.y+14,'For educational purposes only. Not financial advice.',9.5,true,'#03153F');d.y+=26}
 const DISC='General information only. This is not financial advice and does not consider your objectives, financial situation or needs. Forecasts are estimates and may be wrong, and share prices can fall. Do your own research or speak to a licensed financial adviser.';
 return {create,save,header,DISC,clean}})();
 
@@ -298,7 +299,7 @@ function draw(){
  $('need').textContent=o.ni0>0?`To earn 12% a year from ${money(p)} at a ${o.pe.toFixed(1)}× exit P/E, net income needs to reach about ${mil(reqNI)} in ${o.H}: ${pct(reqG)} growth a year, against your ${pct(o.ng)}.`:`To earn 12% a year from ${money(p)} at a ${o.pe.toFixed(1)}× exit P/E, net income needs to reach about ${mil(reqNI)} in ${o.H}, against your ${mil(c.ni)}.`;
  const ps=[.75,.9,1,1.1,1.25],ds=[-.04,-.02,0,.02,.04],key=prof?'ng':'m';
  $('sens').innerHTML=`<tr><th>${prof?'Profit growth':'Margin'} \\ P/E</th>`+ps.map(f=>`<th>${(o.pe*f).toFixed(1)}×</th>`).join('')+'</tr>'+ds.map(dd=>'<tr><th>'+pct(o[key]+dd)+'</th>'+ps.map(f=>{const r=calc({...o,[key]:o[key]+dd,pe:o.pe*f}).ret,k=isFinite(r)?rateOf(r)[1]:'A';return`<td class="${k}${!dd&&f===1?' me':''}">${isFinite(r)?pct(r):'n/a'}</td>`}).join('')+'</tr>').join('');
- window._sum=`${o.name}: Easy Invest report builder (my numbers)\nPrice ${money(p)} · forecast year ${o.H}\nRevenue ${mil(c.revH)} (${pct(o.g)} a year) · net income ${mil(c.ni)} · margin ${pct(c.mm)}\nShares ${pct(o.s)} a year · EPS ${money(c.eps)} · exit P/E ${o.pe.toFixed(1)}×\nValue ${money(c.val)} · return ${pct(c.ret)} a year · ${$('rating').textContent}\nStart buying ${money(a)} · buy more ${money(b)} · load the boat ${money(d)}\nMy assumptions, not advice.`;
+ window._sum=`${o.name}: Easy Invest report builder (my numbers)\nFor educational purposes only. Not financial advice.\nPrice ${money(p)} · forecast year ${o.H}\nRevenue ${mil(c.revH)} (${pct(o.g)} a year) · net income ${mil(c.ni)} · margin ${pct(c.mm)}\nShares ${pct(o.s)} a year · EPS ${money(c.eps)} · exit P/E ${o.pe.toFixed(1)}×\nValue ${money(c.val)} · return ${pct(c.ret)} a year · ${$('rating').textContent}\nStart buying ${money(a)} · buy more ${money(b)} · load the boat ${money(d)}\nMy assumptions, not advice.`;
 }
 function setMode(x){mode='g';draw();}
 function fill(o){o={...o};const n=(+o.H||0)-(+o.y0||0),ni0=+o.ni0,rev0=+o.rev0,g=+o.g/100,m=+o.m/100;
