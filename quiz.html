@@ -143,13 +143,14 @@ document.getElementById('go').onclick=()=>{
  r+=`<p><b>To move up:</b> ${S0[2]}</p>`;
  if(over.length)r+=`<h3 style="margin-top:20px">Skills to double-check</h3><p>You rated these highly, but missed or weren't sure on the matching question, so they counted as "A little":</p><ul>`+over.map(([q,v])=>`<li><b>${esc(q[0])}</b> You said "${SL[v]}". Revisit ${q[2]}.</li>`).join('')+'</ul>';
  r+=`<h3 style="margin-top:20px">Good places to start</h3><ul>`+NEXT[c].map(x=>`<li>${x}</li>`).join('')+'</ul>';
- r+=`<div style="display:flex;gap:10px;flex-wrap:wrap;margin:18px 0"><a class="btn pri" href="learn.html#stage${st+1}">Start the ${S0[0]} modules</a><a class="btn" href="index.html#tools">Try the free tools</a></div>`;
+ r+=`<div style="display:flex;gap:10px;flex-wrap:wrap;margin:18px 0"><a class="btn pri" href="learn.html#stage${st+1}">Start the ${S0[0]} modules</a><a class="btn" href="index.html#tools">Try the free tools</a><button class="btn" id="share" type="button">Share my result</button></div><p id="shared" class="mute" hidden style="margin-top:-6px">Copied. Paste it anywhere to share.</p>`;
  const miss=K.map((q,i)=>[q,i]).filter(([q,i])=>!right[i]);
  r+=`<h2 style="margin-top:28px">Your knowledge check</h2>`;
  r+=miss.length?`<p>${right.filter(Boolean).length} right, ${wrong.filter(Boolean).length} wrong, ${kv.filter(v=>v===-1).length} not sure. Here's what you missed:</p>`+miss.map(([q,i])=>`<div class="miss"><div class="mute" style="font-size:13px;font-weight:700">${kv[i]===-1?'Not sure':'Wrong'} · learn it in ${q[4]}</div><b>${esc(q[0])}</b><div>Answer: <span class="ok">${esc(q[1][0])}</span></div><div class="mute">${esc(q[3])}</div></div>`).join(''):'<p class="ok">7 out of 7. Every knowledge question right.</p>';
  r+=`<p class="mute" style="margin-top:24px;font-size:15px">This is general education about how investors at this stage often approach things, not advice for your situation. For personal advice, see a licensed financial adviser.</p><button onclick="location.reload()" style="background:var(--bg);color:var(--ink)">Retake the quiz</button>`;
  document.getElementById('quiz').hidden=true;document.getElementById('bar').hidden=true;
  const R=document.getElementById('result');R.innerHTML=r;R.hidden=false;window.scrollTo(0,0);
+ const sh=document.getElementById('share');if(sh)sh.onclick=async()=>{const an=/^[AEIOU]/.test(S0[0])?'an':'a';const t=`I'm ${an} ${S0[0]} investor on the Easy Invest NZ quiz. Find your stage:`,u='https://easyinvestnz.co.nz/quiz.html';try{if(navigator.share){await navigator.share({title:'Easy Invest NZ investor quiz',text:t,url:u});return}}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(t+' '+u);document.getElementById('shared').hidden=false}catch(e){prompt('Copy this to share:',t+' '+u)}};
  try{localStorage.setItem('ei_stage',JSON.stringify({stage:S0[0],score:tot,date:new Date().toISOString().slice(0,10)}))}catch(e){}
 };
 </script>
