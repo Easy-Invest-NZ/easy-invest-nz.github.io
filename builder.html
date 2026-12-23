@@ -96,16 +96,16 @@ input,select{display:block;width:100%;font:500 16px Manrope,sans-serif;min-heigh
      <div><label for="H">Forecast year</label><input id="H" type="number" step="1" inputmode="numeric" value="2029"></div>
     </div>
    </fieldset>
-   <fieldset><legend>Your forecast for the forecast year</legend>
-    <label style="margin-top:6px">Revenue, as</label>
-    <div class="seg" role="group" aria-label="Revenue input"><button type="button" id="mG" aria-pressed="true">Growth a year</button><button type="button" id="mR" aria-pressed="false">A dollar figure</button></div>
+   <fieldset><legend>Your forecast: growth a year to the forecast year</legend>
     <div class="row">
-     <div id="gBox"><label for="g">Revenue growth a year (%)</label><input id="g" type="number" step="any" inputmode="decimal" value="12"></div>
-     <div id="rBox" hidden><label for="revH">Revenue in forecast year (millions)</label><input id="revH" type="number" step="any" inputmode="decimal" value="28000"></div>
-     <div><label for="m">Net margin (%)</label><input id="m" type="number" step="any" inputmode="decimal" value="17"></div>
+     <div><label for="g">Revenue growth a year (%)</label><input id="g" type="number" step="any" inputmode="decimal" value="12"><div class="hint">How fast sales grow.</div></div>
+     <div id="ngBox"><label for="ng">Net income growth a year (%)</label><input id="ng" type="number" step="any" inputmode="decimal" value="14"><div class="hint">How fast profit grows. Faster than revenue means margins rise.</div></div>
+     <div id="mBox" hidden><label for="m">Net margin in the forecast year (%)</label><input id="m" type="number" step="any" inputmode="decimal" value="17"><div class="hint">This company isn't profitable yet, so growth from today's profit doesn't work. Set the margin you expect instead.</div></div>
      <div><label for="s">Share count change a year (%)</label><input id="s" type="number" step="any" inputmode="decimal" value="-1.5"><div class="hint">Negative = buybacks. Positive = dilution.</div></div>
      <div><label for="dy">Dividend yield (%)</label><input id="dy" type="number" step="any" inputmode="decimal" value="1"></div>
     </div>
+    <p class="hint" id="impl" style="margin-top:8px"></p>
+    <input id="revH" type="hidden" value="">
    </fieldset>
    <fieldset><legend>What the market pays then</legend>
     <div class="row">
@@ -167,10 +167,10 @@ input,select{display:block;width:100%;font:500 16px Manrope,sans-serif;min-heigh
    <div class="chk"><h2>What you need to believe</h2><p id="need"></p></div>
 
    <div class="chk"><h2>If you're a bit wrong</h2>
-    <p class="hint" style="margin-bottom:8px">Yearly return as your margin and exit P/E move. Your case is outlined.</p>
+    <p class="hint" style="margin-bottom:8px">Yearly return as your profit growth and exit P/E move. Your case is outlined.</p>
     <div class="scroll"><table id="sens"></table></div>
    </div>
-   <p class="hint" style="margin-top:20px">Sample numbers for a made-up company are loaded to start. Ratings use the Easy Invest rule: BUY at 12.5%+ a year, BUY (marginal) 12–12.5%, WATCH 8–12%, AVOID under 8%. General education, not personal advice.</p>
+   <p class="hint" style="margin-top:20px">Sample numbers for a made-up company are loaded to start. The verdict appears once you change a number, because it's a verdict on your forecast. Verdicts use the Easy Invest rule: BUY at 12.5%+ a year, BUY (marginal) 12–12.5%, WATCH 8–12%, AVOID under 8%. General education, not personal advice.</p>
   </section>
  </div>
 </main>
@@ -178,9 +178,9 @@ input,select{display:block;width:100%;font:500 16px Manrope,sans-serif;min-heigh
 <script>
 {
 const $=i=>document.getElementById(i);
-const ids=['name','cur','price','shares','rev0','ni0','y0','H','g','revH','m','s','dy','pe','pl','ph','pg'];
-const sample={name:'Sample Co',cur:'US$',price:78,shares:1000,rev0:20000,ni0:3000,y0:2026,H:2029,g:12,revH:28000,m:17,s:-1.5,dy:1,pe:22,pl:12,ph:20,pg:12,mode:'g'};
-let mode='g';
+const ids=['name','cur','price','shares','rev0','ni0','y0','H','g','ng','revH','m','s','dy','pe','pl','ph','pg'];
+const sample={name:'Sample Co',cur:'US$',price:78,shares:1000,rev0:20000,ni0:3000,y0:2026,H:2029,g:12,ng:14,revH:28000,m:17,s:-1.5,dy:1,pe:22,pl:12,ph:20,pg:12,mode:'g'};
+let mode='g',touched=false;
 const num=i=>parseFloat($(i).value);
 const cur=()=>$('cur').value;
 const money=(x,d=2)=>isFinite(x)?cur()+x.toLocaleString('en-NZ',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
@@ -194,23 +194,26 @@ function rateOf(r){return r>=.125?['BUY','B']:r>=.12?['BUY (marginal)','B']:r>=.
 function years(H){const now=new Date(),end=new Date(H,11,31);return Math.max((end-now)/(365.25*864e5),.25);}
 function calc(o){
  const t=years(o.H),n=Math.max(o.H-o.y0,0);
- const revH=o.mode==='g'?o.rev0*Math.pow(1+o.g,n):o.revH;
- const ni=revH*o.m,shH=o.shares*Math.pow(1+o.s,t),eps=ni/shH,val=eps*o.pe;
+ const revH=o.rev0*Math.pow(1+o.g,n);
+ const prof=o.ni0>0;const ni=prof?o.ni0*Math.pow(1+o.ng,n):revH*o.m;const mm=revH>0?ni/revH:NaN;
+ const shH=o.shares*Math.pow(1+o.s,t),eps=ni/shH,val=eps*o.pe;
  const ret=val>0?Math.pow(val/o.price,1/t)-1+o.dy:NaN;
  const lad=[.12,.15,.2].map(r=>val/Math.pow(1+r-o.dy,t));
- return{t,n,revH,ni,shH,eps,val,ret,lad};}
+ return{t,n,revH,ni,mm,prof,shH,eps,val,ret,lad};}
 function read(){const o={};ids.forEach(i=>o[i]=$(i).type==='number'?num(i):$(i).value);
- ['g','m','s','dy','pg','pl','ph'].forEach(k=>o[k]=o[k]/100);o.mode=mode;return o;}
+ ['g','ng','m','s','dy','pg','pl','ph'].forEach(k=>o[k]=o[k]/100);o.mode='g';return o;}
 function draw(){
  const o=read();document.querySelectorAll('.yH').forEach(e=>e.textContent=o.H);
  $('sugPe').textContent=isFinite(o.pg)?tablePE(o.pg).toFixed(1):'—';
- if(![o.price,o.shares,o.rev0,o.m,o.pe].every(isFinite)||o.price<=0||o.shares<=0){$('ret').textContent='—';$('rating').textContent='Fill in the numbers';return;}
+ const prof=o.ni0>0;$('ngBox').hidden=!prof;$('mBox').hidden=prof;
+ if(![o.price,o.shares,o.rev0,o.g,o.pe,prof?o.ng:o.m].every(isFinite)||o.price<=0||o.shares<=0){$('ret').textContent='—';$('rating').textContent='Fill in the numbers';return;}
  const c=calc(o);
  $('val').textContent=money(c.val);$('eps').textContent=money(c.eps);$('ni').textContent=mil(c.ni);
  if(!(c.val>0)){$('ret').textContent='n/a';$('rating').textContent='Losses at the forecast year: no value on these numbers';}
- else{$('ret').textContent=pct(c.ret);$('rating').textContent=rateOf(c.ret)[0];}
+ else{$('ret').textContent=pct(c.ret);$('rating').textContent=touched?rateOf(c.ret)[0]:'Change any number to see the verdict on your forecast';}
+ $('impl').textContent=prof&&isFinite(c.mm)?`On your numbers: revenue ${mil(c.revH)} and net income ${mil(c.ni)} in ${o.H}, a net margin of ${pct(c.mm)} (today ${pct(o.ni0/o.rev0)}).`:'';
  const p=o.price,[a,b,d]=c.lad;
- $('zone').textContent=!(c.val>0)?'—':p<=d?'Load the boat':p<=b?'Buy more':p<=a?'Start buying':'Wait';
+ $('zone').textContent=!(c.val>0)||!touched?'—':p<=d?'Load the boat':p<=b?'Buy more':p<=a?'Start buying':'Wait';
  const rows=[['Today\'s price',p,1],['Start buying (12%)',a],['Buy more (15%)',b],['Load the boat (20%)',d],['Your value',c.val]];
  const mx=Math.max(...rows.map(r=>r[1]).filter(isFinite),1);
  $('lad').innerHTML=rows.map(([l,v,now])=>`<div class="lrow${now?' now':''}"><span>${l}</span><div class="bar"><i style="width:${isFinite(v)&&v>0?Math.min(v/mx*100,100):0}%"></i></div><b style="text-align:end">${money(v)}</b></div>`).join('');
@@ -218,28 +221,30 @@ function draw(){
  if(cg>.45)ck.push(['no',`Revenue growth of ${pct(cg)} a year is very rare: only about 1.5% of companies sustain over 45% a year for three years.`]);
  else if(cg>.25)ck.push(['wa',`Revenue growth of ${pct(cg)} a year is fast. Few large companies keep that up for long.`]);
  else ck.push(['ok',`Revenue growth of ${pct(cg)} a year, to ${mil(c.revH)} in ${o.H}.`]);
- if(isFinite(o.ph)&&o.m>o.ph)ck.push(['no',`Your ${pct(o.m)} margin is above the top of the peer range (${pct(o.pl,0)}–${pct(o.ph,0)}). It needs a clear reason.`]);
- else if(isFinite(o.pl)&&o.m<o.pl)ck.push(['wa',`Your ${pct(o.m)} margin is below the peer range (${pct(o.pl,0)}–${pct(o.ph,0)}): a cautious case.`]);
- else if(isFinite(o.pl))ck.push(['ok',`Your ${pct(o.m)} margin sits inside the peer range (${pct(o.pl,0)}–${pct(o.ph,0)}).`]);
- if(isFinite(m0)&&o.rev0>0){const dm=o.m-m0;ck.push([Math.abs(dm)>.08?'wa':'ok',`Today's net margin is ${pct(m0)}, so you're assuming ${dm>=0?'a rise':'a fall'} of ${(Math.abs(dm)*100).toFixed(1)} points.`]);}
+ if(isFinite(o.ph)&&c.mm>o.ph)ck.push(['no',`Your ${pct(c.mm)} margin is above the top of the peer range (${pct(o.pl,0)}–${pct(o.ph,0)}). It needs a clear reason.`]);
+ else if(isFinite(o.pl)&&c.mm<o.pl)ck.push(['wa',`Your ${pct(c.mm)} margin is below the peer range (${pct(o.pl,0)}–${pct(o.ph,0)}): a cautious case.`]);
+ else if(isFinite(o.pl))ck.push(['ok',`Your ${pct(c.mm)} margin sits inside the peer range (${pct(o.pl,0)}–${pct(o.ph,0)}).`]);
+ if(isFinite(m0)&&o.rev0>0){const dm=c.mm-m0;ck.push([Math.abs(dm)>.08?'wa':'ok',`Today's net margin is ${pct(m0)}, so you're assuming ${dm>=0?'a rise':'a fall'} of ${(Math.abs(dm)*100).toFixed(1)} points.`]);}
  if(o.pe>40)ck.push(['wa',`An exit P/E of ${o.pe.toFixed(1)}× needs very strong growth after ${o.H}. On the growth table, ${o.pe.toFixed(0)}× fits roughly ${(o.pe/1.35).toFixed(0)}%+ a year.`]);
  const sug=tablePE(o.pg);if(isFinite(sug)&&o.pe>sug*1.25)ck.push(['wa',`Your exit P/E is well above the ${sug.toFixed(1)}× the growth table gives for ${pct(o.pg,0)} growth after ${o.H}.`]);
  if(o.s>.02)ck.push(['wa',`Shares growing ${pct(o.s)} a year dilutes you: each share owns a smaller slice.`]);
  $('checks').innerHTML=ck.map(([k,t])=>`<li class="${k}">${esc(t)}</li>`).join('');
- const reqV=p*Math.pow(1+.12-o.dy,c.t),reqNI=reqV/o.pe*c.shH,reqRev=o.m>0?reqNI/o.m:NaN,reqG=c.n>0&&reqRev>0?Math.pow(reqRev/o.rev0,1/c.n)-1:NaN;
- $('need').textContent=o.m>0?`To earn 12% a year from ${money(p)} at a ${o.pe.toFixed(1)}× exit P/E and a ${pct(o.m)} margin, the business needs about ${mil(reqRev)} of revenue in ${o.H} (${pct(reqG)} growth a year), against your ${mil(c.revH)}.`:'Set a positive margin to work this out.';
- const ms=[-.03,-.015,0,.015,.03],ps=[.75,.9,1,1.1,1.25];
- $('sens').innerHTML='<tr><th>Margin \\ P/E</th>'+ps.map(f=>`<th>${(o.pe*f).toFixed(1)}×</th>`).join('')+'</tr>'+ms.map(dm=>'<tr><th>'+pct(o.m+dm)+'</th>'+ps.map(f=>{const r=calc({...o,m:o.m+dm,pe:o.pe*f}).ret,k=isFinite(r)?rateOf(r)[1]:'A';return`<td class="${k}${!dm&&f===1?' me':''}">${isFinite(r)?pct(r):'n/a'}</td>`}).join('')+'</tr>').join('');
- window._sum=`${o.name}: Easy Invest report builder (my numbers)\nPrice ${money(p)} · forecast year ${o.H}\nRevenue ${mil(c.revH)} · net margin ${pct(o.m)} · net income ${mil(c.ni)}\nShares ${pct(o.s)} a year · EPS ${money(c.eps)} · exit P/E ${o.pe.toFixed(1)}×\nValue ${money(c.val)} · return ${pct(c.ret)} a year · ${$('rating').textContent}\nStart buying ${money(a)} · buy more ${money(b)} · load the boat ${money(d)}\nMy assumptions, not advice.`;
+ const reqV=p*Math.pow(1+.12-o.dy,c.t),reqNI=reqV/o.pe*c.shH,reqG=c.n>0&&reqNI>0&&o.ni0>0?Math.pow(reqNI/o.ni0,1/c.n)-1:NaN;
+ $('need').textContent=o.ni0>0?`To earn 12% a year from ${money(p)} at a ${o.pe.toFixed(1)}× exit P/E, net income needs to reach about ${mil(reqNI)} in ${o.H}: ${pct(reqG)} growth a year, against your ${pct(o.ng)}.`:`To earn 12% a year from ${money(p)} at a ${o.pe.toFixed(1)}× exit P/E, net income needs to reach about ${mil(reqNI)} in ${o.H}, against your ${mil(c.ni)}.`;
+ const ps=[.75,.9,1,1.1,1.25],ds=[-.04,-.02,0,.02,.04],key=prof?'ng':'m';
+ $('sens').innerHTML=`<tr><th>${prof?'Profit growth':'Margin'} \\ P/E</th>`+ps.map(f=>`<th>${(o.pe*f).toFixed(1)}×</th>`).join('')+'</tr>'+ds.map(dd=>'<tr><th>'+pct(o[key]+dd)+'</th>'+ps.map(f=>{const r=calc({...o,[key]:o[key]+dd,pe:o.pe*f}).ret,k=isFinite(r)?rateOf(r)[1]:'A';return`<td class="${k}${!dd&&f===1?' me':''}">${isFinite(r)?pct(r):'n/a'}</td>`}).join('')+'</tr>').join('');
+ window._sum=`${o.name}: Easy Invest report builder (my numbers)\nPrice ${money(p)} · forecast year ${o.H}\nRevenue ${mil(c.revH)} (${pct(o.g)} a year) · net income ${mil(c.ni)} · margin ${pct(c.mm)}\nShares ${pct(o.s)} a year · EPS ${money(c.eps)} · exit P/E ${o.pe.toFixed(1)}×\nValue ${money(c.val)} · return ${pct(c.ret)} a year · ${$('rating').textContent}\nStart buying ${money(a)} · buy more ${money(b)} · load the boat ${money(d)}\nMy assumptions, not advice.`;
 }
-function setMode(x){mode=x;$('mG').setAttribute('aria-pressed',x==='g');$('mR').setAttribute('aria-pressed',x==='r');$('gBox').hidden=x!=='g';$('rBox').hidden=x!=='r';draw();}
-function fill(o){ids.forEach(i=>{if(o[i]!==undefined)$(i).value=o[i]});setMode(o.mode||'g');}
+function setMode(x){mode='g';draw();}
+function fill(o){o={...o};const n=(+o.H||0)-(+o.y0||0),ni0=+o.ni0,rev0=+o.rev0,g=+o.g/100,m=+o.m/100;
+ if((o.ng===undefined||o.ng==='')&&ni0>0&&rev0>0&&isFinite(g)&&isFinite(m)&&m>0&&n>0)o.ng=+((Math.pow(rev0*Math.pow(1+g,n)*m/ni0,1/n)-1)*100).toFixed(1);
+ ids.forEach(i=>{if(o[i]!==undefined)$(i).value=o[i]});touched=false;setMode('g');}
 const KEY='ei-builder-v1';
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}};
 const store=v=>{try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}};
 function list(){const s=load();$('saved').innerHTML=Object.keys(s).map(k=>`<span>${esc(k)}<button type="button" data-l="${esc(k)}">Load</button><button type="button" data-d="${esc(k)}" aria-label="Delete ${esc(k)}">✕</button></span>`).join('')||'<span class="hint" style="background:none;padding:0">None yet.</span>';}
-$('f').addEventListener('input',draw);$('f').addEventListener('submit',e=>e.preventDefault());
-$('mG').onclick=()=>setMode('g');$('mR').onclick=()=>setMode('r');
+$('f').addEventListener('input',e=>{if(e.target&&['g','ng','m','s','dy','pe','price','shares','rev0','ni0','H','y0','pg','pl','ph'].includes(e.target.id))touched=true;draw();});$('f').addEventListener('submit',e=>e.preventDefault());
+
 $('usePe').onclick=()=>{const v=tablePE(num('pg')/100);if(isFinite(v)){$('pe').value=v.toFixed(1);draw();}};
 const AI={s:null,web:false,busy:false};
 (async()=>{try{AI.s=await window.claude?.use?.("sample")}catch(e){AI.s=null}
