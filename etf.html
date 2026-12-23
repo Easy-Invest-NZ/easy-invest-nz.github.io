@@ -48,6 +48,13 @@ label{display:block;font-size:14px;color:var(--mute);font-weight:600}
 </style>
 <section class="band" style="padding-top:8px">
  <div class="wrap">
+  <div class="lib" id="lib">
+   <h2>Free preview library: Pick 2 or 3 funds</h2>
+   <p class="hint" style="margin:0">Tap funds to add them, then see how much they overlap and where your money really goes.</p>
+   <div class="chips" id="chips"></div>
+   <p class="hint" id="libdate" style="margin:0 0 6px"></p>
+   <div class="up"><span><b>Want any company or fund, with figures fetched fresh?</b><br>The preview has 5 popular funds. The free Easy Invest skill for Claude unlocks every listed company and fund worldwide.</span><a href="index.html#skill">Get the free skill</a></div>
+  </div>
   <div class="paste">
    <b>Get real fund data from Claude.</b>
    <div id="aiBox" hidden style="margin-bottom:12px"><label for="aiq">Fund or ticker</label><div style="display:flex;gap:8px;margin-top:4px"><input id="aiq" placeholder="e.g. VOO" style="margin:0"><button type="button" id="aiGo" class="pri">Fill in with Claude</button></div><p class="hint" id="aimsg" style="margin:6px 0 0">Claude looks up the fund's latest holdings and adds it. Uses your own Claude allowance.</p><p class="hint" id="aisrc" style="margin:4px 0 0"></p></div>
@@ -211,6 +218,22 @@ window.claude?.hot?.snapshot?.(()=>({L:F.map(toLine),A}));
 const st=d=>{if(d&&d.L){F=d.L.map(parse).filter(Boolean);A=d.A||[];drawFunds();drawAlloc();draw();}else boot();};
 window.claude?.hot?.ready?window.claude.hot.ready(st):boot();
 }
+</script>
+<style>
+.lib{border:2px solid var(--ink);border-radius:16px;padding:16px 18px;margin:0 0 16px}
+.lib h2{margin:0 0 4px;font-size:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chips button{font:700 15px Manrope,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips button small{font-weight:600;opacity:.7;margin-left:4px}
+.up{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#ffd84a;color:#101418;border-radius:12px;padding:12px 14px;margin-top:6px}
+.up b{font-size:16px}.up a{background:#101418;color:#fff;border-radius:10px;padding:10px 14px;font-weight:800;text-decoration:none;white-space:nowrap}
+</style><script src="library.js"></script>
+<script>
+(function(){const L=window.EI_LIB;if(!L)return;const box=document.getElementById('chips'),src=L.etfs;
+document.getElementById('libdate').textContent='Preview data as of '+L.asof+' (prices at close). Figures go out of date: check before relying on them.';
+Object.entries(src).forEach(([t,o])=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');b.innerHTML=t+'<small>'+o.name+'</small>';
+b.onclick=()=>{const p=document.getElementById('paste');p.value=o.ef;document.getElementById('add').click();b.setAttribute('aria-pressed','true');p.value='';};box.appendChild(b)});})();
 </script>
 </body>
 </html>
