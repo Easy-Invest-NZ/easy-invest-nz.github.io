@@ -40,6 +40,7 @@ p{margin:0 0 12px;max-width:68ch}
 .btn.pri{background:var(--ink);color:var(--bg)}
 .btn:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:420px){table th,table td{padding-left:6px;padding-right:6px;font-size:14px}}
 </style><style>
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
 nav .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
@@ -114,7 +115,7 @@ svg text{font:600 12px Manrope,sans-serif;fill:var(--mute)}
 <div>
  <div class="big"><div class="s" id="lbl">As a Builder, in 20 years you could have</div><div class="v" id="out">$0</div><div class="s" id="sub"></div></div>
  <svg id="ch" viewBox="0 0 640 260" width="100%" role="img" aria-label="Growth over time for each investor stage"></svg>
- <table><thead><tr><th>Investor stage</th><th>Return</th><th>You put in</th><th>Growth</th><th>End value</th></tr></thead><tbody id="tb"></tbody></table>
+ <div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table><thead><tr><th>Investor stage</th><th>Return</th><th>You put in</th><th>Growth</th><th>End value</th></tr></thead><tbody id="tb"></tbody></table></div>
  <p class="mute" style="font-size:15px;margin-top:16px"><b>These are assumptions, not promises.</b> The Starter, Builder, Stock picker and Analyst rates are illustrations of what each stage might aim for over the long term. Share markets go up and down, and no return is guaranteed. Studies show many people who pick their own shares earn less than a simple index fund, often from fees and buying after prices have already jumped. Learning helps you avoid those mistakes; it doesn't guarantee a higher return. Returns are before tax and fees, compounded once a year, with regular amounts added through the year.</p>
  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn pri" href="quiz.html">Find your stage</a><a class="btn" href="learn.html">Start learning</a></div>
 </div>
@@ -149,6 +150,6 @@ document.querySelectorAll('#stg button').forEach(b=>b.onclick=()=>{sel=+b.datase
 try{const s=JSON.parse(localStorage.getItem('ei_stage')||'null');if(s){const i=["Starter","Builder","Stock picker","Analyst"].indexOf(s.stage);if(i>=0){sel=i;$('rate').value=ST[i][1]}}}catch(e){}
 draw();
 </script>
-<footer class="band" style="padding-block:24px;border-top:1px solid var(--line)"><div class="wrap mute" style="font-size:14px">© 2026 Easy Invest NZ · General education, not financial advice.</div></footer>
+<footer class="band" style="padding-block:24px;border-top:1px solid var(--line)"><div class="wrap mute" style="font-size:14px">© 2026 Easy Invest NZ · General education, not financial advice. · <a href="privacy.html">Privacy &amp; disclaimer</a></div></footer>
 <script data-goatcounter="https://easyinvestnz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>
