@@ -156,7 +156,7 @@ function readEdits(e){const t=e.target,i=+t.dataset.f,k=t.dataset.k;if(isNaN(i)|
  else F[i][k]=parseFloat(t.value);save();draw();}
 function drawAlloc(){while(A.length<F.length)A.push(100/F.length);A.length=F.length;
  $('alloc').innerHTML=F.map((f,i)=>`<div><label for="a${i}">${esc(f.ticker)}: <b id="av${i}"></b></label><input id="a${i}" data-a="${i}" type="range" min="0" max="100" step="5" value="${Math.round(A[i])}"></div>`).join('');}
-function draw(){
+function draw(){document.dispatchEvent(new Event('ei-draw'));
  const n=F.length,tot=A.reduce((x,y)=>x+y,0)||1,w=A.map(a=>a/tot);
  F.forEach((f,i)=>{const e=$('av'+i);if(e)e.textContent=Math.round(w[i]*100)+'%'});
  $('legend').innerHTML=F.map((f,i)=>`<span style="--c:${C[i]}">${esc(f.ticker)}</span>`).join('');
@@ -215,13 +215,13 @@ $('aiGo').onclick=async()=>{const q=$('aiq').value.trim();if(!q){$('aimsg').text
  if(!v||typeof v!=='object'||!v.ticker||!Array.isArray(v.h)||!v.h.length){if(v)$('aimsg').textContent='Claude couldn\'t find that fund\'s holdings. Check the ticker, or use the paste box.';return}
  const f={ticker:String(v.ticker),name:String(v.name||''),fee:+v.fee,n:+v.n,vol:v.vol==null?NaN:+v.vol,dd:v.dd==null?NaN:+v.dd,r1:v.r1==null?NaN:+v.r1,r3:v.r3==null?NaN:+v.r3,r5:v.r5==null?NaN:+v.r5,r10:v.r10==null?NaN:+v.r10,rasof:String(v.rasof||''),asof:String(v.asof||''),h:v.h.filter(x=>Array.isArray(x)&&isFinite(+x[1])).map(x=>[String(x[0]),+x[1]]),sec:(v.sec||[]).filter(x=>Array.isArray(x)&&isFinite(+x[1])).map(x=>[String(x[0]),+x[1]])};
  if(F.some(x=>x.asof==='sample')){F=[];A=[];}
- const i=F.findIndex(x=>key(x.ticker)===key(f.ticker));if(i>=0)F[i]=f;else{if(F.length>=3){$('aimsg').textContent='Up to 3 funds. Remove one first.';return}F.push(f);}
+ const i=EI_T.list().findIndex(x=>key(x.ticker)===key(f.ticker));if(i>=0)F[i]=f;else{if(F.length>=3){$('aimsg').textContent='Up to 3 funds. Remove one first.';return}F.push(f);}
  $('sampleNote').hidden=!F.some(x=>x.asof==='sample');drawFunds();drawAlloc();draw();save();aiSources(v.sources);$('aiq').value='';
  $('aimsg').textContent=`Added ${f.ticker} with ${f.h.length} holdings${f.asof?' (as of '+f.asof+')':''}. Check any figure that looks off.`;};
 
 $('add').onclick=()=>{const f=parse($('paste').value);if(!f){$('pmsg').textContent='That line should start with EF1; and include holdings. Ask Claude for "ETF numbers for" a fund.';return;}
  if(F.some(x=>x.asof==='sample')){F=[];A=[];}
- const i=F.findIndex(x=>key(x.ticker)===key(f.ticker));if(i>=0)F[i]=f;else{if(F.length>=3){$('pmsg').textContent='Up to 3 funds. Remove one first.';return;}F.push(f);}
+ const i=EI_T.list().findIndex(x=>key(x.ticker)===key(f.ticker));if(i>=0)F[i]=f;else{if(F.length>=3){$('pmsg').textContent='Up to 3 funds. Remove one first.';return;}F.push(f);}
  $('paste').value='';$('pmsg').textContent=`Added ${f.ticker} with ${f.h.length} holdings.`;$('sampleNote').hidden=!F.some(x=>x.asof==='sample');drawFunds();drawAlloc();draw();save();};
 $('sample').onclick=()=>{F=SAMPLE.map(parse);A=[50,50];$('sampleNote').hidden=false;drawFunds();drawAlloc();draw();save();};
 $('copyAsk').onclick=async()=>{const b=$('copyAsk'),t=b.textContent;try{await navigator.clipboard.writeText('ETF numbers for ');b.textContent='Copied: paste into Claude and add the fund';}catch(e){b.textContent='Type "ETF numbers for" and the fund in Claude';}setTimeout(()=>b.textContent=t,3000);};
@@ -232,6 +232,7 @@ addEventListener('claude:export',e=>e.detail.setRows('#tbl',F.map(f=>({Fund:f.ti
 window.claude?.hot?.snapshot?.(()=>({L:F.map(toLine),A}));
 const st=d=>{if(d&&d.L){F=d.L.map(parse).filter(Boolean);A=d.A||[];drawFunds();drawAlloc();draw();}else boot();};
 window.claude?.hot?.ready?window.claude.hot.ready(st):boot();
+window.EI_T={list:()=>F,rm:i=>{F.splice(i,1);A.splice(i,1);drawFunds();drawAlloc();draw();save();}};
 }
 </script>
 <style>
@@ -248,7 +249,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(st):boot();
 (function(){const L=window.EI_LIB;if(!L)return;const box=document.getElementById('chips'),src=L.etfs;
 document.getElementById('libdate').textContent='Preview data as of '+L.asof+' (prices at close). Figures go out of date: check before relying on them.';
 Object.entries(src).forEach(([t,o])=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');b.innerHTML=t+'<small>'+o.name+'</small>';
-b.onclick=()=>{const p=document.getElementById('paste');p.value=o.ef;document.getElementById('add').click();b.setAttribute('aria-pressed','true');p.value='';};box.appendChild(b)});})();
+b.dataset.t=t;b.onclick=()=>{const k=x=>String(x).toUpperCase().replace(/[^A-Z0-9]/g,''),i=EI_T.list().findIndex(x=>k(x.ticker)===k(t));if(i>=0){EI_T.rm(i);return;}const p=document.getElementById('paste');p.value=o.ef;document.getElementById('add').click();p.value='';};box.appendChild(b)});const sync=()=>{const k=x=>String(x).toUpperCase().replace(/[^A-Z0-9]/g,''),on=new Set(EI_T.list().map(x=>k(x.ticker)));box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',on.has(k(b.dataset.t))?'true':'false'))};document.addEventListener('ei-draw',()=>setTimeout(sync));sync();})();
 </script>
 </body>
 </html>
