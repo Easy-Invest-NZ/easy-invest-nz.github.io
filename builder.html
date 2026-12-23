@@ -57,7 +57,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
    <p class="note">Put in your own forecast and see what it means for the share price you're paying. Built on your assumptions, not Easy Invest's. A tool for testing your own view, not advice.</p>
   </div>
   <div style="display:flex;gap:8px;flex-wrap:wrap">
-   <button id="copy" class="pri">Copy summary</button>
+   <button id="pdf" class="pri">Download PDF</button>
+   <button id="copy">Copy summary</button>
    <button id="reset">Load sample</button>
   </div>
  </div>
@@ -193,6 +194,53 @@ input,select{display:block;width:100%;font:500 16px Manrope,sans-serif;min-heigh
 </main>
 
 <script>
+/* Easy Invest mini PDF writer: A4, Helvetica, text, boxes, tables. No outside libraries. */
+const EIPDF=(()=>{
+const WR=[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+const WB=[278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584];
+const MAP={'\u2014':'-','\u2013':'-','\u2212':'-','\u00d7':'x','\u2019':"'",'\u2018':"'",'\u201c':'"','\u201d':'"','\u2026':'...','\u2192':'->','\u2265':'>=','\u2264':'<=','\u00a0':' ','\u2022':'\u00b7'};
+const clean=s=>String(s==null?'':s).replace(/[\u2014\u2013\u2212\u00d7\u2019\u2018\u201c\u201d\u2026\u2192\u2265\u2264\u00a0\u2022]/g,c=>MAP[c]).replace(/[^\x20-\x7e\u00a0-\u00ff]/g,'');
+const cw=(c,b)=>{const k=c.charCodeAt(0);return k>=32&&k<=126?(b?WB:WR)[k-32]:(k===183?278:556)};
+const width=(s,size,b)=>{let w=0;for(const c of clean(s))w+=cw(c,b);return w*size/1000};
+const esc=s=>clean(s).replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');
+const rgb=h=>{h=h.replace('#','');return [0,2,4].map(i=>(parseInt(h.substr(i,2),16)/255).toFixed(3)).join(' ')};
+function wrap(s,size,b,maxW){const out=[];for(const para of clean(s).split('\n')){let line='';for(const w of para.split(/\s+/).filter(Boolean)){const t=line?line+' '+w:w;if(width(t,size,b)<=maxW||!line)line=t;else{out.push(line);line=w}}out.push(line)}return out}
+function create(opts){
+ const W=595.28,H=841.89,M=42,pages=[];let cur=null,y=0;const foot=(opts&&opts.footer)||'';
+ const page=()=>{cur=[];pages.push(cur);y=M};
+ const ensure=h=>{if(y+h>H-M-18)page()};
+ const op=s=>cur.push(s);
+ const text=(x,yy,s,size,b,col)=>op(`BT /${b?'F2':'F1'} ${size} Tf ${rgb(col||'#323232')} rg ${x.toFixed(2)} ${(H-yy).toFixed(2)} Td (${esc(s)}) Tj ET`);
+ const rect=(x,yy,w,h,col)=>op(`${rgb(col)} rg ${x.toFixed(2)} ${(H-yy-h).toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)} re f`);
+ const line=(x1,y1,x2,y2,col,lw)=>op(`${rgb(col||'#D9D4CC')} RG ${lw||0.6} w ${x1} ${H-y1} m ${x2} ${H-y2} l S`);
+ page();
+ const api={W,H,M,get y(){return y},set y(v){y=v},ensure,text,rect,line,width,wrap,
+  space(h){y+=h},
+  para(s,{size=10,b=false,col='#323232',x=M,w=W-2*M,lead=1.35}={}){for(const l of wrap(s,size,b,w)){ensure(size*lead);text(x,y+size,l,size,b,col);y+=size*lead}},
+  heading(s,{size=13,col='#03153F',rule='#F4B742'}={}){ensure(size*2.4+30);y+=8;text(M,y+size,s,size,true,col);y+=size+5;rect(M,y,40,2,rule);y+=10},
+  bullets(arr,{size=10,col='#323232',dot='#F4B742'}={}){for(const s of (arr||[])){const ls=wrap(s,size,false,W-2*M-14);ensure(size*1.35*Math.min(ls.length,2));rect(M+2,y+size*0.45,3.5,3.5,dot);ls.forEach(l=>{ensure(size*1.35);text(M+14,y+size,l,size,false,col);y+=size*1.35})}},
+  box(s,{size=10,fill='#F3F0EB',col='#323232',title='',tcol='#03153F'}={}){const ls=wrap(s,size,false,W-2*M-24);const hh=(title?size*1.6:0)+ls.length*size*1.35+16;ensure(hh);rect(M,y,W-2*M,hh,fill);let yy=y+10;if(title){text(M+12,yy+size,title,size,true,tcol);yy+=size*1.6}ls.forEach(l=>{text(M+12,yy+size,l,size,false,col);yy+=size*1.35});y+=hh+8},
+  stats(items,{cols=3}={}){const cwid=(W-2*M)/cols,rowH=40;for(let i=0;i<items.length;i+=cols){ensure(rowH+4);rect(M,y,W-2*M,rowH,'#03153F');items.slice(i,i+cols).forEach(([lab,val],j)=>{const x=M+j*cwid+10;text(x,y+14,String(lab).toUpperCase(),7,true,'#F4B742');text(x,y+31,val,12,true,'#FFFFFF')});y+=rowH+2}y+=8},
+  table(head,rows,{widths,size=9,align}={}){const tw=W-2*M,n=head.length,ws=widths||Array(n).fill(tw/n),rh=size*2;const al=align||head.map((_,i)=>i?'r':'l');if(rows.length<=12)ensure(rh*(rows.length+1)+4);const drawRow=(cells,bold,fill,col)=>{ensure(rh);if(fill)rect(M,y,tw,rh,fill);let x=M;cells.forEach((c,i)=>{const s=String(c==null?'':c),cw2=width(s,size,bold);const tx=al[i]==='r'?x+ws[i]-6-cw2:x+6;text(tx,y+rh/2+size*0.35,s,size,bold,col);x+=ws[i]});y+=rh};drawRow(head,true,'#03153F','#FFFFFF');rows.forEach((r,k)=>drawRow(r,false,k%2?'#F3F0EB':null));y+=8},
+  bytes(){const objs=[];const add=s=>{objs.push(s);return objs.length};
+   const f1=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>'),f2=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+   const pagesId=objs.length+1;add('');const kids=[];
+   pages.forEach((p,i)=>{const fl=foot?[`BT /F1 7.5 Tf ${rgb('#8A8F98')} rg ${M} 24 Td (${esc(foot)}) Tj ET`,`BT /F1 7.5 Tf ${rgb('#8A8F98')} rg ${(W-M-30).toFixed(2)} 24 Td (${i+1} / ${pages.length}) Tj ET`]:[];const body=p.concat(fl).join('\n');const c=add(`<< /Length ${body.length} >>\nstream\n${body}\nendstream`);kids.push(add(`<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 ${f1} 0 R /F2 ${f2} 0 R >> >> /Contents ${c} 0 R >>`))});
+   objs[pagesId-1]=`<< /Type /Pages /Kids [${kids.map(k=>k+' 0 R').join(' ')}] /Count ${kids.length} >>`;
+   const cat=add(`<< /Type /Catalog /Pages ${pagesId} 0 R >>`),info=add(`<< /Title (${esc((opts&&opts.title)||'Easy Invest NZ report')}) /Producer (Easy Invest NZ) >>`);
+   let out='%PDF-1.4\n%\u00e2\u00e3\u00cf\u00d3\n';const off=[];objs.forEach((o,i)=>{off.push(out.length);out+=`${i+1} 0 obj\n${o}\nendobj\n`});
+   const xref=out.length;out+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+off.map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${objs.length+1} /Root ${cat} 0 R /Info ${info} 0 R >>\nstartxref\n${xref}\n%%EOF`;
+   const b=new Uint8Array(out.length);for(let i=0;i<out.length;i++)b[i]=out.charCodeAt(i)&255;return b}};
+ return api}
+async function save(filename,bytes){const blob=new Blob([bytes],{type:'application/pdf'});let dl=null;try{dl=await window.claude?.use?.('downloads')}catch(e){dl=null}
+ if(dl){await dl.save({filename,data:blob});return 'saved'}
+ const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return 'saved'}
+function header(d,title,sub,date){d.rect(0,0,d.W,74,'#F3F0EB');d.text(d.M,32,'EASY',13,true,'#F4B742');d.text(d.M+38,32,'INVEST NZ',13,true,'#03153F');d.text(d.W-d.M-d.width('@easyinvestnz',8.5,false),32,'@easyinvestnz',8.5,false,'#8A8F98');d.text(d.M,58,title,18,true,'#03153F');if(date)d.text(d.W-d.M-d.width(date,8.5,false),58,date,8.5,false,'#8A8F98');d.y=86;if(sub){d.para(sub,{size:9,col:'#8A8F98'});d.space(4)}}
+const DISC='General information only. This is not financial advice and does not consider your objectives, financial situation or needs. Forecasts are estimates and may be wrong, and share prices can fall. Do your own research or speak to a licensed financial adviser.';
+return {create,save,header,DISC,clean}})();
+
+</script>
+<script>
 {
 const $=i=>document.getElementById(i);
 const ids=['name','cur','price','shares','rev0','ni0','y0','H','g','ng','revH','m','s','dy','pe','pl','ph','pg'];
@@ -297,6 +345,25 @@ $('fillIt').onclick=()=>{const raw=$('paste').value.trim();if(!/^EI1;/.test(raw)
  fill(o);$('pmsg').textContent=`Filled in ${k} fields${o.name?' for '+o.name:''}. Now adjust the forecast to your own view.`;};
 $('save').onclick=()=>{const n=$('sname').value.trim()||$('name').value||'Scenario';const s=load(),o={};ids.forEach(i=>o[i]=$(i).value);o.mode=mode;s[n]=o;store(s);$('sname').value='';list();};
 $('saved').onclick=e=>{const l=e.target.dataset.l,d=e.target.dataset.d,s=load();if(l&&s[l])fill(s[l]);if(d){delete s[d];store(s);list();}};
+$('pdf').onclick=async()=>{const b=$('pdf');const o=read();if(![o.price,o.shares,o.rev0,o.g,o.pe].every(isFinite)){b.textContent='Fill in the numbers first';setTimeout(()=>b.textContent='Download PDF',1800);return}
+ b.disabled=true;b.textContent='Making PDF…';try{const c=calc(o),p=o.price;
+ const d=EIPDF.create({title:`${o.name} - my numbers`,footer:'Easy Invest NZ · @easyinvestnz · easyinvestnz.co.nz · Education only, not financial advice'});
+ EIPDF.header(d,o.name||'My company','Your numbers report · built on your own forecast with the Easy Invest report builder',new Date().toLocaleDateString('en-NZ',{day:'numeric',month:'long',year:'numeric'}));
+ d.stats([['Yearly return',$('ret').textContent],['Value per share',money(c.val)],['Price today',money(p)],['Verdict on your numbers',touched?$('rating').textContent:'-'],['Price zone',$('zone').textContent],['Forecast year',String(o.H)]],{cols:3});
+ d.heading('Your forecast');
+ d.table(['Input','Your number'],[['Revenue now ('+o.y0+')',mil(o.rev0)],['Revenue growth a year',pct(o.g)],[c.prof?'Net income growth a year':'Net margin in '+o.H,c.prof?pct(o.ng):pct(o.m)],['Share count change a year',pct(o.s)],['Dividend yield',pct(o.dy)],['Exit P/E',o.pe.toFixed(1)+'x'],['Growth after '+o.H+' (for the P/E)',pct(o.pg)]],{widths:[300,211]});
+ d.heading('What it adds up to in '+o.H);
+ d.table(['Measure','Result'],[['Revenue',mil(c.revH)],['Net income',mil(c.ni)],['Net margin',pct(c.mm)],['Earnings per share',money(c.eps)],['Value per share',money(c.val)]],{widths:[300,211]});
+ d.heading('Buying prices on your numbers');
+ d.table(['Price','Per share'],[['Today',money(p)],['Start buying (12% a year)',money(c.lad[0])],['Buy more (15% a year)',money(c.lad[1])],['Load the boat (20% a year)',money(c.lad[2])]],{widths:[300,211]});
+ const ck=[...document.querySelectorAll('#checks li')].map(x=>x.textContent);if(ck.length){d.heading('Reality checks');d.bullets(ck)}
+ if($('need').textContent){d.box($('need').textContent,{title:'What you need to believe'})}
+ const rows=[...document.querySelectorAll('#sens tr')].map(tr=>[...tr.children].map(td=>td.textContent));
+ if(rows.length>1){d.heading('Sensitivity: yearly return');d.table(rows[0],rows.slice(1),{size:8.5})}
+ d.space(4);d.para('Built on your assumptions, not Easy Invest\'s. A tool for testing your own view, not a recommendation.',{size:9,col:'#8A8F98'});
+ d.para(EIPDF.DISC,{size:8,col:'#8A8F98'});
+ await EIPDF.save(`${String(o.name||'Company').replace(/[^A-Za-z0-9.]+/g,'_')}_my_numbers.pdf`,d.bytes());b.textContent='Downloaded';}
+ catch(e){b.textContent=e&&e.code==='not_granted'?'Download not allowed':'Download failed'}finally{setTimeout(()=>{b.textContent='Download PDF';b.disabled=false},2000)}};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(window._sum||'');$('copy').textContent='Copied';}catch(e){$('copy').textContent='Copy blocked';}setTimeout(()=>$('copy').textContent='Copy summary',1500);};
 addEventListener('claude:export',e=>e.detail.setRows('#sens',[...$('sens').rows].slice(1).map(r=>{const o={Margin:r.cells[0].textContent};[...$('sens').rows[0].cells].slice(1).forEach((h,i)=>o['P/E '+h.textContent]=r.cells[i+1].textContent);return o;})));
 list();setMode('g');
