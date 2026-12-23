@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Investor quiz · Easy Invest NZ</title>
+<meta name="description" content="Easy Invest NZ: learn about shares and research companies, built for Kiwi and Australian investors. Free tools: report builder, ETF comparer and stock comparer, plus a Claude skill with an investor quiz, an 80-module learning journey and company reports.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#5b6470,#9aa4b0);--line:light-dark(#e3e7ec,#2a3139);--panel:light-dark(#f4f6f8,#171d23);--yel:#ffd84a;--yink:#101418}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(36px,6vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(38px,6vw,60px);line-height:1.04;margin:0 0 16px;font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.08;margin:0 0 12px;font-weight:800}
+h3{font-size:20px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.mute{color:var(--mute)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;font-weight:700;text-decoration:none;border:2px solid var(--ink)}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style><style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+nav img{height:44px;width:auto;border-radius:8px;display:block}
+nav a{text-decoration:none;font-weight:600;font-size:15px}
+</style>
+</head><body>
+<div style="background:#ffd84a;color:#101418;text-align:center;font-size:14px;font-weight:700;padding:8px 16px">Education only. Nothing on this site is a recommendation to buy or sell, or personal financial advice.</div>
+<nav><div class="wrap"><a href="index.html" style="display:block"><img src="logo.png" alt="Easy Invest NZ home"></a><b style="margin-right:auto"></b><a href="index.html#tools">Tools</a><a href="index.html#samples">Sample reports</a><a href="index.html#skill">Get the skill</a><a href="quiz.html">Quiz</a><a href="learn.html">Learn</a></div></nav>
+<style>
+.q{border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0}
+.q h3{font-size:18px;margin-bottom:10px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:6px 0;cursor:pointer;font-size:16px}
+.opt:has(input:checked){border-color:var(--ink);background:var(--panel);font-weight:700}
+.opt input{margin-top:5px;accent-color:#101418;width:18px;height:18px;flex:none}
+.part{font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-top:32px}
+[hidden]{display:none!important}
+.bar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px max(5vw,16px);display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+button{font:700 16px Manrope,sans-serif;min-height:48px;padding:0 22px;border-radius:12px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}
+.res{background:var(--yel);color:var(--yink);border-radius:20px;padding:clamp(20px,3vw,32px);margin-top:8px}
+.res .big{font-size:clamp(36px,6vw,56px);font-weight:800;line-height:1}
+.miss{border-left:4px solid var(--ink);padding:4px 0 4px 14px;margin:12px 0}
+.ok{color:light-dark(#1E7B34,#6fd08a);font-weight:800}
+</style>
+<main class="band"><div class="wrap" style="max-width:820px">
+<div id="quiz">
+<h1>Investor quiz</h1>
+<p style="font-size:19px">17 quick questions, about 5 minutes. They place you at one of four stages, so you know where to start learning.</p>
+<p class="mute">Pick "Not sure" rather than guessing: it gives a truer result. Your answers stay in your browser and aren't sent anywhere. This quiz doesn't ask about your money or goals, and the result is general education, not advice.</p>
+<div id="qs"></div>
+</div>
+<div id="result" hidden></div>
+</div></main>
+<div class="bar" id="bar"><span id="count" class="mute" style="font-weight:700">0 of 17 answered</span><button id="go" disabled>See my result</button></div>
+<script>
+const A=[
+["How long have you been investing?",["Not yet","Under a year","1–3 years","3+ years"]],
+["What have you invested in?",["Nothing yet","Only KiwiSaver/super or a term deposit","ETFs or managed funds","Individual shares too"]],
+["Have you read a company's results or annual report?",["Never","Headlines only","A results release","Full reports or earnings calls"]],
+["How do you choose investments?",["I don't yet","Tips from friends or social media","Fund research: fees and what's inside","My own company research and valuation"]],
+["Have you held an investment through a fall of 30% or more?",["No","Yes, and I sold","Yes, and I held","Yes, and I worked out why it fell before deciding"]],
+["How much time a month do you want to spend on investing?",["Under 1 hour","1–3 hours","3–10 hours","10+ hours"]]];
+const K=[
+["What does an index fund do?",["Copies a list of companies such as the S&P 500","A manager picks shares to beat the market","Guarantees a return","It's a type of savings account"],"An index fund simply buys every company in an index, so you get the market's return for a low fee. Nobody is trying to beat the market, and nothing is guaranteed.","S8 Funds, ETFs and index funds"],
+["Your savings earn 2% and inflation is 4%. What happens to what your money can buy?",["It falls","It rises","It stays the same"],"Prices rise faster than your balance, so each dollar buys less. That's the difference between real and nominal returns.","S13 Inflation and your money"],
+["Two funds track the same index. One charges 0.1% a year, the other 1.2%. Over 30 years?",["The 0.1% fund ends with noticeably more","The 1.2% fund ends with more","They end the same"],"Same holdings, same market return, so the fee is the only difference, and it compounds. Over 30 years a 1.1% gap can cost around a quarter of the final balance.","S11 Fees"],
+["A company has a P/E of 20. What does that mean?",["Investors pay $20 for each $1 of yearly profit","The share price is $20","It grows 20% a year"],"P/E is price divided by earnings per share: how many dollars you pay for one dollar of yearly profit.","B9 EPS and P/E"],
+["What is net income?",["Profit left after all costs, interest and tax","All the money customers paid","The company's cash in the bank"],"Net income is the bottom line. What customers paid is revenue, the top line.","B4 Revenue to net income"],
+["Operating cash flow is $250m and capex is $80m. What is free cash flow?",["$170m","$330m","$80m"],"Free cash flow = operating cash flow − capital spending: $250m − $80m = $170m.","B10 Free cash flow"],
+["A company has $5bn of debt and $7bn of cash. It has:",["Net cash of $2bn","Net debt of $12bn","Net debt of $2bn"],"Cash is larger than debt, so it has $2bn of net cash: it could repay every loan and still have money left.","P3 Debt and interest cover"],
+["A miner trades on a P/E of 6 at the peak of a commodity boom. The main risk is:",["Profits may fall sharply when the cycle turns, so it may not be cheap","A P/E of 6 is always a bargain","Miners have no profits"],"Peak-cycle profits flatter the P/E. When prices fall, earnings can halve and the 'cheap' P/E turns expensive.","A7 Cycles and one-offs"],
+["To justify today's price, a company needs 60% sales growth a year for 5 years. Only about 1.5% of companies sustain 45%+ for 3 years. Best conclusion?",["The price assumes a rare outcome, so it is highly speculative","The shares must rise","The company will fail"],"This is reverse valuation: work out what the price assumes, then compare it with how often companies have achieved that. It doesn't say the company will fail, just that the price needs something rare.","A1 Reverse valuation"],
+["A peer's P/E uses adjusted EPS that leaves out share-based pay. To compare it fairly with ours you should:",["Restate its EPS with share-based pay as a cost, which raises its P/E","Use it as it is","Add share-based pay to revenue"],"Share-based pay is a real cost to owners. Leaving it out makes earnings look bigger and the P/E look smaller, so restate it to compare like with like.","A3 Peer comparisons"]];
+const C=["Learning the basics","Understanding funds and ETFs","Valuing individual companies","Richly priced growth stocks"];
+const lvl=["Starter level","Starter level","Starter level","Builder level","Builder level","Builder level","Stock picker level","Stock picker level","Analyst level","Analyst level"];
+function sh(a){a=a.map((t,i)=>[t,i]);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+let h='<div class="part">Part A · Your experience</div>',n=0;
+A.forEach((q,i)=>{n++;h+=`<fieldset class="q" style="border:1px solid var(--line)"><legend class="mute" style="font-size:13px;font-weight:700;padding:0 6px">Question ${n} of 17</legend><h3>${esc(q[0])}</h3>`+q[1].map((o,v)=>`<label class="opt"><input type="radio" name="a${i}" value="${v}">${esc(o)}</label>`).join('')+'</fieldset>'});
+h+='<div class="part">Part B · Quick knowledge check</div>';
+K.forEach((q,i)=>{n++;h+=`<fieldset class="q" style="border:1px solid var(--line)"><legend class="mute" style="font-size:13px;font-weight:700;padding:0 6px">Question ${n} of 17</legend><h3>${esc(q[0])}</h3>`+sh(q[1]).map(([o,v])=>`<label class="opt"><input type="radio" name="k${i}" value="${v}">${esc(o)}</label>`).join('')+`<label class="opt"><input type="radio" name="k${i}" value="-1">Not sure</label></fieldset>`});
+h+='<div class="part">Part C · Not scored</div>';n++;
+h+=`<fieldset class="q" style="border:1px solid var(--line)"><legend class="mute" style="font-size:13px;font-weight:700;padding:0 6px">Question ${n} of 17</legend><h3>What do you want help with most?</h3>`+C.map((o,v)=>`<label class="opt"><input type="radio" name="c" value="${v}">${esc(o)}</label>`).join('')+'</fieldset>';
+document.getElementById('qs').innerHTML=h;
+const val=nm=>{const e=document.querySelector(`input[name="${nm}"]:checked`);return e?+e.value:null};
+const names=[...A.map((_,i)=>'a'+i),...K.map((_,i)=>'k'+i),'c'];
+document.getElementById('qs').addEventListener('change',()=>{const d=names.filter(x=>val(x)!==null).length;document.getElementById('count').textContent=d+' of 17 answered';document.getElementById('go').disabled=d<17});
+const ST=[
+["Starter","learn the basics first: what shares and funds are, what fees cost you, and how markets rise and fall. Many people at this stage start with diversified, low-cost index funds or ETFs and leave picking companies for later.","Read 2 results releases and explain what a P/E means, then retake the quiz."],
+["Builder","often keep a diversified fund core while learning to read companies, with any individual shares kept as a small learning slice. The focus is reading results, P/E, free cash flow and the psychology of money.","Learn the three financial statements and net cash vs net debt (Stock picker modules), then retake."],
+["Stock picker","are ready to research individual companies properly alongside a diversified base: full reports, watchlists, earnings-season updates and buying prices.","Learn reverse valuation and how to compare peers fairly (Analyst modules), then retake."],
+["Analyst","are comfortable with valuation detail: reverse valuations, peer comparisons, stress tests, and challenging every assumption.","There's no higher stage. Use any module as a refresher, and teach someone else."]];
+const NEXT={0:["the Starter modules on this site","the explainer video on how to read a report","a sample report, read with the glossary beside you"],1:["the ETF comparer, to see how much your funds overlap","the Starter modules on funds, fees and spreading your money","the stock comparer once you know the basics"],2:["the report builder, with your own forecast","the stock comparer, to line companies up side by side","the sample reports, to see the method on real companies"],3:["the Tesla sample report (story-stock mode)","the report builder, to test what a high price needs","the Analyst module on reverse valuation"]};
+document.getElementById('go').onclick=()=>{
+ let a=0;A.forEach((_,i)=>a+=val('a'+i));
+ const right=K.map((_,i)=>val('k'+i)===0);let b=right.filter(Boolean).length*2;
+ const tot=a+b;let st=tot<=11?0:tot<=21?1:tot<=30?2:3;const orig=st;let gate='';
+ const g2=[3,4,5].filter(i=>right[i]).length>=2&&(right[6]||right[7]);
+ const g3=right[6]&&right[7]&&(right[8]||right[9]);
+ if(st===3&&!g3){st=2;gate='Your score reached Analyst, but the Analyst level needs both net cash/cycle questions and at least one of the valuation questions right. Learn P3 and A7, then A1 and A3, to move up.'}
+ if(st===2&&!g2){st=1;gate='Your score reached Stock picker, but that level needs at least 2 of the P/E, net income and free cash flow questions and one of the debt or cycle questions right. Learn B4, B9, B10 and P3 to move up.'}
+ if(orig===3&&st===2&&!g2){st=1}
+ const c=val('c');const s=ST[st];
+ let r=`<div class="res"><div style="font-weight:700">Your stage</div><div class="big">${s[0]}</div><div style="font-weight:800;font-size:20px;margin-top:6px">${tot} out of 38 · experience ${a}/18 · knowledge ${b}/20</div></div>`;
+ r+=`<h2 style="margin-top:28px">What this means</h2><p>Investors at the ${s[0]} stage ${s[1]}</p>`;
+ if(gate)r+=`<p><b>Why not higher:</b> ${gate}</p>`;
+ r+=`<p><b>To move up:</b> ${s[2]}</p><h3 style="margin-top:20px">Good places to start</h3><ul>`+NEXT[c].map(x=>`<li>${x}</li>`).join('')+'</ul>';
+ r+=`<div style="display:flex;gap:10px;flex-wrap:wrap;margin:18px 0"><a class="btn pri" href="learn.html#stage${st+1}">Start the ${s[0]} modules</a><a class="btn" href="index.html#tools">Try the free tools</a></div>`;
+ const miss=K.map((q,i)=>[q,i]).filter(([q,i])=>!right[i]);
+ r+=`<h2 style="margin-top:28px">Your knowledge check</h2>`;
+ r+=miss.length?`<p>You got ${10-miss.length} of 10. Here's what you missed or weren't sure about:</p>`+miss.map(([q,i])=>`<div class="miss"><div class="mute" style="font-size:13px;font-weight:700">${lvl[i]} · learn it in ${q[4]}</div><b>${esc(q[0])}</b><div>Answer: <span class="ok">${esc(q[1][0])}</span></div><div class="mute">${esc(q[3])}</div></div>`).join(''):'<p class="ok">10 out of 10. Every knowledge question right.</p>';
+ r+=`<p class="mute" style="margin-top:24px;font-size:15px">This is general education about how investors at this stage often approach things, not advice for your situation. For personal advice, see a licensed financial adviser.</p><button onclick="location.reload()" style="background:var(--bg);color:var(--ink)">Retake the quiz</button>`;
+ document.getElementById('quiz').hidden=true;document.getElementById('bar').hidden=true;
+ const R=document.getElementById('result');R.innerHTML=r;R.hidden=false;window.scrollTo(0,0);
+ try{localStorage.setItem('ei_stage',JSON.stringify({stage:s[0],score:tot,date:new Date().toISOString().slice(0,10)}))}catch(e){}
+};
+</script>
+<footer class="band" style="padding-block:24px;border-top:1px solid var(--line)"><div class="wrap mute" style="font-size:14px">© 2026 Easy Invest NZ · General education, not financial advice.</div></footer>
+</body></html>
