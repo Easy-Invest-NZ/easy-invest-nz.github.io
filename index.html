@@ -57,6 +57,7 @@ body.learn .lm{border-bottom-color:var(--good);cursor:help}
 .def{display:none}
 body.learn .def{display:block;font-size:14px;line-height:1.45;font-weight:500;background:light-dark(#eaf6ee,#1a2a20);color:var(--ink);border-radius:10px;padding:8px 12px;margin:8px 0;max-width:60ch;text-align:left;letter-spacing:0;text-transform:none}
 body.learn .def::before{content:"Learn mode · ";font-weight:800;color:var(--good)}
+body.learn .def b{font-weight:800;display:inline;font-size:inherit;margin:0;line-height:inherit}
 
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
@@ -202,20 +203,21 @@ footer .small{border-top:1px solid #253041;margin-top:32px;padding-top:18px;font
     <div class="co">Kiwi Coffee Co.<small>Made-up example company</small></div>
     <div class="q"><small>QUALITY</small><b>7.6</b><small>/ 10</small></div>
    </div>
+   <span class="def"><b>Quality 7.6 / 10:</b> The Business Quality Score: how good the business is, out of 10. It judges the company, not whether the share price is cheap.</span>
    <div class="big">13.4% a year</div>
    <div class="sub">Expected return, base case to 2029 · clears the 12% hurdle</div>
-   <span class="def">The yearly return if the company's profits grow as forecast and the market pays a fair price for them in 2029. 12% is the bar Easy Invest uses before a share is worth a closer look.</span>
+   <span class="def"><b>13.4% a year:</b> The yearly return if the company's profits grow as forecast and the market pays a fair price for them in 2029. 12% is the bar Easy Invest uses before a share is worth a closer look.</span>
    <div class="bars">
     <div class="bar"><span class="lm">Growth</span><i><u style="width:85%"></u></i><span>8.5</span></div>
     <div class="bar"><span class="lm">Moat</span><i><u style="width:80%"></u></i><span>8.0</span></div>
-    <div class="bar"><span>Management</span><i><u style="width:70%"></u></i><span>7.0</span></div>
-    <div class="bar"><span>Finances</span><i><u style="width:70%"></u></i><span>7.0</span></div>
+    <div class="bar"><span class="lm">Management</span><i><u style="width:70%"></u></i><span>7.0</span></div>
+    <div class="bar"><span class="lm">Finances</span><i><u style="width:70%"></u></i><span>7.0</span></div>
    </div>
-   <span class="def">A moat is what protects a business from competitors, like a strong brand or a network everyone uses. These bars score the business itself, not whether the share price is cheap.</span>
+   <span class="def"><b>The four bars:</b> Each scores one part of the business out of 10. <b>Growth</b>: how fast sales and profits are rising. <b>Moat</b>: what protects it from competitors, like a strong brand or a network everyone uses. <b>Management</b>: whether its leaders do what they say. <b>Finances</b>: its debt, cash and how much real cash it makes.</span>
    <div class="lad">
     <div>Start buying<b>$83</b></div><div>Buy more<b>$77</b></div><div>Load the boat<b>$67</b></div>
    </div>
-   <span class="def">The buying-price ladder: the prices where the expected return reaches 12%, 15% and 20% a year. Today's price here is $78.</span>
+   <span class="def"><b>Start buying, Buy more, Load the boat:</b> The buying-price ladder: the prices where the expected return reaches 12%, 15% and 20% a year. Today's price here is $78, between Buy more and Start buying.</span>
    <p class="note">Illustration only, to show how a report reads. Not a real company or a recommendation.</p>
   </div>
  </div>
@@ -236,7 +238,7 @@ footer .small{border-top:1px solid #253041;margin-top:32px;padding-top:18px;font
   <span class="kick">Business Quality Scores</span>
   <h2>See a business at a glance</h2>
   <p>Every Easy Invest report scores the business on four things out of 10: how fast it's growing, how well it's protected, how good its leaders are and how strong its finances are. It rates the <b>business, not the share price</b>: a great business can still be too expensive.</p>
-  <span class="def">Growth: how fast sales and profits are rising. Moat: what stops competitors taking customers. Management: track record of doing what they say. Finances: debt, cash and how much cash the business really makes.</span>
+  <span class="def"><b>Reading these cards:</b> The big number in the corner is the overall quality out of 10. The four bars break it down: <b>Growth</b> (how fast sales and profits rise), <b>Moat</b> (what stops competitors taking customers), <b>Management</b> (do they do what they say) and <b>Finances</b> (debt, cash and real cash made). The green bar is the company's strongest area. Tap a card to see the full sample report.</span>
   <div class="scores">
    <a class="sc" href="amd-sample-report.pdf"><div class="hd"><div class="nm">AMD<small>Semiconductors</small></div><div class="ov">7.6<small>/10</small></div></div>
     <div class="bars"><div class="bar hi"><span>Growth</span><i><u style="width:90%"></u></i><span>9.0</span></div><div class="bar"><span>Moat</span><i><u style="width:70%"></u></i><span>7.0</span></div><div class="bar"><span>Management</span><i><u style="width:80%"></u></i><span>8.0</span></div><div class="bar"><span>Finances</span><i><u style="width:65%"></u></i><span>6.5</span></div></div>
@@ -265,7 +267,7 @@ footer .small{border-top:1px solid #253041;margin-top:32px;padding-top:18px;font
    <div>
     <h3 style="font-size:26px">Report builder</h3>
     <p>Put in your own forecast for sales, <span class="lm">margins</span> and buybacks. See the yearly return it gives, a buying-price ladder, and how much has to go right.</p>
-    <span class="def">Margin: how many cents of profit a company keeps from each dollar of sales.</span>
+    <span class="def"><b>Report builder:</b> You choose a company, then put in what you think will happen: how fast sales grow, how fast profit grows, whether the share count shrinks (buybacks) and the exit P/E, the price investors might pay for each $1 of profit in 2029. The builder works out the yearly return your forecast gives and the prices where it reaches 12%, 15% and 20%. <b>Margin</b> is how many cents of profit the company keeps from each dollar of sales.</span>
     <div class="links2"><a class="btn pri" href="builder.html">Open the report builder</a><a class="alt" href="https://claude.ai/artifact/WZhUronnKRdvxad5ycwP6s">Claude version →</a></div>
    </div>
    <div class="vis" aria-hidden="true"><div class="mock"><div class="t">Your forecast</div>
@@ -279,7 +281,7 @@ footer .small{border-top:1px solid #253041;margin-top:32px;padding-top:18px;font
    <div>
     <h3 style="font-size:26px">ETF comparer</h3>
     <p>Two or three funds: how much they overlap, which companies your money really ends up in, your sector mix and your blended fee.</p>
-    <span class="def">An ETF is a fund you buy on the share market, usually holding hundreds of companies. Overlap is the share of your money that ends up in the same companies twice.</span>
+    <span class="def"><b>ETF comparer:</b> An ETF is a fund you buy on the share market, usually holding hundreds of companies. Overlap is the share of your money that ends up in the same companies twice, so you're less spread out than you think. The <b>fee</b> is what the fund takes from your money each year.</span>
     <div class="links2"><a class="btn pri" href="etf.html">Open the ETF comparer</a><a class="alt" href="https://claude.ai/artifact/BGKxbQkmvieLaEBEDf3PbY">Claude version →</a></div>
    </div>
    <div class="vis" aria-hidden="true"><div class="mock"><div class="t">Overlap</div>
@@ -291,6 +293,7 @@ footer .small{border-top:1px solid #253041;margin-top:32px;padding-top:18px;font
    <div>
     <h3 style="font-size:26px">Stock comparer</h3>
     <p>Two to four companies side by side on every key number, the best on each row highlighted, plus what many shares typically trade at.</p>
+    <span class="def"><b>Stock comparer:</b> Puts companies next to each other so you can see which grows faster, keeps more profit, is cheaper and has more cash. <b>Forward P/E</b> is the share price divided by next year's expected profit per share: lower means you pay less for each $1 of profit. <b>Net cash</b> is cash minus debt.</span>
     <div class="links2"><a class="btn pri" href="compare.html">Open the stock comparer</a><a class="alt" href="https://claude.ai/artifact/9Cz6564fVVugDVui4aeAqH">Claude version →</a></div>
    </div>
    <div class="vis" aria-hidden="true"><div class="mock"><div class="t">Compare</div>
@@ -305,7 +308,7 @@ footer .small{border-top:1px solid #253041;margin-top:32px;padding-top:18px;font
    <div>
     <h3 style="font-size:26px">Quick report</h3>
     <p>Type any listed company and Claude researches it live: what it does, key numbers, bull and bear cases, and whether today's estimates clear the 12% hurdle. Needs a free Claude account and uses your own allowance.</p>
-    <span class="def">Bull case: what happens if things go better than expected. Bear case: if they go worse. Looking at both stops you only seeing the story you want.</span>
+    <span class="def"><b>Quick report:</b> Claude reads the latest results and news for you and writes a short report. The <b>12% hurdle</b> is the yearly return Easy Invest wants before a share is worth a closer look. <b>Bull case</b>: what happens if things go better than expected. Bear case: if they go worse. Looking at both stops you only seeing the story you want.</span>
     <div class="links2"><a class="btn pri" href="https://claude.ai/artifact/6B6ENYrjRDz99iGoaWnfUE">Make a quick report</a><span class="alt">Education only</span></div>
    </div>
    <div class="vis" aria-hidden="true"><div class="mock"><div class="t">Quick report · researching live</div>
@@ -317,6 +320,7 @@ footer .small{border-top:1px solid #253041;margin-top:32px;padding-top:18px;font
     <h3 style="font-size:26px">Compound growth calculator</h3>
     <p>Pick your investor stage, add what you have and what you'll put in each week or month, and see what it could grow to. Then compare it with what each stage might earn as you learn more.</p>
     <div class="links2"><a class="btn pri" href="calculator.html">Open the calculator</a><span class="alt">Rates are assumptions, not promises</span></div>
+    <span class="def"><b>Compound growth calculator:</b> Compounding means your returns start earning returns of their own, so money grows faster the longer you leave it. The calculator shows that over time, and how much difference a higher yearly return could make. The rates are examples, not what you will get.</span>
    </div>
    <div class="vis" aria-hidden="true"><div class="mock"><div class="t">In 20 years, $100 a month</div>
     <div class="sl"><span>Starter 4%</span><i><u style="width:43%"></u></i><span>$39k</span></div>
@@ -332,10 +336,10 @@ footer .small{border-top:1px solid #253041;margin-top:32px;padding-top:18px;font
   <h2>Four stages. 80 short modules. Go at your pace.</h2>
   <p>The quiz places you at a stage. Each module takes 7 to 10 minutes: a lesson, a real example, a small task and a 3-question check. Pass a stage check and you move up.</p>
   <div class="journey">
-   <div class="st"><div class="n">1</div><b>Starter</b><p>Shares, funds and ETFs, fees, compounding, inflation, interest rates, bull and bear markets.</p><small>20 modules · about 3 hours</small></div>
-   <div class="st"><div class="n">2</div><b>Builder</b><p>Business first, moats, reading results, <span class="lm">P/E</span>, free cash flow, and the psychology of money.</p><span class="def">P/E (price to earnings): how many dollars investors pay for each $1 of a company's yearly profit.</span><small>20 modules · about 3 hours</small></div>
-   <div class="st"><div class="n">3</div><b>Stock picker</b><p>The three financial statements, judging management, valuation, buying in a fall, when to sell.</p><small>20 modules · about 3 hours</small></div>
-   <div class="st"><div class="n">4</div><b>Analyst</b><p>Reverse valuation, peer comparisons, stress tests, cycles, market history and your research process.</p><small>20 modules · about 3 hours</small></div>
+   <div class="st"><div class="n">1</div><b>Starter</b><p>Shares, funds and ETFs, fees, compounding, inflation, interest rates, bull and bear markets.</p><span class="def"><b>Starter stage:</b> The basics: what you own when you buy a share or fund, and why fees, time and inflation matter so much.</span><small>20 modules · about 3 hours</small></div>
+   <div class="st"><div class="n">2</div><b>Builder</b><p>Business first, moats, reading results, <span class="lm">P/E</span>, free cash flow, and the psychology of money.</p><span class="def"><b>Builder stage:</b> Learning to judge the business behind a share: what protects it, how to read its results, and simple measures like <b>P/E</b>, the dollars investors pay for each $1 of yearly profit. (This stage has nothing to do with the report builder tool.)</span><small>20 modules · about 3 hours</small></div>
+   <div class="st"><div class="n">3</div><b>Stock picker</b><p>The three financial statements, judging management, valuation, buying in a fall, when to sell.</p><span class="def"><b>Stock picker stage:</b> Reading the three financial statements (income, balance sheet, cash flow) and working out what a company might be worth.</span><small>20 modules · about 3 hours</small></div>
+   <div class="st"><div class="n">4</div><b>Analyst</b><p>Reverse valuation, peer comparisons, stress tests, cycles, market history and your research process.</p><span class="def"><b>Analyst stage:</b> Checking your own work: what today's price assumes, how a company compares with its peers, and what happens if things go wrong.</span><small>20 modules · about 3 hours</small></div>
   </div>
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:26px"><a class="btn pri" href="quiz.html">Take the quiz</a><a class="btn" href="learn.html">See all 80 modules</a></div>
   <h3 style="margin-top:44px">How to read an Easy Invest report (60 seconds)</h3>
