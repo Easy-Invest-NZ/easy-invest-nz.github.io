@@ -298,5 +298,6 @@ document.getElementById('libdate').textContent='Preview data as of '+L.asof+' (p
 Object.entries(src).forEach(([t,o])=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');b.innerHTML=t+'<small>'+o.name+'</small>';
 b.onclick=()=>{const p=document.getElementById('paste');p.value=o.ei;document.getElementById('fillIt').click();box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');p.value='';};box.appendChild(b)});})();
 </script>
+<script data-goatcounter="https://easyinvestnz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
