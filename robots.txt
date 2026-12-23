@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://easy-invest-nz.github.io/sitemap.xml
