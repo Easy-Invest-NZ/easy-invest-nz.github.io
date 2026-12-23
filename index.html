@@ -36,7 +36,8 @@ nav img{width:36px;height:36px;border-radius:8px}
 nav b{font-size:18px;margin-right:auto}
 nav a{text-decoration:none;font-weight:600;font-size:15px}
 </style>
-<nav><div class="wrap"><img src="logo.png" alt=""><b>Easy Invest NZ</b><a href="#tools">Tools</a><a href="#skill">Get the skill</a><a href="#learn">Learn</a><a href="#about">About</a></div></nav>
+<div style="background:#ffd84a;color:#101418;text-align:center;font-size:14px;font-weight:700;padding:8px 16px">Education only. Nothing on this site is a recommendation to buy or sell, or personal financial advice.</div>
+<nav><div class="wrap"><img src="logo.png" alt=""><b>Easy Invest NZ</b><a href="#tools">Tools</a><a href="#samples">Sample reports</a><a href="#skill">Get the skill</a><a href="#learn">Learn</a><a href="#about">About</a></div></nav>
 
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
@@ -61,7 +62,7 @@ nav a{text-decoration:none;font-weight:600;font-size:15px}
   <div class="card" aria-label="Example of an Easy Invest report summary">
    <div style="font-weight:700">Example: what a report tells you</div>
    <div class="big">13.4% a year</div>
-   <div style="font-weight:800;font-size:20px;margin-top:4px">BUY · base case to 2029</div>
+   <div style="font-weight:800;font-size:20px;margin-top:4px">Clears the 12% hurdle · base case to 2029</div>
    <div class="ladder">
     <div class="lr now"><span>Today's price</span><i style="width:62%"></i><span>$78</span></div>
     <div class="lr"><span>Start buying</span><i style="width:66%"></i><span>$83</span></div>
@@ -69,7 +70,7 @@ nav a{text-decoration:none;font-weight:600;font-size:15px}
     <div class="lr"><span>Load the boat</span><i style="width:53%"></i><span>$67</span></div>
    </div>
    <div class="stages"><span>Starter</span><span>Builder</span><span>Stock picker</span><span>Analyst</span></div>
-   <p style="font-size:13px;margin:12px 0 0">Made-up example company.</p>
+   <p style="font-size:13px;margin:12px 0 0">Made-up example company, to show how a report reads. Not a recommendation.</p>
   </div>
  </div>
 </header>
@@ -95,7 +96,29 @@ nav a{text-decoration:none;font-weight:600;font-size:15px}
    <div class="tool"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#101418" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
     <h3>Stock comparer</h3><p>Two to four companies side by side on every key number, the best on each row highlighted, and what many stocks typically trade at.</p>
     <a class="go" href="compare.html">Open the stock comparer →</a><a class="alt" href="https://claude.ai/artifact/9Cz6564fVVugDVui4aeAqH">Claude version (fills in numbers for you)</a></div>
+   <div class="tool"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#101418" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/></svg></div>
+    <h3>Quick report</h3><p>Type any listed company and Claude researches it live: what it does, key numbers, bull and bear cases, and what the Easy Invest method gives on today's estimates. Needs a free Claude account.</p>
+    <a class="go" href="https://claude.ai/artifact/6B6ENYrjRDz99iGoaWnfUE">Make a quick report on Claude →</a><span class="alt">Uses your own Claude allowance. Education only.</span></div>
   </div>
+ </div>
+</section>
+
+<style>
+.smp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin-top:22px}
+.smp a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--bg)}
+.smp b{display:block;font-size:19px}.smp span{font-size:14px;color:var(--mute)}
+</style>
+<section class="band" id="samples">
+ <div class="wrap">
+  <h2>Sample reports</h2>
+  <p>See what a full Easy Invest report looks like. These are <b>dated educational examples</b> that show how the method works on real companies at one point in time. They are not recommendations, the prices and figures are already out of date, and every page is marked as an example.</p>
+  <div class="smp">
+   <a href="meta-sample-report.pdf"><b>Meta</b><span>A great business whose price rose: why the same company can move from Buy to Watch. 23 Dec 2026.</span></a>
+   <a href="amd-sample-report.pdf"><b>AMD</b><span>A fast-growing chipmaker: how a high P/E can still be backed by earnings growth. 23 Dec 2026.</span></a>
+   <a href="tesla-sample-report.pdf"><b>Tesla</b><span>Story-stock mode: what today's price needs to go right. 21 Dec 2026.</span></a>
+   <a href="sofi-sample-report.pdf"><b>SoFi</b><span>A digital bank: how lenders are checked and why low conviction matters. 23 Dec 2026.</span></a>
+  </div>
+  <p class="mute" style="font-size:14px;margin-top:16px">PDF, about 200 KB each. Use them to learn how to read a report, not to decide what to buy.</p>
  </div>
 </section>
 
