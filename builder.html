@@ -315,7 +315,7 @@ $('usePe').onclick=()=>{const v=tablePE(num('pg')/100);if(isFinite(v)){$('pe').v
 const AI={s:null,web:false,busy:false};
 (async()=>{try{AI.s=await window.claude?.use?.("sample")}catch(e){AI.s=null}
  if(AI.s){try{const L=await AI.s.limits();AI.web=!!(L&&L.webSearch)}catch(e){}}
- const b=document.getElementById('aiBox'),o=document.getElementById('aiOff');if(b)b.hidden=!AI.s;if(o)o.hidden=!!AI.s;})();
+ const b=document.getElementById('aiBox'),o=document.getElementById('aiOff');if(b)b.hidden=!AI.s;if(o)o.hidden=!!AI.s;if(AI.s&&!AI.web){const m=document.getElementById('aimsg');if(m)m.textContent='Tip: turn on web search in Claude for up-to-date figures. On a computer, click + (or the sliders icon) below the chat box and switch on Web search. On iPhone, go to Settings › Capabilities. Then reopen this page.'}})();
 function aiSources(list){const el=document.getElementById('aisrc');if(!el)return;el.textContent='';(list||[]).filter(x=>x&&/^https:\/\//.test(x.url||'')).slice(0,6).forEach((x,i)=>{if(i)el.append(' · ');const a=document.createElement('a');a.href=x.url;a.textContent=x.title||x.url;a.target='_blank';a.rel='noopener';el.append(a)});if(el.childNodes.length)el.prepend('Sources: ');}
 async function aiAsk(prompt){const m=document.getElementById('aimsg');if(!AI.s){m.textContent='Open this page on claude.ai while signed in to use this.';return null}
  if(AI.busy)return null;AI.busy=true;const btn=document.getElementById('aiGo');btn.disabled=true;m.textContent='Claude is looking up the latest figures. This can take a minute or two…';
