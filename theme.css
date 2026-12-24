@@ -1,0 +1,83 @@
+/* Easy Invest NZ shared theme: navy accent, stage colours, icons, motion */
+:root{--navy:#04153f;--navy2:#0b2a66;--s1:#1a7f45;--s1t:#e8f5ec;--s2:#1f5fd6;--s2t:#e8effd;--s3:#6d35d8;--s3t:#f1eafd;--s4:#04153f;--s4t:#e6e9f2}
+
+.kick{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+/* Navy bands and page headers */
+body .navy{background:var(--navy)!important;color:#fff}
+.navy,.pagehead{position:relative;overflow:hidden}
+.pagehead{background:var(--navy);color:#fff;border-radius:24px;padding:clamp(24px,4vw,44px);margin:0 0 28px}
+.navy>*,.pagehead>*{position:relative;z-index:1}
+.navy::after,.pagehead::after{content:"";position:absolute;z-index:0;right:-20px;bottom:-6px;width:min(560px,70%);height:70%;max-height:220px;pointer-events:none;opacity:.55;background:no-repeat right bottom/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 220' preserveAspectRatio='xMaxYMax meet'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 200 L70 176 L130 188 L200 140 L260 150 L330 96 L390 112 L460 56 L520 64 L560 30' stroke='%23ffd84a' stroke-width='5' opacity='.55'/%3E%3Cpath d='M0 214 L80 198 L150 206 L220 172 L290 180 L360 138 L430 150 L500 104 L560 96' stroke='%23ffffff' stroke-width='3' opacity='.14'/%3E%3C/g%3E%3Cg fill='%23ffffff' opacity='.07'%3E%3Crect x='300' y='150' width='26' height='70' rx='4'/%3E%3Crect x='344' y='118' width='26' height='102' rx='4'/%3E%3Crect x='388' y='132' width='26' height='88' rx='4'/%3E%3Crect x='432' y='86' width='26' height='134' rx='4'/%3E%3Crect x='476' y='70' width='26' height='150' rx='4'/%3E%3Crect x='520' y='42' width='26' height='178' rx='4'/%3E%3C/g%3E%3C/svg%3E")}
+.navy h1,.navy h2,.navy h3,.pagehead h1,.pagehead h2,.pagehead h3{color:#fff}
+.navy .kick,.pagehead .kick{color:var(--yel)!important}
+.navy .mute,.navy .note,.navy .hint,.pagehead .mute,.pagehead .note,.pagehead .hint{color:#c9d0dc!important}
+.navy a:not(.btn),.pagehead a:not(.btn){color:#fff}
+.navy .btn,.pagehead .btn{border-color:#fff;color:#fff;background:transparent}
+.navy .btn.pri,.pagehead .btn.pri{background:var(--yel);border-color:var(--yel);color:var(--yink)}
+.navy button,.pagehead button{border-color:rgba(255,255,255,.85)!important;background:transparent!important;color:#fff!important}
+.navy button.pri,.pagehead button.pri{background:var(--yel)!important;border-color:var(--yel)!important;color:var(--yink)!important}
+.navy code{background:rgba(255,255,255,.14);color:#fff}
+.navy .feat li{border-left-color:var(--yel)}
+.navy .steps li::marker{color:var(--yel);font-weight:800}
+.kick.y{color:var(--yel)}
+
+/* Icon tiles */
+.ico{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--yel);color:var(--navy);margin:0 0 12px;flex:none}
+.ico svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ico.sm{width:40px;height:40px;border-radius:11px}.ico.sm svg{width:22px;height:22px}
+.ico.s1{background:var(--s1);color:#fff}.ico.s2{background:var(--s2);color:#fff}.ico.s3{background:var(--s3);color:#fff}.ico.s4{background:var(--s4);color:var(--yel)}
+
+/* Stage colours: home page journey */
+body .journey .st{border-top:5px solid var(--sc,var(--line))}
+body .journey .st:nth-child(1){--sc:var(--s1)}body .journey .st:nth-child(2){--sc:var(--s2)}body .journey .st:nth-child(3){--sc:var(--s3)}body .journey .st:nth-child(4){--sc:var(--s4)}
+body .journey .st .n{background:var(--sc);color:#fff}
+body .journey .st:nth-child(4) .n{color:var(--yel)}
+.st .ico{position:absolute;top:18px;right:18px;margin:0}
+
+/* Stage colours: learn page */
+body #stage1{background:var(--s1t)!important;--sc:var(--s1)}
+body #stage2{background:var(--s2t)!important;--sc:var(--s2)}
+body #stage3{background:var(--s3t)!important;--sc:var(--s3)}
+body #stage4{background:var(--s4t)!important;--sc:var(--s4)}
+.stage .mod{border-top:4px solid var(--sc)}
+body .stage .mod .id{background:var(--sc);color:#fff}
+body #stage4 .mod .id{color:var(--yel)}
+.stage h2{display:flex;align-items:center;gap:14px}
+.stage h2 .ico{margin:0}
+.chips a{display:inline-flex;align-items:center;gap:8px}
+.chips a[href^="#stage"]::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--d)}
+.chips a[href="#stage1"]{--d:var(--s1)}.chips a[href="#stage2"]{--d:var(--s2)}.chips a[href="#stage3"]{--d:#a98bf0}.chips a[href="#stage4"]{--d:var(--yel)}
+.navy .chips a{border-color:rgba(255,255,255,.8);color:#fff}
+.navy .how div{border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.06)}
+body #s12 .tag{background:var(--s1);color:#fff}body #b9 .tag{background:var(--s2);color:#fff}body #p6 .tag{background:var(--s3);color:#fff}body #a1 .tag{background:var(--s4);color:var(--yel)}
+#s12{border-color:var(--s1)}#b9{border-color:var(--s2)}#p6{border-color:var(--s3)}#a1{border-color:var(--s4)}
+
+/* Stage colours: quiz result and calculator */
+body .res.stg0{background:var(--s1);color:#fff}body .res.stg1{background:var(--s2);color:#fff}body .res.stg2{background:var(--s3);color:#fff}body .res.stg3{background:var(--s4);color:#fff}
+body .res.stg3 .big{color:var(--yel)}
+.res .ico{float:right;margin:0 0 8px 12px;background:rgba(255,255,255,.18);color:#fff}
+body .stg button{border-left:6px solid var(--sc)!important}
+.stg button[data-i="0"]{--sc:var(--s1)}.stg button[data-i="1"]{--sc:var(--s2)}.stg button[data-i="2"]{--sc:var(--s3)}.stg button[data-i="3"]{--sc:var(--s4)}
+
+/* About page */
+body .prin{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:620px){body .prin{grid-template-columns:minmax(0,1fr)}}
+.prin>div{border-top:4px solid var(--yel)!important}
+.pagehead.hero2 img{border:3px solid rgba(255,255,255,.9)}
+
+/* Motion: only when JS has switched it on, and never for reduced motion */
+.js-anim .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.js-anim .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js-anim .rv{opacity:1;transform:none;transition:none}}
+
+/* Home: yellow "free" box so it doesn't stack with the navy skill band */
+body .free{background:var(--yel);color:var(--yink)}
+body .free h2{color:var(--yink)!important}
+body .free .mute{color:#3d3a24!important}
+body .free li a{background:rgba(4,21,63,.08);color:var(--yink)}
+body .free li a::before{color:var(--navy)}
+body .smp>a{border-top:4px solid var(--navy)}
+.stabs button[data-t="s12"][aria-selected="true"]{background:var(--s1);border-color:var(--s1)}
+.stabs button[data-t="b9"][aria-selected="true"]{background:var(--s2);border-color:var(--s2)}
+.stabs button[data-t="p6"][aria-selected="true"]{background:var(--s3);border-color:var(--s3)}
+.stabs button[data-t="a1"][aria-selected="true"]{background:var(--s4);border-color:var(--s4);color:var(--yel)}
