@@ -46,6 +46,7 @@ nav .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 nav img{height:44px;width:auto;border-radius:8px;display:block}
 nav a{text-decoration:none;font-weight:600;font-size:15px}
 </style>
+<link rel="stylesheet" href="theme.css">
 </head><body>
 <div style="background:#ffd84a;color:#101418;text-align:center;font-size:14px;font-weight:700;padding:8px 16px">Education only. Nothing on this site is a recommendation to buy or sell, or personal financial advice.</div>
 <nav><div class="wrap"><a href="index.html" style="display:block"><img src="logo.png" alt="Easy Invest NZ home"></a><b style="margin-right:auto"></b><a href="index.html#tools">Tools</a><a href="index.html#samples">Sample reports</a><a href="index.html#skill">Get the skill</a><a href="quiz.html">Quiz</a><a href="learn.html">Learn</a><a href="calculator.html">Calculator</a><a href="about.html">About</a><a href="help.html">Help</a></div></nav>
@@ -100,8 +101,8 @@ details p{color:var(--mute)}
 code{background:var(--panel);border-radius:6px;padding:2px 6px}
 </style>
 <main class="band"><div class="wrap" style="max-width:860px">
-<h1>Help</h1>
-<p style="font-size:19px">Answers to common questions about the tools, the quiz, the Claude skill and the reports.</p>
+<div class="pagehead"><span class="kick">Help</span><h1>How can we help?</h1>
+<p style="font-size:19px;margin:0">Answers to common questions about the tools, the quiz, the Claude skill and the reports.</p></div>
 <input id="q" type="search" placeholder="Search help, e.g. install, usage, BUY" aria-label="Search help">
 <p id="none" class="mute" hidden style="margin-top:12px">No matches. Try another word, or message <a href="https://www.instagram.com/easyinvestnz/" target="_blank" rel="noopener"><b>@easyinvestnz</b></a>.</p>
 <div class="toc"><a href="#s0">Getting started</a><a href="#s1">The free tools</a><a href="#s2">The Claude skill</a><a href="#s3">Reading a report</a><a href="#s4">Privacy and advice</a></div>
@@ -112,4 +113,5 @@ const q=document.getElementById('q');q.addEventListener('input',()=>{const t=q.v
 </script>
 <footer class="band" style="padding-block:24px;border-top:1px solid var(--line)"><div class="wrap mute" style="font-size:14px">© 2026 Easy Invest NZ · General education, not financial advice. · <a href="privacy.html">Privacy &amp; disclaimer</a></div></footer>
 <script data-goatcounter="https://easyinvestnz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="theme.js"></script>
 </body></html>
