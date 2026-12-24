@@ -74,7 +74,181 @@ section.stage:nth-of-type(even){background:var(--panel)}
 <div><b>4. Check</b>3 quick questions. 2 of 3 right and the module's done.</div>
 </div>
 <p class="mute" style="margin-top:16px;font-size:15px">Lessons and checks run in Claude with the free Easy Invest skill (<a href="index.html#skill">get it here</a>). Once it's added, type <b>easy invest module S1</b> (or any module number). Each stage ends with a 10-question check: 8 of 10 to pass.</p>
-<div class="chips"><a href="#stage1">Stage 1: Starter</a><a href="#stage2">Stage 2: Builder</a><a href="#stage3">Stage 3: Stock picker</a><a href="#stage4">Stage 4: Analyst</a></div></div></header>
+<div class="chips"><a href="#sample">Try a sample module</a><a href="#stage1">Stage 1: Starter</a><a href="#stage2">Stage 2: Builder</a><a href="#stage3">Stage 3: Stock picker</a><a href="#stage4">Stage 4: Analyst</a></div></div></header>
+<style>
+.smp{border:2px solid var(--ink);border-radius:18px;padding:clamp(16px,3vw,28px);background:var(--bg);margin-top:18px}
+.stabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.stabs button{font:inherit;font-size:15px;font-weight:700;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer;min-height:44px}
+.stabs button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.smp .tag{display:inline-block;background:var(--yel);color:var(--yink);font-weight:800;font-size:13px;border-radius:6px;padding:1px 8px}
+.smp h3{font-size:24px;margin:10px 0 4px}
+.smp h4{font-size:18px;margin:22px 0 6px}
+.smp .ana{background:var(--panel);border-left:4px solid var(--yel);border-radius:8px;padding:12px 16px;margin:12px 0;max-width:68ch}
+.smp table{border-collapse:collapse;font-size:15px;margin:8px 0 4px;width:100%;max-width:560px}
+.smp th,.smp td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
+.smp td.n,.smp th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tryit{border:1px dashed var(--mute);border-radius:12px;padding:14px 16px;max-width:620px}
+.tryit label{display:inline-flex;flex-direction:column;font-size:14px;font-weight:700;margin:0 12px 10px 0}
+.tryit input{font:inherit;width:120px;padding:8px 10px;border:2px solid var(--line);border-radius:10px;margin-top:4px}
+.tryit .out{font-size:17px;font-weight:700}
+.q{margin:14px 0 6px;max-width:68ch}
+.q p{font-weight:700;margin-bottom:8px}
+.q button.o{display:block;width:100%;text-align:left;font:inherit;font-size:16px;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:10px 14px;margin:6px 0;cursor:pointer;min-height:44px}
+.q button.o.right{border-color:#1E7B34;background:#eaf6ee}
+.q button.o.wrong{border-color:#b3261e;background:#fbeceb}
+.q .why{font-size:15px;margin-top:6px}
+.score{font-weight:800;font-size:18px;margin-top:14px}
+.cta{background:var(--panel);border-radius:12px;padding:14px 16px;margin-top:18px;max-width:68ch}
+.smp .note{font-size:14px;color:var(--mute)}
+</style>
+<section class="band" id="sample" style="background:var(--panel)"><div class="wrap">
+<h2>Try a sample module</h2>
+<p>One module from each stage, as it runs in Claude: a short lesson, an example, a "Try it" task and the 3-question check. About 5 minutes each.</p>
+<div class="stabs" role="tablist" aria-label="Sample modules">
+<button role="tab" aria-selected="true" data-t="s12">Starter · S12</button>
+<button role="tab" aria-selected="false" data-t="b9">Builder · B9</button>
+<button role="tab" aria-selected="false" data-t="p6">Stock picker · P6</button>
+<button role="tab" aria-selected="false" data-t="a1">Analyst · A1</button>
+</div>
+
+<div class="smp" role="tabpanel" id="s12">
+<span class="tag">Stage 1 · Starter · S12</span>
+<h3>Compounding and reinvesting</h3>
+<h4>1. Lesson</h4>
+<p>Compounding means your returns start earning returns of their own. In year one you earn on what you put in. In year two you earn on that <i>plus</i> last year's gain, and so on. It starts slowly and then speeds up.</p>
+<div class="ana"><b>Everyday example:</b> a snowball rolling downhill. At the top it's tiny and picks up a little snow. Halfway down it's bigger, so each turn picks up more. Time on the hill matters more than how big it started.</div>
+<p>A quick shortcut is the <b>Rule of 72</b>: divide 72 by the yearly return to get roughly how many years it takes your money to double. At 8% a year, 72 ÷ 8 = about 9 years.</p>
+<p><b>Reinvesting</b> keeps the snowball rolling. If a fund or company pays you a dividend and you put it back in, it buys more shares, which earn more dividends.</p>
+<h4>2. Example</h4>
+<p>$10,000 invested once, growing at 8% a year, with nothing added:</p>
+<table><tr><th>Started at</th><th class="n">Value at 65</th></tr>
+<tr><td>Age 25 (40 years)</td><td class="n">about $217,000</td></tr>
+<tr><td>Age 35 (30 years)</td><td class="n">about $101,000</td></tr></table>
+<p>Same money, same return. Starting 10 years earlier more than doubles the result, because those extra years are the "fast" end of the snowball.</p>
+<p class="note">Illustration only. Real returns go up and down from year to year and are never guaranteed.</p>
+<h4>3. Try it</h4>
+<div class="tryit"><label>Yearly return (%)<input type="number" id="r72" value="6" min="1" max="30" step="0.5"></label>
+<div class="out" id="r72o"></div>
+<p class="note" style="margin:8px 0 0">Now try 9% and 12%. Notice how a few extra percent cuts years off the doubling time.</p></div>
+<h4>4. Check</h4>
+<div class="quiz" data-q='[
+{"q":"Using the Rule of 72, roughly how long does money take to double at 6% a year?","o":["6 years","12 years","20 years"],"a":1,"w":"72 ÷ 6 = 12 years."},
+{"q":"Two people invest the same amount at the same return. One starts 10 years earlier. Why do they usually end up with far more?","o":["Their early years earn a higher return","Extra years let growth build on growth","Older investors pay higher fees"],"a":1,"w":"Same return, more time. The extra years are when the gains are biggest, because they build on everything earned before."},
+{"q":"What does reinvesting dividends do?","o":["Buys more shares, which can earn more dividends","Guarantees the share price rises","Avoids all tax on the dividend"],"a":0,"w":"Reinvested dividends buy more shares, adding to the snowball. They don&apos;t guarantee prices rise, and tax rules still apply."}]'></div>
+<div class="cta">Want the full module? In Claude with the Easy Invest skill, type <b>easy invest module S12</b>.</div>
+</div>
+
+<div class="smp" role="tabpanel" id="b9" hidden>
+<span class="tag">Stage 2 · Builder · B9</span>
+<h3>EPS and P/E</h3>
+<h4>1. Lesson</h4>
+<p><b>EPS (earnings per share)</b> is a company's profit divided by the number of shares. It tells you how much profit each share "owns".</p>
+<p><b>P/E (price to earnings)</b> is the share price divided by EPS. It tells you how many dollars investors are paying for each $1 of yearly profit.</p>
+<div class="ana"><b>Everyday example:</b> buying a café that makes $50,000 profit a year. Paying $1,000,000 for it is a P/E of 20: you're paying 20 years of today's profit. You'd only do that if you expected the profit to grow.</div>
+<p><b>Trailing P/E</b> uses the last 12 months of profit. <b>Forward P/E</b> uses next year's forecast. A high P/E isn't automatically bad (fast growth can justify it), and a low P/E isn't automatically cheap. It can be low because profits are about to fall, or because a one-off gain puffed up last year.</p>
+<p>Watch for <b>"adjusted" EPS</b>. Some companies leave out costs such as share-based pay (paying staff in shares). That cost is real, so Easy Invest reports always count it.</p>
+<h4>2. Example: Kōwhai Coffee (a made-up company)</h4>
+<table><tr><th>Item</th><th class="n">Value</th></tr>
+<tr><td>Net profit</td><td class="n">$50 million</td></tr>
+<tr><td>Shares</td><td class="n">100 million</td></tr>
+<tr><td>EPS</td><td class="n">$0.50</td></tr>
+<tr><td>Share price</td><td class="n">$10.00</td></tr>
+<tr><td>Trailing P/E</td><td class="n">20x</td></tr>
+<tr><td>Next year's forecast EPS</td><td class="n">$0.60</td></tr>
+<tr><td>Forward P/E</td><td class="n">16.7x</td></tr></table>
+<p>The forward P/E is lower because profit is expected to grow. If the forecast turns out wrong, so does the forward P/E.</p>
+<h4>3. Try it</h4>
+<div class="tryit"><label>Share price ($)<input type="number" id="pe_p" value="45" min="0" step="0.5"></label><label>EPS ($)<input type="number" id="pe_e" value="1.50" min="0" step="0.05"></label>
+<div class="out" id="peo"></div>
+<p class="note" style="margin:8px 0 0">Work it out in your head first, then check. Then halve the EPS and see what happens to the P/E.</p></div>
+<h4>4. Check</h4>
+<div class="quiz" data-q='[
+{"q":"A share costs $30 and EPS is $1.50. What is the P/E?","o":["4.5x","20x","45x"],"a":1,"w":"$30 ÷ $1.50 = 20."},
+{"q":"A company has a P/E of 5 because last year it sold a factory for a big one-off gain. What&apos;s the catch?","o":["Next year&apos;s profit may be much lower, so it may not be cheap","A P/E of 5 always means a bargain","One-off gains make the P/E higher"],"a":0,"w":"The gain won&apos;t repeat, so normal profit is lower and the real P/E is higher than it looks."},
+{"q":"A company&apos;s \&quot;adjusted\&quot; EPS leaves out share-based pay. Why does Easy Invest add it back as a cost?","o":["It&apos;s a real cost of paying staff","It makes every company look cheaper","Share-based pay is a type of tax"],"a":0,"w":"Paying staff in shares dilutes owners just like paying cash costs money, so it counts as a cost."}]'></div>
+<div class="cta">Want the full module? In Claude with the Easy Invest skill, type <b>easy invest module B9</b>.</div>
+</div>
+
+<div class="smp" role="tabpanel" id="p6" hidden>
+<span class="tag">Stage 3 · Stock picker · P6</span>
+<h3>Dividend sustainability</h3>
+<h4>1. Lesson</h4>
+<p>A dividend is only as safe as the cash behind it. Two checks do most of the work:</p>
+<p><b>Payout ratio</b> = dividend ÷ EPS. It's the share of profit paid out. Below about 60–70% usually leaves room to keep investing and absorb a bad year. Near or above 100% leaves no room at all.</p>
+<p><b>Free cash flow cover</b> = free cash flow per share ÷ dividend per share. Profit is an accounting number. Free cash flow is the actual cash left after running and maintaining the business. Cover above 1x means the dividend is paid from cash the business really made. Below 1x means it's being paid from savings or borrowing.</p>
+<div class="ana"><b>Everyday example:</b> a household that gives $500 a month to family. If it earns $5,000 after bills, that's easy. If it earns $400 after bills and puts the rest on a credit card, the gift won't last, however generous it looks.</div>
+<p><b>Warning signs of a cut:</b> payout above 100%, cover below 1x for several years, debt rising to fund the dividend, and falling profits in a cyclical business.</p>
+<h4>2. Example: two made-up companies</h4>
+<table><tr><th></th><th class="n">Southern Foods</th><th class="n">Harbour Telco</th></tr>
+<tr><td>EPS</td><td class="n">$1.00</td><td class="n">$0.40</td></tr>
+<tr><td>Dividend per share</td><td class="n">$0.50</td><td class="n">$0.36</td></tr>
+<tr><td>Payout ratio</td><td class="n">50%</td><td class="n">90%</td></tr>
+<tr><td>Free cash flow per share</td><td class="n">$0.80</td><td class="n">$0.30</td></tr>
+<tr><td>FCF cover</td><td class="n">1.6x</td><td class="n">0.83x</td></tr>
+<tr><td>Net debt</td><td class="n">Falling</td><td class="n">Rising</td></tr></table>
+<p>Harbour Telco has the higher dividend yield, which looks tempting. But it pays out almost all its profit, its cash doesn't cover the dividend, and debt is filling the gap. Southern Foods' smaller dividend is much safer.</p>
+<h4>3. Try it</h4>
+<div class="tryit"><label>Dividend per share ($)<input type="number" id="dv_d" value="0.60" min="0" step="0.05"></label><label>Free cash flow per share ($)<input type="number" id="dv_f" value="0.45" min="0" step="0.05"></label>
+<div class="out" id="dvo"></div>
+<p class="note" style="margin:8px 0 0">In the full module you do this with a real company's latest annual report.</p></div>
+<h4>4. Check</h4>
+<div class="quiz" data-q='[
+{"q":"Dividend $0.60, EPS $0.50. What&apos;s the payout ratio?","o":["83%","120%","60%"],"a":1,"w":"$0.60 ÷ $0.50 = 120%: it pays out more than it earns."},
+{"q":"Free cash flow cover is 0.7x for three years running. What does that suggest?","o":["The dividend is being funded partly by savings or debt","The dividend is very safe","The share price must rise"],"a":0,"w":"Below 1x means cash from the business doesn&apos;t cover the dividend, so the gap comes from somewhere else."},
+{"q":"Which is the strongest warning sign?","o":["A 50% payout and falling debt","A high yield, a payout above 100% and rising debt","A dividend that grew slowly for 10 years"],"a":1,"w":"A high yield can be a warning, not a gift, when the payout and debt show it can&apos;t last."}]'></div>
+<div class="cta">Want the full module? In Claude with the Easy Invest skill, type <b>easy invest module P6</b>.</div>
+</div>
+
+<div class="smp" role="tabpanel" id="a1" hidden>
+<span class="tag">Stage 4 · Analyst · A1</span>
+<h3>Reverse valuation</h3>
+<h4>1. Lesson</h4>
+<p>Normal valuation asks, "what is this company worth?" Reverse valuation flips it: <b>"what has to happen for today's price to make sense?"</b> You start from the price and work back to the profits the company must deliver.</p>
+<p>The steps: pick the return you want (Easy Invest uses 12% a year), how many years, and a sensible P/E at the end. Then work out the EPS the company needs by then, and the yearly growth that takes.</p>
+<div class="ana"><b>Everyday example:</b> someone asks $1 million for a café. Instead of guessing its value, you ask: for me to earn a fair return, how much profit would it need to make in 5 years? If the answer is "triple today's", you know what you're betting on.</div>
+<p>Then compare that growth with <b>base rates</b>: how often companies have actually achieved it. Very few sustain 25%+ profit growth for five years straight.</p>
+<h4>2. Example: Rocketship Software (a made-up company)</h4>
+<table><tr><th>Step</th><th class="n">Value</th></tr>
+<tr><td>Share price today</td><td class="n">$100</td></tr>
+<tr><td>EPS today</td><td class="n">$2.00 (P/E 50x)</td></tr>
+<tr><td>Price needed in 5 years for 12% a year</td><td class="n">$176.23</td></tr>
+<tr><td>Sensible P/E in 5 years</td><td class="n">25x</td></tr>
+<tr><td>EPS needed in 5 years</td><td class="n">$7.05</td></tr>
+<tr><td>EPS growth needed</td><td class="n">about 28.7% a year</td></tr></table>
+<p>So buying at $100 is a bet that profit grows almost 29% a year for five years, and that the market still pays 25x at the end. That's possible, but rare. It tells you exactly what you need to believe.</p>
+<h4>3. Try it</h4>
+<div class="tryit"><label>Price ($)<input type="number" id="rv_p" value="100" min="0"></label><label>EPS now ($)<input type="number" id="rv_e" value="2" min="0" step="0.1"></label><label>P/E in 5 years<input type="number" id="rv_pe" value="25" min="1"></label><label>Return wanted (%)<input type="number" id="rv_r" value="12" min="0" step="0.5"></label>
+<div class="out" id="rvo"></div>
+<p class="note" style="margin:8px 0 0">Change the end P/E to 35. Then to 15. See how much the answer depends on what the market will pay later.</p></div>
+<h4>4. Check</h4>
+<div class="quiz" data-q='[
+{"q":"What question does a reverse valuation answer?","o":["What must happen for today&apos;s price to give a fair return?","What will the share price be next year?","Which analyst is most accurate?"],"a":0,"w":"It starts from the price and works back to the growth the company must deliver."},
+{"q":"In the example, the end P/E rises from 25x to 35x. What happens to the growth needed?","o":["It rises","It falls","It stays the same"],"a":1,"w":"If the market pays more for each $1 of profit, less profit is needed: about 20% a year instead of 29%."},
+{"q":"The growth needed is 30% a year for 5 years. What&apos;s the sensible next step?","o":["Assume it will happen because the company is popular","Compare it with how often companies have actually done that","Ignore it, because only the P/E matters"],"a":1,"w":"Check it against base rates. Few companies sustain that, so the price is pricing in an unusual outcome."}]'></div>
+<div class="cta">Want the full module? In Claude with the Easy Invest skill, type <b>easy invest module A1</b>.</div>
+</div>
+<p class="note" style="margin-top:14px">Companies in these samples are made up, so the numbers stay correct over time. Full modules use real companies. Education only, not financial advice.</p>
+</div></section>
+<script>
+(function(){
+var tabs=document.querySelectorAll('.stabs button');
+tabs.forEach(function(b){b.addEventListener('click',function(){tabs.forEach(function(x){x.setAttribute('aria-selected',x===b);document.getElementById(x.dataset.t).hidden=x!==b});});});
+function $(i){return document.getElementById(i)}
+function f(x,d){return isFinite(x)?x.toLocaleString('en-NZ',{maximumFractionDigits:d,minimumFractionDigits:d}):'–'}
+function r72(){var r=+$('r72').value;$('r72o').textContent=r>0?'At '+r+'% a year, money doubles in about '+f(72/r,1)+' years.':'Enter a return above 0.'}
+function pe(){var p=+$('pe_p').value,e=+$('pe_e').value;$('peo').textContent=e>0?'P/E = '+f(p/e,1)+'x: investors pay $'+f(p/e,1)+' for each $1 of yearly profit.':'EPS needs to be above 0. With no profit, there\u2019s no P/E.'}
+function dv(){var d=+$('dv_d').value,c=+$('dv_f').value;if(!(d>0)){$('dvo').textContent='Enter a dividend above 0.';return}var x=c/d;$('dvo').textContent='Cover = '+f(x,2)+'x. '+(x>=1.2?'Cash covers the dividend comfortably.':x>=1?'Covered, but with little room to spare.':'Not covered: the business isn\u2019t making enough cash to pay it.')}
+function rv(){var p=+$('rv_p').value,e=+$('rv_e').value,pe=+$('rv_pe').value,r=+$('rv_r').value/100;if(!(p>0&&e>0&&pe>0)){$('rvo').textContent='Enter a price, EPS and P/E above 0.';return}var v=p*Math.pow(1+r,5),ne=v/pe,g=Math.pow(ne/e,0.2)-1;$('rvo').textContent='EPS needed in 5 years: $'+f(ne,2)+', so profit per share must grow about '+f(g*100,1)+'% a year.'}
+[['r72',r72],['pe_p',pe],['pe_e',pe],['dv_d',dv],['dv_f',dv],['rv_p',rv],['rv_e',rv],['rv_pe',rv],['rv_r',rv]].forEach(function(a){$(a[0]).addEventListener('input',a[1])});
+r72();pe();dv();rv();
+document.querySelectorAll('.quiz').forEach(function(z){
+var qs=JSON.parse(z.dataset.q),done=0,right=0,sc=document.createElement('div');sc.className='score';
+qs.forEach(function(q,i){var d=document.createElement('div');d.className='q';var p=document.createElement('p');p.textContent=(i+1)+'. '+q.q;d.appendChild(p);var w=document.createElement('div');w.className='why';
+q.o.forEach(function(o,j){var b=document.createElement('button');b.className='o';b.type='button';b.textContent=o;b.addEventListener('click',function(){if(d.dataset.a)return;d.dataset.a=1;done++;var ok=j===q.a;if(ok)right++;b.classList.add(ok?'right':'wrong');d.querySelectorAll('button.o')[q.a].classList.add('right');w.textContent=(ok?'\u2713 Right. ':'\u2717 Not quite. ')+q.w;if(done===qs.length){sc.textContent='You got '+right+' of '+qs.length+'. '+(right>=2?'Module done!':'In Claude, you\u2019d get the missed point explained another way and a fresh question.')}});d.appendChild(b)});
+d.appendChild(w);z.appendChild(d)});z.appendChild(sc)});
+})();
+</script>
+
 <section class="band stage" id="stage1"><div class="wrap"><h2>Stage 1: Starter</h2><p>Goal: understand what you can invest in, what it costs, and how markets behave, before picking any company.</p><div class="mods"><div class="mod"><span class="id">S1</span><h3>Why invest at all</h3><p>Saving vs investing, risk and return go together</p><p class="try"><b>Try it:</b> List what you’d want your money to do in 10 years</p></div><div class="mod"><span class="id">S2</span><h3>Before you invest</h3><p>Emergency fund, paying off high-interest debt first, money you won’t need for 5+ years</p><p class="try"><b>Try it:</b> Work out a 3-month emergency fund</p></div><div class="mod"><span class="id">S3</span><h3>Your money story</h3><p>How upbringing and past experiences shape money habits; defining “enough”</p><p class="try"><b>Try it:</b> Write down one money belief you grew up with</p></div><div class="mod"><span class="id">S4</span><h3>Why our brains are bad at investing</h3><p>Fear and greed, short-term thinking, why doing nothing is often hardest</p><p class="try"><b>Try it:</b> Recall a time fear or excitement drove a money decision</p></div><div class="mod"><span class="id">S5</span><h3>Your risk tolerance</h3><p>How much of a fall you can stomach, time frame, why it changes your mix</p><p class="try"><b>Try it:</b> Decide how you’d feel if $10,000 became $7,000</p></div><div class="mod"><span class="id">S6</span><h3>What a share is</h3><p>Owning a slice of a business, how share prices move, dividends</p><p class="try"><b>Try it:</b> Name 3 companies whose products you used today</p></div><div class="mod"><span class="id">S7</span><h3>Market indices</h3><p>S&amp;P 500, NZX 50, ASX 200, Nasdaq; what “the market is up” means</p><p class="try"><b>Try it:</b> Look up how one index did this year</p></div><div class="mod"><span class="id">S8</span><h3>Funds, ETFs and index funds</h3><p>Managed fund vs ETF vs index fund; pros and cons of each</p><p class="try"><b>Try it:</b> Sort 6 examples into fund, ETF or single share</p></div><div class="mod"><span class="id">S9</span><h3>KiwiSaver and super</h3><p>Conservative, balanced and growth funds; contributions; checking your fund</p><p class="try"><b>Try it:</b> Find which fund type your KiwiSaver or super is in</p></div><div class="mod"><span class="id">S10</span><h3>How the share market works</h3><p>Exchanges, trading hours, buyers and sellers, the bid and ask price, how a trade settles, why prices change every second</p><p class="try"><b>Try it:</b> Find the bid and ask price for one share</p></div><div class="mod"><span class="id">S11</span><h3>Fees and why they matter</h3><p>Management, brokerage and currency fees; a 1% fee over 30 years; most active funds trail an index after fees</p><p class="try"><b>Try it:</b> Find your own fund’s yearly fee</p></div><div class="mod"><span class="id">S12</span><h3>Compounding and reinvesting</h3><p>Growth on growth, the Rule of 72, reinvesting dividends, starting early vs starting big</p><p class="try"><b>Try it:</b> Use the Rule of 72 at 6%, 9% and 12%</p></div><div class="mod"><span class="id">S13</span><h3>Inflation and your money</h3><p>Real vs nominal returns, why cash loses value, pricing power</p><p class="try"><b>Try it:</b> Work out what $100 is worth after 10 years at 3% inflation</p></div><div class="mod"><span class="id">S14</span><h3>Interest rates and the economy</h3><p>What central banks do, how rate moves affect shares, recessions, cyclical vs defensive</p><p class="try"><b>Try it:</b> Match 4 headlines to their likely effect on shares</p></div><div class="mod"><span class="id">S15</span><h3>Bull and bear markets</h3><p>Corrections vs bear markets, how often big falls happen</p><p class="try"><b>Try it:</b> Spot the bear markets on a 30-year index chart</p></div><div class="mod"><span class="id">S16</span><h3>Why markets fall and how they recovered</h3><p>Recessions, rate shocks, panics; past crashes and recovery times; Japan’s long wait</p><p class="try"><b>Try it:</b> Compare 2008 and 2020 recoveries</p></div><div class="mod"><span class="id">S17</span><h3>Staying in and investing on a schedule</h3><p>Time in the market vs timing it, dollar-cost averaging, lump sum vs regular, the cost of panic selling</p><p class="try"><b>Try it:</b> Write a one-line rule for the next 20% fall</p></div><div class="mod"><span class="id">S18</span><h3>Spreading your money</h3><p>Diversification across companies, sectors and countries; overlap between funds; currency basics</p><p class="try"><b>Try it:</b> Check how many companies one global fund holds</p></div><div class="mod"><span class="id">S19</span><h3>Types of companies on the market</h3><p>Large, mid and small companies; blue chips vs young growth companies; local vs overseas listings</p><p class="try"><b>Try it:</b> Name one large, one mid and one small listed company</p></div><div class="mod"><span class="id">S20</span><h3>Getting started safely</h3><p>How investing platforms and orders work (no platform named), plus scam and hype red flags</p><p class="try"><b>Try it:</b> Spot the red flags in 3 sample ads</p></div></div><p class="mute" style="margin-top:16px;font-size:15px"><b>Stage check:</b> 10 questions across all 20 modules, 8 of 10 to pass. Then retake the quiz to move up.</p></div></section>
 <section class="band stage" id="stage2"><div class="wrap"><h2>Stage 2: Builder</h2><p>Goal: look at a company as a business, read its results, and know the main numbers.</p><div class="mods"><div class="mod"><span class="id">B1</span><h3>Business first, price second</h3><p>What the company sells, who pays, how it makes money, what could beat it</p><p class="try"><b>Try it:</b> Explain a company you like in 3 sentences</p></div><div class="mod"><span class="id">B2</span><h3>Moats and competitive advantage</h3><p>Brands, network effects, switching costs, scale, hard-to-copy assets; why no leader lasts forever</p><p class="try"><b>Try it:</b> Name the moat of 3 companies you use every day</p></div><div class="mod"><span class="id">B3</span><h3>SWOT analysis</h3><p>Strengths, weaknesses, opportunities and threats; turning them into a bull and a bear story</p><p class="try"><b>Try it:</b> Do a SWOT on a company you know</p></div><div class="mod"><span class="id">B4</span><h3>Revenue to net income</h3><p>The costs in between, gross, operating and net margins, why a fast grower can still lose money</p><p class="try"><b>Try it:</b> Work out a net margin from revenue and net income</p></div><div class="mod"><span class="id">B5</span><h3>Share price vs market cap</h3><p>Why a $10 share isn’t “cheaper” than a $500 one; market cap and enterprise value</p><p class="try"><b>Try it:</b> Compare two companies’ market caps</p></div><div class="mod"><span class="id">B6</span><h3>Where to find information</h3><p>Investor relations pages, annual reports, NZX and ASX announcements, SEC filings</p><p class="try"><b>Try it:</b> Find one company’s latest results release</p></div><div class="mod"><span class="id">B7</span><h3>Reading a results release</h3><p>Revenue, profit, EPS, guidance; beat vs miss; why the share price reacts</p><p class="try"><b>Try it:</b> Find revenue, EPS and guidance in one real release</p></div><div class="mod"><span class="id">B8</span><h3>Listening to an earnings call</h3><p>Prepared remarks vs Q&amp;A, tone, what analysts push on</p><p class="try"><b>Try it:</b> Note 3 things from one call’s Q&amp;A</p></div><div class="mod"><span class="id">B9</span><h3>EPS and P/E</h3><p>Trailing vs forward P/E, low P/E traps, high P/E with fast growth, reported vs adjusted, share-based pay</p><p class="try"><b>Try it:</b> Work out a P/E from a price and an EPS</p></div><div class="mod"><span class="id">B10</span><h3>Free cash flow</h3><p>Operating cash flow minus capex, profit vs cash, when negative FCF is fine</p><p class="try"><b>Try it:</b> Work out free cash flow for one company</p></div><div class="mod"><span class="id">B11</span><h3>Buybacks, dilution and splits</h3><p>How share counts change, how buybacks lift EPS, what a split does</p><p class="try"><b>Try it:</b> Check whether a company’s share count is rising or falling</p></div><div class="mod"><span class="id">B12</span><h3>Sectors and industries</h3><p>The 11 sectors, defensive vs cyclical, how each behaves in a downturn</p><p class="try"><b>Try it:</b> Sort 10 companies into sectors</p></div><div class="mod"><span class="id">B13</span><h3>Growth, value and dividend styles</h3><p>What each style looks for and how each does in different markets</p><p class="try"><b>Try it:</b> Classify 5 well-known companies from a list we give you by style</p></div><div class="mod"><span class="id">B14</span><h3>Commodities, gold and inflation</h3><p>How oil, metals and food prices feed into inflation and interest rates; which share sectors win or lose when commodities jump (miners and energy vs airlines and manufacturers); gold as a sign of fear</p><p class="try"><b>Try it:</b> Say which 3 companies would gain and which 3 would lose if the oil price doubled</p></div><div class="mod"><span class="id">B15</span><h3>Money-losing companies</h3><p>Why loss-makers are speculative, dilution risk, keeping bets small, what has to go right</p><p class="try"><b>Try it:</b> Read the “What you need to believe” box in a sample story-stock report</p></div><div class="mod"><span class="id">B16</span><h3>Loss aversion and anchoring</h3><p>Losses feel twice as bad as gains; why your buy price doesn’t matter to the market</p><p class="try"><b>Try it:</b> Spot anchoring in a sample investor’s story</p></div><div class="mod"><span class="id">B17</span><h3>FOMO, the herd and confirmation bias</h3><p>Chasing hot stocks, bubbles, only reading what agrees with you</p><p class="try"><b>Try it:</b> Find the bear case for a stock you like</p></div><div class="mod"><span class="id">B18</span><h3>News without overreacting</h3><p>Headlines vs what changes the business, recency bias, noise vs signal</p><p class="try"><b>Try it:</b> Sort 5 headlines into noise or signal</p></div><div class="mod"><span class="id">B19</span><h3>A crash plan written in advance</h3><p>What to do at −10%, −20%, −30%; keeping some cash ready; why no one can call the bottom</p><p class="try"><b>Try it:</b> Write your crash plan</p></div><div class="mod"><span class="id">B20</span><h3>Tax touch points (5 min each)</h3><p>NZ: no general capital gains tax but the trader test, PIE funds and your PIR, imputation credits, FIF rules and the NZ$50,000 threshold, US withholding. Australia: capital gains and the 12-month discount, franking credits, tax-loss selling. Check current IRD and ATO rules</p><p class="try"><b>Try it:</b> Find your own PIR or marginal tax rate</p></div></div><p class="mute" style="margin-top:16px;font-size:15px"><b>Stage check:</b> 10 questions across all 20 modules, 8 of 10 to pass. Then retake the quiz to move up.</p></div></section>
 <section class="band stage" id="stage3"><div class="wrap"><h2>Stage 3: Stock picker</h2><p>Goal: read the three financial statements and value a company the Easy Invest way.</p><div class="mods"><div class="mod"><span class="id">P1</span><h3>The income statement</h3><p>Revenue to gross profit to operating profit to net income; margins and what moves them</p><p class="try"><b>Try it:</b> Work out 3 margins from a real income statement</p></div><div class="mod"><span class="id">P2</span><h3>The balance sheet</h3><p>Cash, debt, equity; fortress vs fragile balance sheets</p><p class="try"><b>Try it:</b> Find net cash or net debt for one company</p></div><div class="mod"><span class="id">P3</span><h3>Debt and interest cover</h3><p>Net debt to EBITDA, interest cover, refinancing risk; why debt turns bad times into crises</p><p class="try"><b>Try it:</b> Work out interest cover for one company</p></div><div class="mod"><span class="id">P4</span><h3>The cash flow statement</h3><p>Operating cash flow, capex, buybacks, dividends; when profit and cash disagree</p><p class="try"><b>Try it:</b> Trace where last year’s cash went</p></div><div class="mod"><span class="id">P5</span><h3>Return on capital</h3><p>ROIC, ROE, return on tangible equity; why high returns compound</p><p class="try"><b>Try it:</b> Compare two companies’ return on equity</p></div><div class="mod"><span class="id">P6</span><h3>Dividend sustainability</h3><p>Payout ratio, free cash flow cover, warning signs of a cut</p><p class="try"><b>Try it:</b> Check whether one dividend is covered by free cash flow</p></div><div class="mod"><span class="id">P7</span><h3>Accounting red flags</h3><p>Receivables growing faster than sales, constant one-offs, changing definitions</p><p class="try"><b>Try it:</b> Spot the red flag in a sample statement</p></div><div class="mod"><span class="id">P8</span><h3>Judging management</h3><p>Guidance track record, honesty in bad times, listening for spin</p><p class="try"><b>Try it:</b> Grade a company’s last 8 quarters of guidance</p></div><div class="mod"><span class="id">P9</span><h3>Capital allocation</h3><p>Buybacks, dividends, acquisitions, debt repayment; judging how management spends cash</p><p class="try"><b>Try it:</b> Rank how one company used last year’s cash</p></div><div class="mod"><span class="id">P10</span><h3>Valuation the Easy Invest way</h3><p>Fair P/E, the growth table, peers and history, the quality score</p><p class="try"><b>Try it:</b> Rebuild the fair P/E line from a sample report, then try it in the report builder</p></div><div class="mod"><span class="id">P11</span><h3>Bear, base and bull cases</h3><p>Building three stories, the 12% buying-price ladder, the bear-case value</p><p class="try"><b>Try it:</b> Run a “Your numbers” report with your own bear, base and bull forecasts, and say which input moved the return most</p></div><div class="mod"><span class="id">P12</span><h3>The economy in a report</h3><p>How rates, inflation and recessions hit different sectors; why we aim for 12% a year</p><p class="try"><b>Try it:</b> Say how a rate cut would affect a bank, a property company and a tech company</p></div><div class="mod"><span class="id">P13</span><h3>Currency risk and hedging</h3><p>Hedged vs unhedged funds, how a strong NZ or Australian dollar cuts overseas returns</p><p class="try"><b>Try it:</b> Work out a US return in NZ dollars after a currency move</p></div><div class="mod"><span class="id">P14</span><h3>Building a portfolio</h3><p>Position size, how many holdings, concentration vs diversification, core and satellite, rebalancing (general principles only)</p><p class="try"><b>Try it:</b> Write your own position-size rule</p></div><div class="mod"><span class="id">P15</span><h3>Buying in a fall</h3><p>Staged buying with the buying-price ladder, bargain vs value trap, company crash vs market crash</p><p class="try"><b>Try it:</b> Decide how you’d add to a fallen share in 3 steps</p></div><div class="mod"><span class="id">P16</span><h3>When to sell</h3><p>Thesis broken vs price fell, overvaluation, a better opportunity, rebalancing</p><p class="try"><b>Try it:</b> Write your own sell rules</p></div><div class="mod"><span class="id">P17</span><h3>Overconfidence and holding losers</h3><p>Overtrading, sunk cost, selling winners too early, checking too often</p><p class="try"><b>Try it:</b> Count how often you checked your portfolio this week</p></div><div class="mod"><span class="id">P18</span><h3>Social media and finfluencers</h3><p>Incentives behind hot takes, paid promotions, how to filter advice</p><p class="try"><b>Try it:</b> Check one finfluencer post for conflicts of interest</p></div><div class="mod"><span class="id">P19</span><h3>Investor habits</h3><p>A decision journal, an emotions log, reviewing mistakes (bad luck vs bad decisions)</p><p class="try"><b>Try it:</b> Write a journal entry for one holding</p></div><div class="mod"><span class="id">P20</span><h3>Your investing philosophy (capstone)</h3><p>Your time frame, the businesses you’ll own, what you’ll pay, how you size positions, what makes you sell, how you’ll act in a crash</p><p class="try"><b>Try it:</b> Write your one-page investing philosophy</p></div></div><p class="mute" style="margin-top:16px;font-size:15px"><b>Stage check:</b> 10 questions across all 20 modules, 8 of 10 to pass. Then retake the quiz to move up.</p></div></section>
