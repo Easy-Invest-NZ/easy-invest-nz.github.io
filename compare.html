@@ -118,7 +118,7 @@ const G=[
  ['Profitability',[['gm','Gross margin','','%',1,30,50,'30–50%'],['om','Operating margin','','%',1,10,20,'10–20%'],['nm','Net margin','','%',1,8,12,'8–12%'],['fcfm','Free cash flow margin','','%',1,8,15,'8–15%'],['roe','Return on equity','','%',1,10,20,'10–20%'],['roic','Return on invested capital','','%',1,8,15,'8–15%']]],
  ['Financial health',[['netcash','Net cash (debt)','Cash minus debt; negative = net debt','$bn',1],['de','Debt to equity','','',-1,0,1,'Under 1'],['cr','Current ratio','Short-term assets ÷ short-term bills','',1,1,2,'1–2']]],
  ['Shareholder returns',[['shch','Share count change','A year; negative = buybacks','%',-1,-2,1,'−2% to +1%'],['dy','Dividend yield','','%',0,1,3,'1–3%']]],
- ['Easy Invest',[['q','Quality score','From the latest report','/10',1,5,7,'5–7 typical'],['ret','Base return','A year, from the latest report','%',1,8,12,'12%+ = BUY'],['rating','Rating','','txt',0]]]];
+ ['Easy Invest',[['q','Quality score','From the latest report','/10',1,5,7,'5–7 typical'],['ret','Base return','A year, from the latest report','%',1,8,12,'12%+ clears the hurdle'],['rating','Rating','','txt',0]]]];
 const NUM=['price','mcap','pe','fpe','ps','pfcf','g1','g3','eg','gm','om','nm','fcfm','roe','roic','netcash','de','cr','shch','dy','q','ret'];
 const START=window.EI_LIB?['AAPL','MSFT','NVDA'].map(t=>window.EI_LIB.stocks[t].sc):null;
 const SAMPLE=['SC2;ticker=ALPHA;name=Alpha Chips (sample);cur=US$;price=120;mcap=300;pe=38;fpe=28;ps=7.5;pfcf=34;g1=30;g3=22;eg=26;gm=62;om=30;nm=24;fcfm=22;roe=28;roic=24;netcash=12;de=0.2;cr=3.1;shch=0.5;dy=0.3;asof=sample',
