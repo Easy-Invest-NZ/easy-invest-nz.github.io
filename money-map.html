@@ -156,7 +156,7 @@ const TYPES=[
  {n:'Government bonds',lq:1,fee:'From ~0.1% via an index fund',oth:'Brokerage',ret:'Australian bonds: 5.5% a year over 30 years',m:5.5,sd:5,w:'−9.7% (Australian bonds, 2022)',out:'Days',min:'~$50 via a fund',eff:'Low',fit:'2–5 years'},
  {n:'Managed fund',lq:1,fee:'~0.93% average (AU); active ~1%+',oth:'Sometimes entry or performance fees',ret:'Depends on mix of shares and bonds; fees come off returns',m:6.5,sd:10,w:'Like shares if mostly shares',out:'Days',min:'$0–$1,000',eff:'Low',fit:'5+ years'},
  {n:'Index ETF',lq:1,fee:'From 0.07%; passive average ~0.23% (AU)',oth:'Brokerage, currency fees',ret:'Australian shares 9.2%, US shares 10.0% a year over 30 years',m:8.5,sd:15,w:'About −40% (Australian shares, 2008)',out:'Days',min:'~$50',eff:'Low',fit:'5+ years'},
- {n:'Individual shares',lq:1,fee:'None',oth:'Brokerage, time researching',ret:'Varies hugely by company',m:8.5,sd:30,w:'−100% for one company',out:'Days',min:'One share',eff:'High',fit:'10+ years, small slice'},
+ {n:'Individual shares',lq:1,fee:'None',oth:'Brokerage, time researching',ret:'Varies hugely by company',m:8.5,sd:30,w:'−100% for one company',out:'Days',min:'One share',eff:'High',fit:'10+ years, for people who research companies'},
  {n:'Property (direct)',lq:3,fee:'Rates, insurance, maintenance',oth:'Agent, legal, stamp duty (AU)',ret:'AU residential ~10% a year over 20 years to 2017, before costs',m:7,sd:8,w:'NZ prices fell ~16% from the Nov 2021 peak',out:'Months to sell',min:'A deposit, often 10–20%',eff:'High',fit:'10+ years'},
  {n:'KiwiSaver or super',lq:4,fee:'KiwiSaver fees ~0.7% of funds overall',oth:'None',ret:'Depends on fund type: growth funds have earned more over time',m:7,sd:11,w:'KiwiSaver lost $1.9bn in total in the year to Mar 2023',out:'Locked until retirement*',min:'$0',eff:'Low',fit:'Retirement'},
 ];
@@ -175,7 +175,7 @@ const RULES=c=>[
  {h:'Match the time frame',p:'A common guide: money needed within about 3 years sits where it can\'t fall much (savings, term deposits), and only money you won\'t need for 5+ years goes into things that swing a lot, like shares.',l:'Learn: S8 Funds, ETFs and index funds'},
  {h:'Know how fast you can get it back',p:'Savings are same-day. Funds, ETFs and shares take days and might be down when you sell. Term deposits, property, KiwiSaver and super can lock money up for months or years. The table below compares them.',l:'Learn: S2 Before you invest'},
  {h:'Fees compound too',p:'A fee difference that looks small each year adds up over decades, as the fee sum above shows.',l:'Learn: S8 Funds, ETFs and index funds'},
- {h:'Spread it out',p:'Owning many companies through a diversified fund means one company\'s bad news hurts less. Individual shares are usually where people go only after learning how to value a business.',l:'Learn: S8 Funds, ETFs and index funds'},
+ {h:'Spread it out',p:'Owning many companies means one company\'s bad news hurts less. Some people do this through a fund or ETF that holds hundreds of companies. Others build their own spread of individual shares, which takes more research but lets them choose each business.',l:'Learn: S8 Funds, ETFs and index funds'},
 ];
 function build(){
  const s={start:+$('start').value||0,add:+$('add').value||0,yrs:Math.min(50,Math.max(1,Math.round(+$('when').value||1))),where:$('where').value};
