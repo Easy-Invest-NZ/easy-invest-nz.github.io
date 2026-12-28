@@ -252,7 +252,7 @@ const num=i=>parseFloat($(i).value);
 const cur=()=>$('cur').value;
 const money=(x,d=2)=>isFinite(x)?cur()+x.toLocaleString('en-NZ',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
 const mil=x=>!isFinite(x)?'—':Math.abs(x)>=1000?cur()+(x/1000).toLocaleString('en-NZ',{maximumFractionDigits:1})+'bn':cur()+Math.round(x).toLocaleString('en-NZ')+'m';
-const pct=(x,d=1)=>isFinite(x)?(x*100).toFixed(d)+'%':'—';
+const pct=(x,d=1)=>isFinite(x)?(x<0?'−':'')+Math.abs(x*100).toFixed(d)+'%':'—';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function tablePE(g){g*=100;const b=[[0,7],[1,7],[5,10],[10,14],[10,15],[15,20],[20,25],[25,30],[30,35],[35,40]];
  if(g<1)return 7;if(g>35)return 1.35*g;
