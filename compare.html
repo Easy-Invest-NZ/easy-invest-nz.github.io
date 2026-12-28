@@ -151,7 +151,7 @@ function draw(){document.dispatchEvent(new Event('ei-draw'));
  $('grid').innerHTML=h+'</tbody>';
  const nm=k=>lead[k]!==undefined?esc(S[lead[k]].ticker):'—';
  const cheap=lead.peg!==undefined?'peg':'fpe';
- $('key').innerHTML=n<2?'<div><span>Add one more company to compare</span></div>':[['Cheapest for its growth',cheap],['Fastest growth','g3'],['Most profitable','nm'],['Best returns on capital','roic'],['Strongest balance sheet','netcash']].map(([t,k])=>`<div><b>${t}</b><span>${nm(k)}</span></div>`).join('');
+ $('key').innerHTML=n<2?'<div><span>Add one more company to compare</span></div>':[['Cheapest for its growth',cheap],['Fastest growth','g3'],['Most profitable','nm'],['Best returns on capital','roic'],['Strongest balance sheet','de']].map(([t,k])=>{const i=lead[k],v=i!==undefined?S[i][k]:NaN,f=x=>(+x).toFixed(1);const why=!isFinite(v)?'':k==='de'?`lowest debt to equity (${(+v).toFixed(2)})${isFinite(S[i].netcash)?`, ${S[i].netcash<0?'net debt':'net cash'} ${S[i].cur||'$'}${f(Math.abs(S[i].netcash))}bn`:''}`:k==='g3'?`${f(v)}% a year expected sales growth`:k==='nm'?`${f(v)}% net margin`:k==='roic'?`${f(v)}% return on invested capital`:k==='peg'?`PEG ${(+v).toFixed(2)}`:`${f(v)}× forward P/E`;return`<div><b>${t}</b><span>${nm(k)}${why?`<small style="display:block;font-weight:400;opacity:.75">${esc(why)}</small>`:''}</span></div>`}).join('');
 }
 const KEY='ei-cmp-v2';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S.map(toLine)))}catch(e){}};
