@@ -21,7 +21,7 @@
 <meta name="twitter:description" content="Put in your own forecast for a company and see the yearly return it gives and the prices to start buying. Free, no sign-up.">
 <meta name="twitter:image" content="https://easyinvestnz.co.nz/logo.png">
 
-<meta name="claude:search" content="An interactive share valuation calculator where you enter your own forecast for a company: revenue, profit margin, share buybacks or dilution, exit P/E and dividend. It instantly shows the implied value, yearly return, a rating, a buying-price ladder, reality checks and a sensitivity grid. Clean white page with a yellow key-figure panel. Also known as a DIY stock valuation model, a what-if return calculator or an investment thesis builder.">
+<meta name="claude:search" content="An interactive share valuation calculator where you enter your own forecast for a company: revenue, profit margin, share buybacks or dilution, exit P/E and dividend. It instantly shows the implied value, yearly return, a hurdle label, the prices that give 12%, 15% and 20% a year, reality checks and a sensitivity grid. Clean white page with a yellow key-figure panel. Also known as a DIY stock valuation model, a what-if return calculator or an investment thesis builder.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -177,7 +177,7 @@ input,select{display:block;width:100%;font:500 16px Manrope,sans-serif;min-heigh
     </div>
    </div>
 
-   <div class="ladder"><h2>Buying-price ladder</h2>
+   <div class="ladder"><h2>Price for each yearly return</h2>
     <div id="lad"></div>
     <p class="hint">Prices that would earn 12%, 15% and 20% a year on your value, including the dividend.</p>
    </div>
@@ -190,7 +190,7 @@ input,select{display:block;width:100%;font:500 16px Manrope,sans-serif;min-heigh
     <p class="hint" style="margin-bottom:8px">Yearly return as your profit growth and exit P/E move. Your case is outlined.</p>
     <div class="scroll"><table id="sens"></table></div>
    </div>
-   <p class="hint" style="margin-top:20px"><span id="srcnote">Sample numbers for a made-up company are loaded to start. The verdict appears once you change a number, because it's a verdict on your forecast.</span> Verdicts use the Easy Invest rule: BUY at 12.5%+ a year, BUY (marginal) 12–12.5%, WATCH 8–12%, AVOID under 8%. General education, not personal advice.</p>
+   <p class="hint" style="margin-top:20px"><span id="srcnote">Sample numbers for a made-up company are loaded to start. The hurdle label appears once you change a number, because it describes your forecast.</span> Labels show how your forecast's yearly return compares with the Easy Invest 12% hurdle: clears it at 12.5%+ a year, just clears at 12–12.5%, close at 8–12%, below under 8%. They describe a forecast, not what to do. General education, not personal advice.</p>
   </section>
  </div>
 </main>
@@ -257,7 +257,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 function tablePE(g){g*=100;const b=[[0,7],[1,7],[5,10],[10,14],[10,15],[15,20],[20,25],[25,30],[30,35],[35,40]];
  if(g<1)return 7;if(g>35)return 1.35*g;
  for(let i=1;i<b.length;i++){const[a0,p0]=b[i-1],[a1,p1]=b[i];if(g<=a1&&a1>a0)return p0+(p1-p0)*(g-a0)/(a1-a0);}return 40;}
-function rateOf(r){return r>=.125?['BUY','B']:r>=.12?['BUY (marginal)','B']:r>=.08?['WATCH','W']:['AVOID','A'];}
+function rateOf(r){return r>=.125?['Clears the 12% hurdle','B']:r>=.12?['Just clears the hurdle','B']:r>=.08?['Close to the hurdle','W']:['Below the hurdle','A'];}
 function years(H){const now=new Date(),end=new Date(H,11,31);return Math.max((end-now)/(365.25*864e5),.25);}
 function calc(o){
  const t=years(o.H),n=Math.max(o.H-o.y0,0);
@@ -277,11 +277,11 @@ function draw(){
  const c=calc(o);
  $('val').textContent=money(c.val);$('eps').textContent=money(c.eps);$('ni').textContent=mil(c.ni);
  if(!(c.val>0)){$('ret').textContent='n/a';$('rating').textContent='Losses at the forecast year: no value on these numbers';}
- else{$('ret').textContent=pct(c.ret);$('rating').textContent=touched?rateOf(c.ret)[0]:'Change any number to see the verdict on your forecast';}
+ else{$('ret').textContent=pct(c.ret);$('rating').textContent=touched?rateOf(c.ret)[0]:'Change any number to see how your forecast compares with the 12% hurdle';}
  $('impl').textContent=prof&&isFinite(c.mm)?`On your numbers: revenue ${mil(c.revH)} and net income ${mil(c.ni)} in ${o.H}, a net margin of ${pct(c.mm)} (today ${pct(o.ni0/o.rev0)}).`:'';
  const p=o.price,[a,b,d]=c.lad;
- $('zone').textContent=!(c.val>0)||!touched?'—':p<=d?'Load the boat':p<=b?'Buy more':p<=a?'Start buying':'Wait: price is above the 12% start-buying price';
- const rows=[['Today\'s price',p,1],['Start buying (12%)',a],['Buy more (15%)',b],['Load the boat (20%)',d],['Your value',c.val]];
+ $('zone').textContent=!(c.val>0)||!touched?'—':p<=d?'Below the 20% price':p<=b?'Between the 15% and 20% prices':p<=a?'Between the 12% and 15% prices':'Above the 12% price';
+ const rows=[['Today\'s price',p,1],['Price for 12% a year',a],['Price for 15% a year',b],['Price for 20% a year',d],['Your value',c.val]];
  const mx=Math.max(...rows.map(r=>r[1]).filter(isFinite),1);
  $('lad').innerHTML=rows.map(([l,v,now])=>`<div class="lrow${now?' now':''}"><span>${l}</span><div class="bar"><i style="width:${isFinite(v)&&v>0?Math.min(v/mx*100,100):0}%"></i></div><b style="text-align:end">${money(v)}</b></div>`).join('');
  const ck=[],m0=o.ni0/o.rev0,cg=c.n>0?Math.pow(c.revH/o.rev0,1/c.n)-1:0;
@@ -300,7 +300,7 @@ function draw(){
  $('need').textContent=o.ni0>0?`To earn 12% a year from ${money(p)} at a ${o.pe.toFixed(1)}× exit P/E, net income needs to reach about ${mil(reqNI)} in ${o.H}: ${pct(reqG)} growth a year, against your ${pct(o.ng)}.`:`To earn 12% a year from ${money(p)} at a ${o.pe.toFixed(1)}× exit P/E, net income needs to reach about ${mil(reqNI)} in ${o.H}, against your ${mil(c.ni)}.`;
  const ps=[.75,.9,1,1.1,1.25],ds=[-.04,-.02,0,.02,.04],key=prof?'ng':'m';
  $('sens').innerHTML=`<tr><th>${prof?'Profit growth':'Margin'} \\ P/E</th>`+ps.map(f=>`<th>${(o.pe*f).toFixed(1)}×</th>`).join('')+'</tr>'+ds.map(dd=>'<tr><th>'+pct(o[key]+dd)+'</th>'+ps.map(f=>{const r=calc({...o,[key]:o[key]+dd,pe:o.pe*f}).ret,k=isFinite(r)?rateOf(r)[1]:'A';return`<td class="${k}${!dd&&f===1?' me':''}">${isFinite(r)?pct(r):'n/a'}</td>`}).join('')+'</tr>').join('');
- window._sum=`${o.name}: Easy Invest report builder (my numbers)\nFor educational purposes only. Not financial advice.\nPrice ${money(p)} · forecast year ${o.H}\nRevenue ${mil(c.revH)} (${pct(o.g)} a year) · net income ${mil(c.ni)} · margin ${pct(c.mm)}\nShares ${pct(o.s)} a year · EPS ${money(c.eps)} · exit P/E ${o.pe.toFixed(1)}×\nValue ${money(c.val)} · return ${pct(c.ret)} a year · ${$('rating').textContent}\nStart buying ${money(a)} · buy more ${money(b)} · load the boat ${money(d)}\nMy assumptions, not advice.`;
+ window._sum=`${o.name}: Easy Invest report builder (my numbers)\nFor educational purposes only. Not financial advice.\nPrice ${money(p)} · forecast year ${o.H}\nRevenue ${mil(c.revH)} (${pct(o.g)} a year) · net income ${mil(c.ni)} · margin ${pct(c.mm)}\nShares ${pct(o.s)} a year · EPS ${money(c.eps)} · exit P/E ${o.pe.toFixed(1)}×\nValue ${money(c.val)} · return ${pct(c.ret)} a year · ${$('rating').textContent}\nPrice for 12% a year ${money(a)} · for 15% ${money(b)} · for 20% ${money(d)}\nMy assumptions, not advice.`;
 }
 function setMode(x){mode='g';draw();}
 function fill(o){o={...o};const n=(+o.H||0)-(+o.y0||0),ni0=+o.ni0,rev0=+o.rev0,g=+o.g/100,m=+o.m/100;
@@ -352,13 +352,13 @@ $('pdf').onclick=async()=>{const b=$('pdf');const o=read();if(![o.price,o.shares
  b.disabled=true;b.textContent='Making PDF…';try{const c=calc(o),p=o.price;
  const d=EIPDF.create({title:`${o.name} - my numbers`,footer:'Easy Invest NZ · @easyinvestnz · easyinvestnz.co.nz · Education only, not financial advice'});
  EIPDF.header(d,o.name||'My company','Your numbers report · built on your own forecast with the Easy Invest report builder',new Date().toLocaleDateString('en-NZ',{day:'numeric',month:'long',year:'numeric'}));
- d.stats([['Yearly return',$('ret').textContent],['Value per share',money(c.val)],['Price today',money(p)],['Verdict on your numbers',touched?$('rating').textContent:'-'],['Price zone',$('zone').textContent],['Forecast year',String(o.H)]],{cols:3});
+ d.stats([['Yearly return',$('ret').textContent],['Value per share',money(c.val)],['Price today',money(p)],['Against the 12% hurdle',touched?$('rating').textContent:'-'],['Price zone',$('zone').textContent],['Forecast year',String(o.H)]],{cols:3});
  d.heading('Your forecast');
  d.table(['Input','Your number'],[['Revenue now ('+o.y0+')',mil(o.rev0)],['Revenue growth a year',pct(o.g)],[c.prof?'Net income growth a year':'Net margin in '+o.H,c.prof?pct(o.ng):pct(o.m)],['Share count change a year',pct(o.s)],['Dividend yield',pct(o.dy)],['Exit P/E',o.pe.toFixed(1)+'x'],['Growth after '+o.H+' (for the P/E)',pct(o.pg)]],{widths:[300,211]});
  d.heading('What it adds up to in '+o.H);
  d.table(['Measure','Result'],[['Revenue',mil(c.revH)],['Net income',mil(c.ni)],['Net margin',pct(c.mm)],['Earnings per share',money(c.eps)],['Value per share',money(c.val)]],{widths:[300,211]});
  d.heading('Buying prices on your numbers');
- d.table(['Price','Per share'],[['Today',money(p)],['Start buying (12% a year)',money(c.lad[0])],['Buy more (15% a year)',money(c.lad[1])],['Load the boat (20% a year)',money(c.lad[2])]],{widths:[300,211]});
+ d.table(['Price','Per share'],[['Today',money(p)],['Price for 12% a year',money(c.lad[0])],['Price for 15% a year',money(c.lad[1])],['Price for 20% a year)',money(c.lad[2])]],{widths:[300,211]});
  const ck=[...document.querySelectorAll('#checks li')].map(x=>x.textContent);if(ck.length){d.heading('Reality checks');d.bullets(ck)}
  if($('need').textContent){d.box($('need').textContent,{title:'What you need to believe'})}
  const rows=[...document.querySelectorAll('#sens tr')].map(tr=>[...tr.children].map(td=>td.textContent));
@@ -387,7 +387,7 @@ list();setMode('g');
 (function(){const L=window.EI_LIB;if(!L)return;const box=document.getElementById('chips'),src=L.stocks;
 document.getElementById('libdate').textContent='Preview data as of '+L.asof+' (prices at close). Figures go out of date: check before relying on them.';
 Object.entries(src).forEach(([t,o])=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');b.innerHTML=t+'<small>'+o.name+'</small>';
-b.onclick=()=>{const p=document.getElementById('paste');p.value=o.ei;document.getElementById('fillIt').click();window.eiLibLoaded&&window.eiLibLoaded();document.getElementById('srcnote').textContent='Numbers for '+o.name+' are loaded from the Easy Invest library (as of '+L.asof+'), so the verdict shows straight away. Change any number to test your own forecast.';box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');p.value='';};box.appendChild(b)});})();
+b.onclick=()=>{const p=document.getElementById('paste');p.value=o.ei;document.getElementById('fillIt').click();window.eiLibLoaded&&window.eiLibLoaded();document.getElementById('srcnote').textContent='Numbers for '+o.name+' are loaded from the Easy Invest library (as of '+L.asof+'), so the hurdle label shows straight away. Change any number to test your own forecast.';box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');p.value='';};box.appendChild(b)});})();
 </script>
 <footer style="max-width:1100px;margin:32px auto 0;padding:20px 16px;border-top:1px solid rgba(128,128,128,.3);font-size:14px;opacity:.8">© 2026 Easy Invest NZ · General education, not financial advice. · <a href="privacy.html" style="color:inherit">Privacy &amp; disclaimer</a> · <a href="help.html" style="color:inherit">Help</a></footer>
 <script data-goatcounter="https://easyinvestnz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
