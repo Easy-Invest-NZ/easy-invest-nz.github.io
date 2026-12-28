@@ -365,7 +365,15 @@ footer .small{border-top:1px solid #253041;margin-top:32px;padding-top:18px;font
   </div>
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:26px"><a class="btn pri" href="quiz.html">Take the quiz</a><a class="btn" href="learn.html">See all 80 modules</a></div>
   <h3 style="margin-top:44px">How to read an Easy Invest report (5½-minute walk-through)</h3>
-  <video src="how-to-read-explainer.mp4" poster="video-poster.svg" controls preload="metadata" playsinline style="aspect-ratio:16/9;background:#03153F"></video>
+  <div class="vwrap" style="position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#03153F">
+  <video id="xvid" src="how-to-read-explainer.mp4" preload="none" playsinline style="width:100%;height:100%;display:block;background:#03153F"></video>
+  <button type="button" id="xplay" aria-label="Play the 5½-minute walk-through" style="position:absolute;inset:0;width:100%;border:0;cursor:pointer;background:#03153F;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;font:inherit">
+   <span style="width:76px;height:76px;border-radius:50%;background:#F4B742;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#03153F"/></svg></span>
+   <b style="font-size:clamp(18px,3vw,28px);line-height:1.2;max-width:22ch;text-align:center">How to read an Easy Invest report</b>
+   <span style="opacity:.8;font-size:15px">Narrated walk-through · 5:24</span>
+  </button>
+ </div>
+ <script>(function(){var b=document.getElementById('xplay'),v=document.getElementById('xvid');b.onclick=function(){b.style.display='none';v.controls=true;v.play()}})();</script>
  </div>
 </section>
 
