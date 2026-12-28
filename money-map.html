@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your money map · Easy Invest NZ</title>
+
+<meta name="description" content="Answer a few questions and see general steps people in a similar situation often consider, plus a comparison of the main ways to invest. Education only.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#5b6470,#9aa4b0);--line:light-dark(#e3e7ec,#2a3139);--panel:light-dark(#f4f6f8,#171d23);--yel:#ffd84a;--yink:#101418}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(36px,6vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(38px,6vw,60px);line-height:1.04;margin:0 0 16px;font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.08;margin:0 0 12px;font-weight:800}
+h3{font-size:20px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.mute{color:var(--mute)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;font-weight:700;text-decoration:none;border:2px solid var(--ink)}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style><style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+nav img{height:44px;width:auto;border-radius:8px;display:block}
+nav a{text-decoration:none;font-weight:600;font-size:15px}
+</style>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div style="background:#ffd84a;color:#101418;text-align:center;font-size:14px;font-weight:700;padding:8px 16px">Education only. Nothing on this site is a recommendation to buy or sell, or personal financial advice.</div>
+<nav><div class="wrap"><a href="index.html" style="display:block"><img src="logo.png" alt="Easy Invest NZ home"></a><b style="margin-right:auto"></b><a href="index.html#tools">Tools</a><a href="index.html#samples">Sample reports</a><a href="index.html#skill">Get the skill</a><a href="quiz.html">Quiz</a><a href="learn.html">Learn</a><a href="calculator.html">Calculator</a><a href="about.html">About</a><a href="help.html">Help</a></div></nav>
+<style>:root{--navy:#04153f;--red:light-dark(#b3261e,#ff8a80);--grn:light-dark(#1a7f45,#6fd39a)} .small{font-size:13px;color:var(--mute)} .tool label{color:var(--ink)} .tool input,.tool select{font-weight:500}</style>
+<header class="band" style="padding-bottom:0"><div class="wrap"><div class="pagehead"><span class="kick">Money map</span><h1>Your money map</h1>
+<p style="font-size:19px;margin:0">Answer a few quick questions and see the steps people in a similar spot often think about first, in plain English, with the numbers behind each one.</p></div></div></header>
+<style>
+.tool{padding:28px 0 36px}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.form{background:var(--panel);border-radius:18px;padding:20px}
+.q{margin-bottom:14px}
+.q label{display:block;font-weight:700;font-size:15px;margin-bottom:5px}
+.q select,.q input{width:100%;min-height:44px;font-size:16px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:8px 10px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.debt{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.8fr) 44px;gap:6px;margin-bottom:6px}
+.debt select,.debt input{min-height:44px;font-size:16px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:6px 8px;width:100%}
+.x{border:0;background:transparent;color:var(--mute);font-size:22px;cursor:pointer;min-height:44px}
+.add{border:2px dashed var(--line);background:transparent;color:var(--ink);border-radius:10px;min-height:44px;width:100%;cursor:pointer;font-weight:700}
+.small{font-size:13px;color:var(--mute)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.btn{border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:700;cursor:pointer}
+.btn.pri{background:var(--navy);border-color:var(--navy);color:#fff}
+</style>
+<section class="tool"><div class="wrap grid">
+<form class="form" id="f" autocomplete="off">
+<h3>About you</h3>
+<p class="small" style="margin-top:-4px">Example answers are filled in. Change any of them. Nothing you enter leaves this page.</p>
+<div class="q"><label for="stage">I'm at the … stage</label>
+<select id="stage"><option>Starter</option><option>Builder</option><option>Stock picker</option><option>Analyst</option><option value="none">Haven't done the quiz</option></select></div>
+<div class="row2">
+<div class="q"><label for="when">I'll need this money in …</label>
+<select id="when"><option value="0">Under 1 year</option><option value="2">1–3 years</option><option value="4">3–5 years</option><option value="7">5–10 years</option><option value="15" selected>10+ years</option></select></div>
+<div class="q"><label for="goal">My main goal is …</label>
+<select id="goal"><option value="retire" selected>Long-term growth or retirement</option><option value="house">A house deposit</option><option value="buffer">An emergency fund</option><option value="big">A big purchase</option><option value="unsure">Not sure yet</option></select></div>
+</div>
+<div class="row2">
+<div class="q"><label for="start">I have to start ($)</label><input id="start" type="number" inputmode="decimal" min="0" step="100" value="2000"></div>
+<div class="q"><label for="add">I can add each month ($)</label><input id="add" type="number" inputmode="decimal" min="0" step="10" value="200"></div>
+</div>
+<div class="row2">
+<div class="q"><label for="buf">Cash saved for emergencies</label>
+<select id="buf"><option value="0">None</option><option value="1" selected>Under 3 months of costs</option><option value="4">3–6 months</option><option value="7">6+ months</option></select></div>
+<div class="q"><label for="drop">If my investments fell 30% in a year I'd …</label>
+<select id="drop"><option value="sell">Probably sell</option><option value="hold" selected>Worry, but hold</option><option value="buy">See it as a chance to buy</option></select></div>
+</div>
+<div class="q"><label for="liq">Could I need some of this money at short notice?</label><select id="liq"><option value="no">No, I won't touch it</option><option value="some" selected>Maybe some of it</option><option value="yes">Yes, I might need it any time</option></select></div>
+<div class="q"><label for="where">I live in</label><select id="where"><option value="NZ">New Zealand</option><option value="AU">Australia</option></select></div>
+<div class="q"><label>My debts</label>
+<div id="debts"></div>
+<button type="button" class="add" id="addDebt">+ Add a debt</button>
+<p class="small">Type, amount owed and yearly interest rate. Nothing you enter leaves this page.</p></div>
+<div class="btns"><button type="button" class="btn" id="reset">Start again</button></div>
+</form>
+
+<style>
+.res h2{margin-bottom:4px}
+.sum{color:var(--mute);margin:0 0 16px}
+.steps{display:grid;gap:12px;counter-reset:s}
+.step{border:2px solid var(--line);border-radius:16px;padding:16px 18px 14px 62px;position:relative;background:var(--bg)}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--navy);color:var(--yel);font-weight:800;display:grid;place-items:center}
+.step.first{border-color:var(--yel);background:light-dark(#fffbea,#1d1a0a)}
+.step h3{margin-bottom:4px}
+.step p{margin:0 0 6px}
+.why{font-size:14px;color:var(--mute)}
+.fig{display:flex;flex-wrap:wrap;gap:6px 18px;margin:6px 0}
+.fig b{font-size:22px;display:block;line-height:1.1}
+.fig span{font-size:13px;color:var(--mute)}
+.learn{font-size:14px;font-weight:700;color:var(--ink);display:inline-flex;min-height:32px;align-items:center}
+.advise{margin-top:14px;border-radius:14px;background:var(--panel);padding:12px 16px;font-size:14px}
+</style>
+<div class="res" aria-live="polite">
+<h2>Things people in your spot often consider</h2>
+<p class="sum" id="sum"></p>
+<div class="steps" id="steps"></div>
+<div class="advise" id="adv"></div>
+</div>
+</div></section>
+
+<style>
+.cmp{background:var(--panel);padding:34px 0 40px}
+.cmp .lead{max-width:70ch;color:var(--mute);margin:0 0 14px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-bottom:16px;font-weight:700}
+.ctrl input[type=range]{width:min(320px,70vw);accent-color:var(--navy);min-height:44px}
+.bars{display:grid;gap:8px;margin-bottom:24px}
+.bar{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) minmax(0,150px);gap:10px;align-items:center;font-size:14px}
+.track{position:relative;height:26px;background:var(--bg);border-radius:8px}
+.rng{position:absolute;top:4px;bottom:4px;border-radius:6px;background:light-dark(#c9d3ea,#2c3b66)}
+.mid{position:absolute;top:0;bottom:0;width:4px;border-radius:2px;background:var(--navy)}
+:root[data-theme=dark] .mid{background:var(--yel)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mid{background:var(--yel)}}
+.lq{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;margin-top:3px}.lq0{background:#caecc8;color:#123}.lq1{background:#cce3fd;color:#123}.lq2{background:#f9dca4;color:#321}.lq3{background:#f7d9ca;color:#321}.lq4{background:#f9bebe;color:#311}
+.zero{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--red)}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bar .track{grid-column:1/-1;order:4.2}}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:860px;font-size:14px;background:var(--bg);border-radius:12px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--navy);color:#fff;font-weight:700}
+td.name{font-weight:700}
+@media(max-width:600px){.scroll .name{position:sticky;inset-inline-start:0;width:36vw;background:var(--bg)}}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+</style>
+<section class="cmp"><div class="wrap">
+<h2>Compare the main ways to invest</h2>
+<p class="lead">How quickly you can get your money back (liquidity) matters as much as returns. The same $10,000, held for different lengths of time. Longer holding periods narrow the range of yearly outcomes for shares, while cash stays steady but grows slowly.</p>
+<div class="ctrl"><label for="acc">Show options I can get money out of within</label><select id="acc" style="min-height:44px;font-size:16px;border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink)"><option value="4" selected>Any time frame</option><option value="2">A few months</option><option value="1">A few days</option><option value="0">The same day</option></select></div>
+<div class="ctrl"><label for="yrs">Held for <span id="yv">5</span> years</label><input id="yrs" type="range" min="1" max="20" value="5"></div>
+<div class="bars" id="bars"></div>
+<div class="scroll"><table><thead><tr><th>Type</th><th>Typical yearly fees</th><th>Other costs</th><th>Long-run return</th><th>Worst single year</th><th>Getting money out</th><th>Start with</th><th>Effort</th><th>Usually suits</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="note">Ranges in the chart use each type's long-run average and a typical amount of yearly ups and downs (our assumption), so treat them as a guide to how much things can swing, not a forecast. Past returns don't promise future ones. Rates as at December 2026: NZ OCR 3.00%, RBA cash rate 4.85%.</p>
+<details style="margin-top:12px"><summary style="cursor:pointer;font-weight:700">Sources</summary><ul class="small" style="margin-top:8px">
+<li>Long-run returns (30 years to 30 June 2023): Vanguard Index Chart 2023 — Australian shares 9.2%, US shares 10.0%, Australian bonds 5.5%, cash 4.2% a year.</li>
+<li>Worst years: Australian shares about −40% in 2008 (Morningstar/Firstlinks); Australian bonds −9.7% in 2022 (IOOF, Bloomberg AusBond Composite).</li>
+<li>Residential property: Russell Investments/ASX Long-Term Investing Report 2018 (20 years to Dec 2017, 10.2% a year). NZ house price index down 16%+ from the Nov 2021 peak (Infometrics, REINZ, Feb 2023).</li>
+<li>Fees: average managed fund 0.93% (Global X, 2024); active ~1%+ vs passive 0.38% (ASX/Morningstar, 2024); passive ETF asset-weighted 0.23% (Morningstar, 2025); VAS 0.07% (Morningstar). KiwiSaver fees ~0.7% of funds and $1.9bn total investment loss in the year to March 2023 (FMA KiwiSaver Annual Reports 2026 and 2023).</li>
+<li>Rates: NZ OCR 3.00% (RBNZ, 9 Dec 2026); ANZ 1-year term deposit 4.00% (interest.co.nz, 7 Dec 2026); RBA cash rate 4.85% and a leading 12-month term deposit of 5.70% (Finder, savings.com.au, Nov–Dec 2026).</li>
+</ul></details>
+</div></section>
+
+<footer class="band" style="padding-block:24px;border-top:1px solid var(--line)"><div class="wrap mute" style="font-size:14px">© 2026 Easy Invest NZ · General education, not financial advice. · <a href="privacy.html">Privacy &amp; disclaimer</a></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+const TYPES=[
+ {n:'Savings account',lq:0,fee:'Usually none',oth:'None',ret:'Cash: 4.2% a year over 30 years (AU)',m:4.2,sd:0.5,w:'Doesn\'t fall (rate can drop)',out:'Same day',min:'$1',eff:'None',fit:'Under 1–3 years'},
+ {n:'Term deposit',lq:2,fee:'None',oth:'Break fees or lower rate if you exit early',ret:'Fixed: about 4.0% NZ (1 yr, ANZ) / up to 5.7% AU (12 mths)',m:4.5,sd:0.5,w:'Doesn\'t fall',out:'At term end',min:'Often $1,000+',eff:'None',fit:'1–3 years'},
+ {n:'Government bonds',lq:1,fee:'From ~0.1% via an index fund',oth:'Brokerage',ret:'Australian bonds: 5.5% a year over 30 years',m:5.5,sd:5,w:'−9.7% (Australian bonds, 2022)',out:'Days',min:'~$50 via a fund',eff:'Low',fit:'2–5 years'},
+ {n:'Managed fund',lq:1,fee:'~0.93% average (AU); active ~1%+',oth:'Sometimes entry or performance fees',ret:'Depends on mix of shares and bonds; fees come off returns',m:6.5,sd:10,w:'Like shares if mostly shares',out:'Days',min:'$0–$1,000',eff:'Low',fit:'5+ years'},
+ {n:'Index ETF',lq:1,fee:'From 0.07%; passive average ~0.23% (AU)',oth:'Brokerage, currency fees',ret:'Australian shares 9.2%, US shares 10.0% a year over 30 years',m:8.5,sd:15,w:'About −40% (Australian shares, 2008)',out:'Days',min:'~$50',eff:'Low',fit:'5+ years'},
+ {n:'Individual shares',lq:1,fee:'None',oth:'Brokerage, time researching',ret:'Varies hugely by company',m:8.5,sd:30,w:'−100% for one company',out:'Days',min:'One share',eff:'High',fit:'10+ years, small slice'},
+ {n:'Property (direct)',lq:3,fee:'Rates, insurance, maintenance',oth:'Agent, legal, stamp duty (AU)',ret:'AU residential ~10% a year over 20 years to 2017, before costs',m:7,sd:8,w:'NZ prices fell ~16% from the Nov 2021 peak',out:'Months to sell',min:'A deposit, often 10–20%',eff:'High',fit:'10+ years'},
+ {n:'KiwiSaver or super',lq:4,fee:'KiwiSaver fees ~0.7% of funds overall',oth:'None',ret:'Depends on fund type: growth funds have earned more over time',m:7,sd:11,w:'KiwiSaver lost $1.9bn in total in the year to Mar 2023',out:'Locked until retirement*',min:'$0',eff:'Low',fit:'Retirement'},
+];
+const DEBT_TYPES=[['card','Credit card'],['bnpl','Buy now, pay later'],['personal','Personal or car loan'],['student','Student loan'],['mortgage','Mortgage'],['other','Other']];
+let debts=[{t:'card',a:3000,r:19.9}];
+const money=v=>'$'+Math.round(v).toLocaleString('en-NZ');
+function drawDebts(){
+ $('debts').innerHTML=debts.map((d,i)=>`<div class="debt"><select aria-label="Debt type" data-i="${i}" data-k="t">${DEBT_TYPES.map(([v,l])=>`<option value="${v}"${v===d.t?' selected':''}>${l}</option>`).join('')}</select><input aria-label="Amount owed" type="number" inputmode="decimal" min="0" data-i="${i}" data-k="a" value="${d.a}"><input aria-label="Interest rate %" type="number" inputmode="decimal" min="0" step="0.1" data-i="${i}" data-k="r" value="${d.r}"><button type="button" class="x" aria-label="Remove debt" data-del="${i}">×</button></div>`).join('');
+}
+function fv(p,m,r,y){const i=r/100/12,n=y*12;return i?p*(1+i)**n+m*(((1+i)**n-1)/i):p+m*n}
+function build(){
+ const s={stage:$('stage').value,when:+$('when').value,goal:$('goal').value,start:+$('start').value||0,add:+$('add').value||0,buf:+$('buf').value,drop:$('drop').value,where:$('where').value,liq:$('liq').value};
+ const yrs=s.when, steps=[];
+ const hi=debts.filter(d=>d.a>0&&(d.r>=8||d.t==='card'||d.t==='bnpl')).sort((a,b)=>b.r-a.r);
+ const lo=debts.filter(d=>d.a>0&&!hi.includes(d));
+ const lbl=t=>DEBT_TYPES.find(x=>x[0]===t)[1].toLowerCase();
+ if(s.buf<3) steps.push({h:'Build a cash buffer first',p:'A common rule of thumb is 3–6 months of living costs in a savings account, so a surprise bill doesn\'t force you to sell investments at a bad time.',f:[[s.buf?'Under 3 months':'None','saved now'],['3–6 months','common target']],l:'Learn: S2 Before you invest'});
+ if(hi.length){const d=hi[0],cost=d.a*d.r/100;steps.push({h:`Your ${lbl(d.t)} costs ${d.r}% a year`,p:`Very few investments reliably earn more than ${d.r}% a year, so many people pay high-interest debt off before investing. Every dollar repaid "earns" ${d.r}%, guaranteed.`,f:[[money(cost),'interest a year on '+money(d.a)],[d.r+'%','guaranteed "return" from repaying'],['~9%','long-run Australian share return a year, with big ups and downs']],l:'Learn: S2 Before you invest'});}
+ if(s.where==='NZ') steps.push({h:'Check you\'re getting KiwiSaver\'s free money',p:'If you work, your employer contributes when you do, and the government adds a yearly contribution if you put in enough. Many people make sure they collect these before investing elsewhere.',f:[],l:'Learn: S9 KiwiSaver and super'});
+ else steps.push({h:'Check your super',p:'Your employer pays super for you. Look at the fund\'s fees and investment option, and whether extra contributions make sense for your tax situation.',f:[],l:'Learn: S9 KiwiSaver and super'});
+ const plan=yrs<1?{h:'Money you need within a year',p:'Money needed this soon usually sits somewhere that can\'t fall, such as a savings account. Shares can drop 30% or more in a single year.',r:3}
+  :yrs<3?{h:'A 1–3 year timeline',p:'For a short timeline like a house deposit, people usually look at savings accounts, term deposits or short-term bond funds, where the value moves little.',r:4.5}
+  :yrs<5?{h:'A 3–5 year timeline',p:'A mix is common here: part in cash or bonds, part in a diversified fund, so a bad year for shares doesn\'t wreck the plan.',r:5.5}
+  :yrs<10?{h:'A 5–10 year timeline',p:'Diversified funds or broad index ETFs are what many people research for this length of time, accepting some ups and downs for more growth.',r:7}
+  :{h:'A 10+ year timeline',p:'With 10+ years, many people research broad index ETFs or growth funds as a core, since short-term falls have time to recover.',r:8};
+ if(s.liq!=='no'&&yrs>=1) steps.push({h:s.liq==='yes'?'Keep money you might need easy to reach':'Split what you might need from what you won\'t',p:s.liq==='yes'?'Money you could need any day usually sits where you can get it the same day without a loss. Shares can be sold in days, but you might have to sell after a fall. KiwiSaver, super, term deposits and property can lock money up for months or years.':'Many people keep the part they might need in easy-access savings and invest only the part they won\'t touch, so they never have to sell at a bad time.',f:[['Same day','savings account'],['Days','funds, ETFs, shares (price can be down)'],['Months to years','term deposits, property, KiwiSaver or super']],l:'Learn: S2 Before you invest'});
+ const v=fv(s.start,s.add,plan.r,Math.max(yrs,1));
+ steps.push({h:plan.h,p:plan.p,f:[[money(v),`in ${Math.max(yrs,1)} yr${yrs>1?'s':''} at ${plan.r}% a year (based on long-run averages, not a promise)`],[money(s.start+s.add*12*Math.max(yrs,1)),'paid in']],l:'Learn: S8 Funds, ETFs and index funds'});
+ if(s.drop==='sell'&&yrs>=3) steps.push({h:'Match the ups and downs to how you\'d feel',p:'You said a 30% fall would make you sell. Selling after a fall locks in the loss, so people who feel this way often choose options with smaller swings, even if growth is lower.',f:[],l:'Learn: S5 Your risk tolerance'});
+ if(yrs>=10&&s.stage!=='Starter'&&s.stage!=='none') steps.push({h:'Individual shares as a learning slice',p:'At your stage, some people keep a small part of a long-term portfolio in individual companies they understand, with the core in diversified funds.',f:[],l:'Try: the report builder and stock comparer'});
+ if(lo.length) steps.push({h:'Lower-rate debt',p:`Your ${lo.map(d=>lbl(d.t)).join(' and ')} ${lo.length>1?'cost':'costs'} less, so people often keep paying ${lo.length>1?'them':'it'} as normal and invest alongside, rather than paying off early.`,f:[],l:'Learn: S2 Before you invest'});
+ steps.push({h:s.stage==='none'?'Find your starting point':'Keep learning at your stage',p:s.stage==='none'?'Take the 6-minute quiz to see your stage, then follow the modules that match it.':`Your next modules are in the ${s.stage} stage of the learning journey.`,f:[],l:s.stage==='none'?'Take the investor quiz':'Open the learning journey'});
+ $('steps').innerHTML=steps.map((x,i)=>`<div class="step${i?'':' first'}"><h3>${x.h}</h3><p>${x.p}</p>${x.f.length?`<div class="fig">${x.f.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>`:''}<a class="learn" href="${/quiz/i.test(x.l)?'quiz.html':/builder/i.test(x.l)?'builder.html':'learn.html'}">${x.l} →</a></div>`).join('');
+ $('sum').textContent=`Based on: ${s.stage==='none'?'no quiz yet':s.stage}, money needed in ${['under 1 year','','1–3 years','','3–5 years','','','5–10 years'][yrs]||'10+ years'}, ${money(s.start)} to start and ${money(s.add)} a month, ${({no:'won\'t need it early',some:'might need some early',yes:'might need it any time'})[s.liq]}.`;
+ const big=s.start>=100000||debts.reduce((t,d)=>t+(+d.a||0),0)>=50000;
+ $('adv').innerHTML=`<b>Worth talking to a licensed adviser if:</b> you have a large lump sum or inheritance, several debts to juggle, a business, or tax questions.${big?' <b>Based on your answers, that may apply to you.</b>':''} These steps are general rules of thumb that anyone with the same answers would see, not advice for you.`;
+}
+const LQ=['Same day','Days (price may be down)','At term end / months','Months to sell','Locked until retirement'];
+function bars(){
+ const y=+$('yrs').value,acc=+$('acc').value;$('yv').textContent=y;
+ const rows=TYPES.filter(t=>t.lq<=acc).map(t=>{const sd=t.sd,band=1.65*sd/Math.sqrt(y),lo=t.m-band,hi=t.m+band;const lv=10000*(1+lo/100)**y,hv=10000*(1+hi/100)**y,mv=10000*(1+t.m/100)**y;return{t,lv:Math.max(lv,0),hv,mv}});
+ const max=Math.max(...rows.map(r=>r.hv)),pct=v=>Math.min(100,v/max*100);
+ $('bars').innerHTML=rows.map(r=>`<div class="bar"><div><b>${r.t.n}</b><br><span class="lq lq${r.t.lq}">${LQ[r.t.lq]}</span></div><div class="track" role="img" aria-label="${r.t.n}: ${money(r.lv)} to ${money(r.hv)}, typical ${money(r.mv)}"><div class="rng" style="left:${pct(r.lv)}%;width:${Math.max(pct(r.hv)-pct(r.lv),1)}%"></div><div class="zero" style="left:${pct(10000)}%"></div><div class="mid" style="left:calc(${pct(r.mv)}% - 2px)"></div></div><span>${money(r.lv)}–${money(r.hv)}<br><span class="small">typical ${money(r.mv)}</span></span></div>`).join('')+`<p class="small">Bar = a rough range for most outcomes; dark line = a typical result; red line = the $10,000 you put in. Illustrative only.</p>`;
+}
+$('tb').innerHTML=TYPES.map(t=>`<tr><td class="name">${t.n}</td><td>${t.fee}</td><td>${t.oth}</td><td>${t.ret}</td><td>${t.w}</td><td><span class="lq lq${t.lq}">${LQ[t.lq]}</span><br>${t.out}</td><td>${t.min}</td><td>${t.eff}</td><td>${t.fit}</td></tr>`).join('')+'<tr><td colspan="9" class="small">*KiwiSaver can also help with a first home; super has its own early-access rules.</td></tr>';
+drawDebts();
+$('debts').addEventListener('input',e=>{const el=e.target,i=+el.dataset.i,k=el.dataset.k;if(k){debts[i][k]=k==='t'?el.value:+el.value;build()}});
+$('debts').addEventListener('click',e=>{const i=e.target.dataset.del;if(i!==undefined){debts.splice(+i,1);drawDebts();build()}});
+$('addDebt').addEventListener('click',()=>{debts.push({t:'personal',a:0,r:0});drawDebts();build()});
+$('f').addEventListener('input',e=>{if(!e.target.dataset.k)build()});
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('reset').addEventListener('click',()=>{$('f').reset();debts=[];drawDebts();build()});
+$('yrs').addEventListener('input',bars);$('acc').addEventListener('input',bars);
+const st=()=>({debts,yrs:$('yrs').value,f:['stage','when','goal','start','add','buf','drop','liq','where'].map(i=>[i,$(i).value])});
+const qs=new URLSearchParams(location.search).get('stage');
+const start=d=>{if(qs&&!(d&&d.f)){const o=[...$('stage').options].find(x=>x.value.toLowerCase()===qs.toLowerCase());if(o)$('stage').value=o.value}if(d&&d.f){d.f.forEach(([i,v])=>{$(i).value=v});debts=d.debts||debts;$('yrs').value=d.yrs||5;drawDebts()}build();bars()};
+window.claude?.hot?.snapshot?.(st);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+
+<script data-goatcounter="https://easyinvestnz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="theme.js"></script>
+</body></html>
