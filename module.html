@@ -155,7 +155,7 @@ fetch('modules/'+st[1]+'.json').then(function(r){if(!r.ok)throw 0;return r.json(
  +'</nav>'
  +'<div class="all"><button type="button" id="tg" aria-expanded="false">Show all '+mods.length+' '+st[2]+' modules</button><div class="list" id="ls">'
  +mods.map(function(x,k){return '<a href="module.html?m='+x.id+'" class="'+(k===i?'cur':'')+'"><span class="id">'+x.id+'</span><span>'+esc(x.t)+'</span>'+(done[x.id]?'<span class="tick" aria-label="done">✓</span>':'')+'</a>'}).join('')+'</div></div>'
- +'<p class="edu">General education, not financial advice. Examples are for learning, not recommendations.</p>';
+ +'<p class="edu" style="margin-top:14px"><a href="learn.html#pcode">Save your progress or move it to another device</a></p><p class="edu">General education, not financial advice. Examples are for learning, not recommendations.</p>';
  col.innerHTML=h;
  var nt=document.getElementById('nt');nt.addEventListener('input',function(){put(nk,nt.value)});
  var tg=document.getElementById('tg'),ls=document.getElementById('ls');tg.onclick=function(){var o=ls.classList.toggle('open');tg.setAttribute('aria-expanded',o);tg.textContent=(o?'Hide':'Show all '+mods.length+' '+st[2])+' modules'};
