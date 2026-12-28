@@ -190,7 +190,7 @@ input,select{display:block;width:100%;font:500 16px Manrope,sans-serif;min-heigh
     <p class="hint" style="margin-bottom:8px">Yearly return as your profit growth and exit P/E move. Your case is outlined.</p>
     <div class="scroll"><table id="sens"></table></div>
    </div>
-   <p class="hint" style="margin-top:20px">Sample numbers for a made-up company are loaded to start. The verdict appears once you change a number, because it's a verdict on your forecast. Verdicts use the Easy Invest rule: BUY at 12.5%+ a year, BUY (marginal) 12–12.5%, WATCH 8–12%, AVOID under 8%. General education, not personal advice.</p>
+   <p class="hint" style="margin-top:20px"><span id="srcnote">Sample numbers for a made-up company are loaded to start. The verdict appears once you change a number, because it's a verdict on your forecast.</span> Verdicts use the Easy Invest rule: BUY at 12.5%+ a year, BUY (marginal) 12–12.5%, WATCH 8–12%, AVOID under 8%. General education, not personal advice.</p>
   </section>
  </div>
 </main>
@@ -280,7 +280,7 @@ function draw(){
  else{$('ret').textContent=pct(c.ret);$('rating').textContent=touched?rateOf(c.ret)[0]:'Change any number to see the verdict on your forecast';}
  $('impl').textContent=prof&&isFinite(c.mm)?`On your numbers: revenue ${mil(c.revH)} and net income ${mil(c.ni)} in ${o.H}, a net margin of ${pct(c.mm)} (today ${pct(o.ni0/o.rev0)}).`:'';
  const p=o.price,[a,b,d]=c.lad;
- $('zone').textContent=!(c.val>0)||!touched?'—':p<=d?'Load the boat':p<=b?'Buy more':p<=a?'Start buying':'Wait';
+ $('zone').textContent=!(c.val>0)||!touched?'—':p<=d?'Load the boat':p<=b?'Buy more':p<=a?'Start buying':'Wait: price is above the 12% start-buying price';
  const rows=[['Today\'s price',p,1],['Start buying (12%)',a],['Buy more (15%)',b],['Load the boat (20%)',d],['Your value',c.val]];
  const mx=Math.max(...rows.map(r=>r[1]).filter(isFinite),1);
  $('lad').innerHTML=rows.map(([l,v,now])=>`<div class="lrow${now?' now':''}"><span>${l}</span><div class="bar"><i style="width:${isFinite(v)&&v>0?Math.min(v/mx*100,100):0}%"></i></div><b style="text-align:end">${money(v)}</b></div>`).join('');
@@ -306,6 +306,7 @@ function setMode(x){mode='g';draw();}
 function fill(o){o={...o};const n=(+o.H||0)-(+o.y0||0),ni0=+o.ni0,rev0=+o.rev0,g=+o.g/100,m=+o.m/100;
  if((o.ng===undefined||o.ng==='')&&ni0>0&&rev0>0&&isFinite(g)&&isFinite(m)&&m>0&&n>0)o.ng=+((Math.pow(rev0*Math.pow(1+g,n)*m/ni0,1/n)-1)*100).toFixed(1);
  ids.forEach(i=>{if(o[i]!==undefined)$(i).value=o[i]});touched=false;setMode('g');}
+window.eiLibLoaded=()=>{touched=true;draw();};
 const KEY='ei-builder-v1';
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}};
 const store=v=>{try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}};
@@ -386,7 +387,7 @@ list();setMode('g');
 (function(){const L=window.EI_LIB;if(!L)return;const box=document.getElementById('chips'),src=L.stocks;
 document.getElementById('libdate').textContent='Preview data as of '+L.asof+' (prices at close). Figures go out of date: check before relying on them.';
 Object.entries(src).forEach(([t,o])=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');b.innerHTML=t+'<small>'+o.name+'</small>';
-b.onclick=()=>{const p=document.getElementById('paste');p.value=o.ei;document.getElementById('fillIt').click();box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');p.value='';};box.appendChild(b)});})();
+b.onclick=()=>{const p=document.getElementById('paste');p.value=o.ei;document.getElementById('fillIt').click();window.eiLibLoaded&&window.eiLibLoaded();document.getElementById('srcnote').textContent='Numbers for '+o.name+' are loaded from the Easy Invest library (as of '+L.asof+'), so the verdict shows straight away. Change any number to test your own forecast.';box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');p.value='';};box.appendChild(b)});})();
 </script>
 <footer style="max-width:1100px;margin:32px auto 0;padding:20px 16px;border-top:1px solid rgba(128,128,128,.3);font-size:14px;opacity:.8">© 2026 Easy Invest NZ · General education, not financial advice. · <a href="privacy.html" style="color:inherit">Privacy &amp; disclaimer</a> · <a href="help.html" style="color:inherit">Help</a></footer>
 <script data-goatcounter="https://easyinvestnz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

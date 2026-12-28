@@ -117,7 +117,8 @@ svg text{font:600 12px Manrope,sans-serif;fill:var(--mute)}
  <div class="big"><div class="s" id="lbl">As a Builder, in 20 years you could have</div><div class="v" id="out">$0</div><div class="s" id="sub"></div></div>
  <svg id="ch" viewBox="0 0 640 260" width="100%" role="img" aria-label="Growth over time for each investor stage"></svg>
  <div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table><thead><tr><th>Investor stage</th><th>Return</th><th>You put in</th><th>Growth</th><th>End value</th></tr></thead><tbody id="tb"></tbody></table></div>
- <p class="mute" style="font-size:15px;margin-top:16px"><b>These are assumptions, not promises.</b> The Starter, Builder, Stock picker and Analyst rates are illustrations of what each stage might aim for over the long term. Share markets go up and down, and no return is guaranteed. Studies show many people who pick their own shares earn less than a simple index fund, often from fees and buying after prices have already jumped. Learning helps you avoid those mistakes; it doesn't guarantee a higher return. Returns are before tax and fees, compounded once a year, with regular amounts added through the year.</p>
+ <p class="mute" style="font-size:15px;margin-top:16px"><b>Learning more doesn't by itself make your returns higher.</b> Each stage's rate reflects the kind of investments people at that stage often hold, and the higher-returning ones also rise and fall more along the way.</p>
+<p class="mute" style="font-size:15px;margin-top:16px"><b>These are assumptions, not promises.</b> The Starter, Builder, Stock picker and Analyst rates are illustrations of what each stage might aim for over the long term. Share markets go up and down, and no return is guaranteed. Studies show many people who pick their own shares earn less than a simple index fund, often from fees and buying after prices have already jumped. Learning helps you avoid those mistakes; it doesn't guarantee a higher return. Returns are before tax and fees, compounded once a year, with regular amounts added through the year.</p>
  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn pri" href="quiz.html">Find your stage</a><a class="btn" href="learn.html">Start learning</a></div>
 </div>
 </div>
@@ -126,7 +127,7 @@ svg text{font:600 12px Manrope,sans-serif;fill:var(--mute)}
 const $=i=>document.getElementById(i);
 const ST=[["Starter",4,"#9aa4b0"],["Builder",7,"#2e6f8e"],["Stock picker",9,"#c08a00"],["Analyst",11,"#101418"]];
 let sel=1;
-const fmt=v=>'$'+Math.round(v).toLocaleString('en-NZ');
+const fmt=v=>(v<0?'−':'')+'$'+Math.abs(Math.round(v)).toLocaleString('en-NZ');
 function grow(r,start,yearly,yrs,real){const out=[start];let b=start;const inf=real?0.025:0;for(let y=1;y<=yrs;y++){b=b*(1+r)+yearly*(1+r/2);out.push(b/Math.pow(1+inf,y));}return out}
 function draw(){
  const r=parseFloat($('rate').value)/100,start=+$('start').value||0,add=+$('add').value||0,f=+$('freq').value,yrs=Math.max(1,Math.min(60,Math.round(+$('yrs').value||1))),real=$('real').checked;
