@@ -158,7 +158,7 @@ const TYPES=[
  {n:'Index ETF',lq:1,fee:'From 0.07%; passive average ~0.23% (AU)',oth:'Brokerage, currency fees',ret:'Australian shares 9.2%, US shares 10.0% a year over 30 years',m:8.5,sd:15,w:'About −40% (Australian shares, 2008)',out:'Days',min:'~$50',eff:'Low',fit:'5+ years'},
  {n:'Individual shares',lq:1,fee:'None',oth:'Brokerage, time researching',ret:'Varies hugely by company',m:8.5,sd:30,w:'−100% for one company',out:'Days',min:'One share',eff:'High',fit:'10+ years, for people who research companies'},
  {n:'Property (direct)',lq:3,fee:'Rates, insurance, maintenance',oth:'Agent, legal, stamp duty (AU)',ret:'AU residential ~10% a year over 20 years to 2017, before costs',m:7,sd:8,w:'NZ prices fell ~16% from the Nov 2021 peak',out:'Months to sell',min:'A deposit, often 10–20%',eff:'High',fit:'10+ years'},
- {n:'KiwiSaver or super',lq:4,fee:'KiwiSaver fees ~0.7% of funds overall',oth:'None',ret:'Depends on fund type: growth funds have earned more over time',m:7,sd:11,w:'KiwiSaver lost $1.9bn in total in the year to Mar 2023',out:'Locked until retirement*',min:'$0',eff:'Low',fit:'Retirement'},
+ {n:'KiwiSaver or super',lq:4,fee:'KiwiSaver fees ~0.7% of funds overall',oth:'None',ret:'Depends on fund type: growth funds have earned more over time',m:7,sd:11,w:'KiwiSaver lost $1.9bn in total in the year to Mar 2023',out:'KiwiSaver: age 65, or a first home after 3 years. Super: retirement*',min:'$0',eff:'Low',fit:'Retirement'},
 ];
 const DEBT_TYPES=[['card','Credit card'],['bnpl','Buy now, pay later'],['personal','Personal or car loan'],['student','Student loan'],['mortgage','Mortgage'],['other','Other']];
 let debts=[{t:'card',a:3000,r:19.9}];
@@ -170,7 +170,7 @@ function fv(p,m,r,y){const i=r/100/12,n=y*12;return i?p*(1+i)**n+m*(((1+i)**n-1)
 const RULES=c=>[
  {h:'An emergency fund',p:'A common rule of thumb is to keep 3–6 months of living costs in an easy-access savings account, so a surprise bill doesn\'t mean selling investments after a fall.',l:'Learn: S2 Before you invest'},
  {h:'High-interest debt vs investing',p:'Paying off debt "earns" its interest rate with no risk. Credit cards often charge around 20% a year, while Australian shares averaged 9.2% a year over 30 years with big ups and downs, so many people compare the two before investing.',l:'Learn: S2 Before you invest'},
- c==='NZ'?{h:'KiwiSaver contributions',p:'If you\'re employed and contribute to KiwiSaver, your employer contributes too, and the government adds a yearly contribution if you put in enough. Many people check they\'re collecting these.',l:'Learn: S9 KiwiSaver and super'}
+ c==='NZ'?{h:'KiwiSaver contributions',p:'If you\'re employed and contribute to KiwiSaver, your employer contributes too, and the government adds a yearly contribution if you put in enough. Many people check they\'re collecting these. After 3 years as a member, you can usually take out all but $1,000 to help buy your first home (one you\'ll live in).',l:'Learn: S9 KiwiSaver and super'}
   :{h:'Super',p:'Employers pay super into your fund. Fees and the investment option differ between funds, and extra contributions have their own tax rules.',l:'Learn: S9 KiwiSaver and super'},
  {h:'Match the time frame',p:'A common guide: money needed within about 3 years sits where it can\'t fall much (savings, term deposits), and only money you won\'t need for 5+ years goes into things that swing a lot, like shares.',l:'Learn: S8 Funds, ETFs and index funds'},
  {h:'Know how fast you can get it back',p:'Savings are same-day. Funds, ETFs and shares take days and might be down when you sell. Term deposits, property, KiwiSaver and super can lock money up for months or years. The table below compares them.',l:'Learn: S2 Before you invest'},
@@ -191,14 +191,14 @@ function build(){
  $('sum').textContent='Simple compound-interest sums, before tax. Rates are long-run averages from the sources below.';
  $('adv').innerHTML='<b>For advice on your own situation</b>, such as a lump sum, several debts, a business or tax questions, talk to a licensed financial adviser. This page gives general information and calculations only.';
 }
-const LQ=['Same day','Days (price may be down)','At term end / months','Months to sell','Locked until retirement'];
+const LQ=['Same day','Days (price may be down)','At term end / months','Months to sell','Mostly locked (first-home exception)'];
 function bars(){
  const y=+$('yrs').value,acc=+$('acc').value;$('yv').textContent=y;
  const rows=TYPES.filter(t=>t.lq<=acc).map(t=>{const sd=t.sd,band=1.65*sd/Math.sqrt(y),lo=t.m-band,hi=t.m+band;const lv=10000*(1+lo/100)**y,hv=10000*(1+hi/100)**y,mv=10000*(1+t.m/100)**y;return{t,lv:Math.max(lv,0),hv,mv}});
  const max=Math.max(...rows.map(r=>r.hv)),pct=v=>Math.min(100,v/max*100);
  $('bars').innerHTML=rows.map(r=>`<div class="bar"><div><b>${r.t.n}</b><br><span class="lq lq${r.t.lq}">${LQ[r.t.lq]}</span></div><div class="track" role="img" aria-label="${r.t.n}: ${money(r.lv)} to ${money(r.hv)}, typical ${money(r.mv)}"><div class="rng" style="left:${pct(r.lv)}%;width:${Math.max(pct(r.hv)-pct(r.lv),1)}%"></div><div class="zero" style="left:${pct(10000)}%"></div><div class="mid" style="left:calc(${pct(r.mv)}% - 2px)"></div></div><span>${money(r.lv)}–${money(r.hv)}<br><span class="small">typical ${money(r.mv)}</span></span></div>`).join('')+`<p class="small">Bar = a rough range for most outcomes; dark line = a typical result; red line = the $10,000 you put in. Illustrative only.</p>`;
 }
-$('tb').innerHTML=TYPES.map(t=>`<tr><td class="name">${t.n}</td><td>${t.fee}</td><td>${t.oth}</td><td>${t.ret}</td><td>${t.w}</td><td><span class="lq lq${t.lq}">${LQ[t.lq]}</span><br>${t.out}</td><td>${t.min}</td><td>${t.eff}</td><td>${t.fit}</td></tr>`).join('')+'<tr><td colspan="9" class="small">*KiwiSaver can also help with a first home; super has its own early-access rules.</td></tr>';
+$('tb').innerHTML=TYPES.map(t=>`<tr><td class="name">${t.n}</td><td>${t.fee}</td><td>${t.oth}</td><td>${t.ret}</td><td>${t.w}</td><td><span class="lq lq${t.lq}">${LQ[t.lq]}</span><br>${t.out}</td><td>${t.min}</td><td>${t.eff}</td><td>${t.fit}</td></tr>`).join('')+'<tr><td colspan="9" class="small">*KiwiSaver first-home withdrawals need 3+ years of membership, leave at least $1,000 behind and are for a home you'll live in (Kāinga Ora, IRD). Super has its own early-access rules.</td></tr>';
 drawDebts();
 $('debts').addEventListener('input',e=>{const el=e.target,i=+el.dataset.i,k=el.dataset.k;if(k){debts[i][k]=k==='t'?el.value:+el.value;build()}});
 $('debts').addEventListener('click',e=>{const i=e.target.dataset.del;if(i!==undefined){debts.splice(+i,1);drawDebts();build()}});
