@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module · Easy Invest NZ</title>
+
+<meta name="description" content="A short Easy Invest NZ lesson: plain-English explanation, a real example, a small task and a 3-question check. Free, no sign-up.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#5b6470,#9aa4b0);--line:light-dark(#e3e7ec,#2a3139);--panel:light-dark(#f4f6f8,#171d23);--yel:#ffd84a;--yink:#101418}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(36px,6vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(38px,6vw,60px);line-height:1.04;margin:0 0 16px;font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.08;margin:0 0 12px;font-weight:800}
+h3{font-size:20px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.mute{color:var(--mute)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;font-weight:700;text-decoration:none;border:2px solid var(--ink)}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style><style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+nav img{height:44px;width:auto;border-radius:8px;display:block}
+nav a{text-decoration:none;font-weight:600;font-size:15px}
+</style>
+<link rel="stylesheet" href="theme.css">
+</head><body>
+<div style="background:#ffd84a;color:#101418;text-align:center;font-size:14px;font-weight:700;padding:8px 16px">Education only. Nothing on this site is a recommendation to buy or sell, or personal financial advice.</div>
+<nav><div class="wrap"><a href="index.html" style="display:block"><img src="logo.png" alt="Easy Invest NZ home"></a><b style="margin-right:auto"></b><a href="index.html#tools">Tools</a><a href="index.html#samples">Sample reports</a><a href="index.html#skill">Get the skill</a><a href="quiz.html">Quiz</a><a href="learn.html">Learn</a><a href="calculator.html">Calculator</a><a href="money-map.html">Money map</a><a href="about.html">About</a><a href="help.html">Help</a></div></nav><style>
+.mp{--acc:#1a7f45;--accs:light-dark(#e8f5ee,#16271d)}
+.mp[data-s="builder"]{--acc:#1f5fd6;--accs:light-dark(#eaf1fd,#172235)}
+.mp[data-s="picker"]{--acc:#6d35d8;--accs:light-dark(#f1ebfd,#221a35)}
+.mp[data-s="analyst"]{--acc:light-dark(#04153f,#9fb4ff);--accs:light-dark(#eef1f8,#1a2032)}
+.mp{padding:28px max(5vw,16px) 56px}
+.col{max-width:720px;margin:0 auto}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px;color:var(--mute)}
+.crumb a{font-weight:700;color:var(--ink);text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--accs);color:var(--acc);font-weight:800;font-size:13px;border-radius:999px;padding:3px 10px;letter-spacing:.02em;text-transform:uppercase}
+.dots{display:flex;gap:4px;margin:16px 0 22px;flex-wrap:wrap}
+.dots a{flex:1 1 0;min-width:10px;height:8px;border-radius:4px;background:var(--line);display:block}
+.dots a.done{background:var(--acc);opacity:.55}
+.dots a.cur{background:var(--acc);opacity:1;outline:2px solid var(--acc);outline-offset:2px}
+.mp h1{font-size:clamp(30px,5vw,44px);line-height:1.1;margin:6px 0 8px}
+.topic{font-size:18px;color:var(--mute);margin:0 0 6px;max-width:60ch}
+.meta{font-size:14px;color:var(--mute);margin-bottom:8px}
+.sec{margin-top:34px}
+.sec>h2{display:flex;align-items:center;gap:10px;font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:0 0 12px;font-weight:800}
+.sec>h2 span{width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:0}
+.mp[data-s="analyst"] .sec>h2 span{color:light-dark(#fff,#04153f)}
+.body{font-size:18px;line-height:1.7}
+.body p{max-width:none;margin:0 0 14px}
+.body ul,.body ol{margin:0 0 14px;padding-left:22px}
+.body li{margin:6px 0}
+.body .ana{background:var(--accs);border-left:4px solid var(--acc);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.body .note{font-size:14px;color:var(--mute)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:6px 0 16px}
+.body table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.45}
+.body th,.body td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.body th{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);border-bottom:2px solid var(--line)}
+.body td.n,.body th.n{white-space:nowrap}
+.try{background:var(--panel);border-radius:16px;padding:18px 20px}
+.try .body p:last-child{margin-bottom:0}
+.note-box{margin-top:14px}
+.note-box label{font-size:14px;font-weight:700;display:block;margin-bottom:6px}
+.note-box textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink);resize:vertical}
+.note-box small{color:var(--mute);font-size:13px}
+.calc{display:grid;gap:10px;margin-top:14px}
+.calc .row{display:flex;gap:10px;flex-wrap:wrap}
+.calc label{font-size:14px;font-weight:700;flex:1 1 140px}
+.calc input{display:block;width:100%;margin-top:4px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;background:var(--bg);color:var(--ink)}
+.calc .out{font-size:18px;font-weight:800}
+.q{border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:12px}
+.q p{font-weight:700;margin:0 0 10px;font-size:17px;max-width:none}
+.q .opts{display:grid;gap:8px}
+.q button{text-align:left;font:inherit;font-size:16px;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;cursor:pointer;min-height:48px;display:flex;align-items:center;gap:10px}
+.q button:hover:not(:disabled){border-color:var(--acc)}
+.q button:disabled{cursor:default}
+.q button.ok{border-color:#1a7f45;background:light-dark(#e8f5ee,#16271d)}
+.q button.no{border-color:#b3261e;background:light-dark(#fdecea,#2d1716)}
+.q button i{font-style:normal;font-weight:800;width:18px;flex:none}
+.q .why{font-size:15px;margin-top:10px;color:var(--mute)}
+.q .why b{color:var(--ink)}
+.result{border-radius:16px;padding:16px 18px;font-weight:700;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.result.pass{background:light-dark(#e8f5ee,#16271d)}
+.result.retry{background:var(--panel)}
+.result button{font:inherit;font-weight:700;border:2px solid var(--ink);background:none;color:var(--ink);border-radius:10px;padding:6px 14px;cursor:pointer}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px}
+.pn a{display:flex;flex-direction:column;gap:2px;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;min-height:64px;justify-content:center}
+.pn a small{font-size:13px;color:var(--mute);font-weight:700}
+.pn a b{font-size:16px}
+.pn a.next{background:var(--acc);border-color:var(--acc);color:#fff;text-align:right}
+.mp[data-s="analyst"] .pn a.next{color:light-dark(#fff,#04153f)}
+.pn a.next small{color:inherit;opacity:.85}
+.pn a.off{visibility:hidden}
+.all{margin-top:22px;text-align:center}
+.all button{font:inherit;font-weight:700;background:none;border:0;color:var(--ink);text-decoration:underline;cursor:pointer;padding:8px}
+.list{display:none;margin-top:10px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.list.open{display:block}
+.list a{display:flex;gap:12px;align-items:center;padding:10px 14px;text-decoration:none;border-bottom:1px solid var(--line);font-size:15px}
+.list a:last-child{border-bottom:0}
+.list a .id{font-weight:800;font-size:12px;background:var(--accs);color:var(--acc);border-radius:6px;padding:2px 7px;min-width:38px;text-align:center}
+.list a.cur{background:var(--panel);font-weight:700}
+.list a .tick{margin-left:auto;color:var(--acc);font-weight:800}
+.edu{font-size:13px;color:var(--mute);margin-top:26px;text-align:center}
+.miss{padding:60px 0;text-align:center}
+@media(max-width:560px){.pn{grid-template-columns:1fr}.pn a.next{order:-1;text-align:left}.body{font-size:17px}}
+</style>
+<main class="mp" id="mp" data-s="starter">
+ <div class="col" id="col"><p class="miss mute">Loading the module…</p></div>
+</main>
+<script>
+(function(){
+var STAGES=[['S','starter','Starter',1],['B','builder','Builder',2],['P','picker','Stock picker',3],['A','analyst','Analyst',4]];
+var q=new URLSearchParams(location.search),id=(q.get('m')||'S1').toUpperCase().replace(/[^A-Z0-9]/g,'');
+var st=STAGES.filter(function(s){return id.charAt(0)===s[0]})[0]||STAGES[0];
+var col=document.getElementById('col'),mp=document.getElementById('mp');mp.dataset.s=st[1];
+function get(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}}
+function put(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var done=get('ei_mods',{});
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function money(v){return '$'+Math.round(v).toLocaleString('en-NZ')}
+fetch('modules/'+st[1]+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+ var mods=d.mods,i=mods.findIndex(function(m){return m.id===id});
+ if(i<0){i=0;id=mods[0].id}
+ var m=mods[i],prev=mods[i-1],next=mods[i+1];
+ document.title=m.id+' '+m.t+' · Easy Invest NZ';
+ var dots=mods.map(function(x,k){return '<a href="module.html?m='+x.id+'" class="'+(k===i?'cur':done[x.id]?'done':'')+'" aria-label="'+x.id+' '+esc(x.t)+(done[x.id]?' (done)':'')+'"'+(k===i?' aria-current="page"':'')+'></a>'}).join('');
+ var calc='';
+ if(m.calc==='rule72')calc='<div class="calc"><div class="row"><label>Yearly return (%)<input type="number" id="c1" value="6" min="1" max="40" step="0.5" inputmode="decimal"></label></div><div class="out" id="co" aria-live="polite"></div></div>';
+ if(m.calc==='emergency')calc='<div class="calc"><div class="row"><label>Essential costs a month ($)<input type="number" id="c1" value="3100" min="0" step="50" inputmode="decimal"></label><label>Months<input type="number" id="c2" value="3" min="1" max="12" step="1" inputmode="numeric"></label></div><div class="out" id="co" aria-live="polite"></div></div>';
+ var nk='ei_note_'+m.id,note=get(nk,'');
+ var h='<div class="crumb"><a href="learn.html#stage'+st[3]+'">← All '+st[2]+' modules</a></div>'
+ +'<div class="dots" aria-label="Progress through this stage">'+dots+'</div>'
+ +'<span class="pill">Stage '+st[3]+' · '+st[2]+' · '+m.id+'</span>'
+ +'<h1>'+esc(m.t)+'</h1><p class="topic">'+esc(m.topic)+'</p>'
+ +'<div class="meta">Module '+(i+1)+' of '+mods.length+' · about '+m.min+' minutes'+(done[m.id]?' · <b style="color:var(--acc)">Completed ✓</b>':'')+'</div>'
+ +'<section class="sec"><h2><span>1</span>Lesson</h2><div class="body">'+m.lesson+'</div></section>'
+ +'<section class="sec"><h2><span>2</span>Example</h2><div class="body">'+m.example+'</div></section>'
+ +'<section class="sec"><h2><span>3</span>Try it</h2><div class="try"><div class="body">'+m['try']+'</div>'+calc
+ +'<div class="note-box"><label for="nt">Your answer (optional)</label><textarea id="nt" placeholder="Jot your answer here">'+esc(note)+'</textarea><small>Saved on this device only. Nothing is sent anywhere.</small></div></div></section>'
+ +'<section class="sec"><h2><span>4</span>Check</h2><p class="mute" style="font-size:15px">Answer all three. Get 2 right to complete the module.</p><div id="qz"></div><div id="res" aria-live="polite"></div></section>'
+ +'<nav class="pn" aria-label="Module navigation">'
+ +(prev?'<a href="module.html?m='+prev.id+'"><small>← Previous · '+prev.id+'</small><b>'+esc(prev.t)+'</b></a>':'<a class="off" aria-hidden="true" tabindex="-1"></a>')
+ +(next?'<a class="next" href="module.html?m='+next.id+'"><small>Next · '+next.id+' →</small><b>'+esc(next.t)+'</b></a>':'<a class="next" href="quiz.html"><small>End of the '+st[2]+' stage →</small><b>Retake the quiz to see your stage</b></a>')
+ +'</nav>'
+ +'<div class="all"><button type="button" id="tg" aria-expanded="false">Show all '+mods.length+' '+st[2]+' modules</button><div class="list" id="ls">'
+ +mods.map(function(x,k){return '<a href="module.html?m='+x.id+'" class="'+(k===i?'cur':'')+'"><span class="id">'+x.id+'</span><span>'+esc(x.t)+'</span>'+(done[x.id]?'<span class="tick" aria-label="done">✓</span>':'')+'</a>'}).join('')+'</div></div>'
+ +'<p class="edu">General education, not financial advice. Examples are for learning, not recommendations.</p>';
+ col.innerHTML=h;
+ var nt=document.getElementById('nt');nt.addEventListener('input',function(){put(nk,nt.value)});
+ var tg=document.getElementById('tg'),ls=document.getElementById('ls');tg.onclick=function(){var o=ls.classList.toggle('open');tg.setAttribute('aria-expanded',o);tg.textContent=(o?'Hide':'Show all '+mods.length+' '+st[2])+' modules'};
+ if(m.calc){var c1=document.getElementById('c1'),c2=document.getElementById('c2'),co=document.getElementById('co');
+  var run=function(){var a=parseFloat(c1.value);if(m.calc==='rule72'){co.textContent=a>0?'About '+(72/a).toFixed(1)+' years to double at '+a+'% a year':'Enter a yearly return'}else{var n=parseFloat(c2.value)||3;co.textContent=a>=0?'Emergency fund target: '+money(a*n)+' ('+n+' months)':'Enter your monthly costs'}};
+  c1.oninput=run;if(c2)c2.oninput=run;run()}
+ var qz=document.getElementById('qz'),ans={},L=['A','B','C'];
+ qz.innerHTML=m.check.map(function(x,k){return '<div class="q" data-k="'+k+'"><p>'+(k+1)+'. '+x.q+'</p><div class="opts">'+x.o.map(function(o,j){return '<button type="button" data-j="'+j+'"><i>'+L[j]+'</i><span>'+o+'</span></button>'}).join('')+'</div><div class="why" hidden></div></div>'}).join('');
+ qz.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var box=b.closest('.q'),k=+box.dataset.k,j=+b.dataset.j,x=m.check[k];if(k in ans)return;ans[k]=j===x.a;
+  box.querySelectorAll('button').forEach(function(bt){bt.disabled=true;var jj=+bt.dataset.j;if(jj===x.a){bt.classList.add('ok');bt.querySelector('i').textContent='✓'}else if(jj===j){bt.classList.add('no');bt.querySelector('i').textContent='✕'}});
+  var w=box.querySelector('.why');w.hidden=false;w.innerHTML='<b>'+(ans[k]?'Right.':'Not quite.')+'</b> '+x.w;
+  if(Object.keys(ans).length===3){var sc=Object.keys(ans).filter(function(z){return ans[z]}).length,r=document.getElementById('res');
+   if(sc>=2){done[m.id]=1;put('ei_mods',done);r.innerHTML='<div class="result pass">✓ '+sc+' of 3. Module complete.'+(next?' <a href="module.html?m='+next.id+'">Go to '+next.id+' →</a>':' You\u2019ve finished the stage. <a href="quiz.html">Retake the quiz →</a>')+'</div>';
+    var dd=col.querySelectorAll('.dots a')[i];if(dd)dd.className='cur'}
+   else r.innerHTML='<div class="result retry">'+sc+' of 3. Have another look at the lesson, then try again. <button type="button" id="rt">Try again</button></div>';
+   var rt=document.getElementById('rt');if(rt)rt.onclick=function(){ans={};r.innerHTML='';qz.querySelectorAll('.q').forEach(function(bx){bx.querySelector('.why').hidden=true;bx.querySelectorAll('button').forEach(function(bt){bt.disabled=false;bt.className='';bt.querySelector('i').textContent=L[+bt.dataset.j]})});qz.scrollIntoView({behavior:'smooth',block:'start'})}}
+ });
+}).catch(function(){col.innerHTML='<div class="miss"><h1>Module not found</h1><p class="mute">That module couldn\u2019t load. <a href="learn.html">Go to all modules</a>.</p></div>'});
+})();
+</script>
+<footer class="band" style="padding-block:24px;border-top:1px solid var(--line)"><div class="wrap mute" style="font-size:14px">© 2026 Easy Invest NZ · General education, not financial advice. · <a href="privacy.html">Privacy &amp; disclaimer</a></div></footer>
+<script data-goatcounter="https://easyinvestnz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="theme.js"></script>
+</body></html>
