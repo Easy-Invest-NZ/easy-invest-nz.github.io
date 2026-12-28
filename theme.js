@@ -1,4 +1,4 @@
-/* Easy Invest NZ: gentle scroll motion (bars fill, numbers count up, cards fade in) */
+/* Easy Invest NZ: gentle scroll motion (bars fill, cards fade in) */
 (function(){
   if(!('IntersectionObserver' in window))return;
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -14,7 +14,6 @@
     requestAnimationFrame(step)}
   function init(){
     document.querySelectorAll('.bar i u, .bars i u').forEach(function(u){var w=u.style.width;if(!w)return;u.dataset.w=w;u.style.transition='none';u.style.width='0';void u.offsetWidth;u.style.transition='width 1s cubic-bezier(.2,.7,.2,1)';io.observe(u)});
-    document.querySelectorAll('.stats b').forEach(function(b){var m=b.textContent.match(/^(\D*)(\d+)(.*)$/);if(!m||+m[2]===0)return;b.dataset.pre=m[1];b.dataset.to=m[2];b.dataset.suf=m[3];b.textContent=m[1]+'0'+m[3];io.observe(b)});
     document.querySelectorAll('.sc, .journey .st, #tools .row, .smp > a, .prin > div, .mods .mod, .feat li').forEach(function(el){el.classList.add('rv');io.observe(el)});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();

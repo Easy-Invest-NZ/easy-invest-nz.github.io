@@ -81,3 +81,11 @@ body .smp>a{border-top:4px solid var(--navy)}
 .stabs button[data-t="b9"][aria-selected="true"]{background:var(--s2);border-color:var(--s2)}
 .stabs button[data-t="p6"][aria-selected="true"]{background:var(--s3);border-color:var(--s3)}
 .stabs button[data-t="a1"][aria-selected="true"]{background:var(--s4);border-color:var(--s4);color:var(--yel)}
+
+/* Phones: keep the page menu on one swipeable row instead of three wrapped rows */
+@media(max-width:700px){
+nav>.wrap:not(:has(.links)){flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:14px}
+nav>.wrap:not(:has(.links))::-webkit-scrollbar{display:none}
+nav>.wrap:not(:has(.links))>a{white-space:nowrap;flex:none}
+nav>.wrap:not(:has(.links))>b{display:none}
+}
