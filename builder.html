@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Easy Invest report builder</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<meta name="description" content="Put in your own forecast for a company and see the yearly return it gives and the prices to start buying. Free, no sign-up.">
+<meta name="description" content="Put in your own forecast for a company and see the yearly return it gives and how much has to go right. Free, no sign-up.">
 <link rel="canonical" href="https://easyinvestnz.co.nz/builder.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Easy Invest NZ">
 <meta property="og:title" content="Report builder · Easy Invest NZ">
-<meta property="og:description" content="Put in your own forecast for a company and see the yearly return it gives and the prices to start buying. Free, no sign-up.">
+<meta property="og:description" content="Put in your own forecast for a company and see the yearly return it gives and how much has to go right. Free, no sign-up.">
 <meta property="og:url" content="https://easyinvestnz.co.nz/builder.html">
 <meta property="og:image" content="https://easyinvestnz.co.nz/logo.png">
 <meta property="og:image:width" content="1010">
@@ -18,10 +18,10 @@
 <meta property="og:image:alt" content="Easy Invest NZ logo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Report builder · Easy Invest NZ">
-<meta name="twitter:description" content="Put in your own forecast for a company and see the yearly return it gives and the prices to start buying. Free, no sign-up.">
+<meta name="twitter:description" content="Put in your own forecast for a company and see the yearly return it gives and how much has to go right. Free, no sign-up.">
 <meta name="twitter:image" content="https://easyinvestnz.co.nz/logo.png">
 
-<meta name="claude:search" content="An interactive share valuation calculator where you enter your own forecast for a company: revenue, profit margin, share buybacks or dilution, exit P/E and dividend. It instantly shows the implied value, yearly return, a hurdle label, the prices that give 12%, 15% and 20% a year, reality checks and a sensitivity grid. Clean white page with a yellow key-figure panel. Also known as a DIY stock valuation model, a what-if return calculator or an investment thesis builder.">
+<meta name="claude:search" content="An interactive share valuation calculator where you enter your own forecast for a company: revenue, profit margin, share buybacks or dilution, exit P/E and dividend. It instantly shows the implied value, yearly return, a hurdle label, reality checks and a sensitivity grid. Clean white page with a yellow key-figure panel. Also known as a DIY stock valuation model, a what-if return calculator or an investment thesis builder.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -99,6 +99,7 @@ input,select{display:block;width:100%;font:500 16px Manrope,sans-serif;min-heigh
     <div style="display:flex;gap:8px"><input id="paste" placeholder="EI1;name=…;price=…" aria-label="Builder numbers from Claude"><button type="button" id="fillIt">Fill in</button></div>
     <p class="hint" id="pmsg"></p>
    </fieldset>
+   <div class="first" style="border-left:4px solid var(--yel,#ffd84a);background:var(--panel);border-radius:8px;padding:10px 14px;margin:0 0 14px;font-size:15px"><b>New to this? Change these two first.</b> <b>Revenue growth</b> (how fast sales grow each year) and <b>Exit P/E</b> (how many dollars investors pay for each $1 of yearly profit in the forecast year) move the answer the most. Leave the rest as they are to start. Turn on the <b>Learn mode</b> switch (bottom right) for plain-English help as you go.</div>
    <fieldset><legend>Company and price</legend>
     <div class="row">
      <div><label for="name">Company or ticker</label><input id="name" value="Sample Co"></div>
@@ -109,8 +110,8 @@ input,select{display:block;width:100%;font:500 16px Manrope,sans-serif;min-heigh
    </fieldset>
    <fieldset><legend>Where the business is now</legend>
     <div class="row">
-     <div><label for="rev0">Latest yearly revenue (millions)</label><input id="rev0" type="number" step="any" inputmode="decimal" value="20000"></div>
-     <div><label for="ni0">Latest yearly net income (millions)</label><input id="ni0" type="number" step="any" inputmode="decimal" value="3000"></div>
+     <div><label for="rev0">Latest yearly revenue (millions)</label><span class="def"><b>Revenue:</b> all the money the company takes in from sales in a year, before any costs.</span><input id="rev0" type="number" step="any" inputmode="decimal" value="20000"></div>
+     <div><label for="ni0">Latest yearly profit after tax (net income, millions)</label><input id="ni0" type="number" step="any" inputmode="decimal" value="3000"></div>
      <div><label for="y0">Which year is that?</label><input id="y0" type="number" step="1" inputmode="numeric" value="2026"></div>
      <div><label for="H">Forecast year</label><input id="H" type="number" step="1" inputmode="numeric" value="2029"></div>
     </div>
@@ -120,21 +121,22 @@ input,select{display:block;width:100%;font:500 16px Manrope,sans-serif;min-heigh
      <div><label for="g">Revenue growth a year (%)</label><input id="g" type="number" step="any" inputmode="decimal" value="12"><div class="hint">How fast sales grow.</div></div>
      <div id="ngBox"><label for="ng">Net income growth a year (%)</label><input id="ng" type="number" step="any" inputmode="decimal" value="14"><div class="hint">How fast profit grows. Faster than revenue means margins rise.</div></div>
      <div id="mBox" hidden><label for="m">Net margin in the forecast year (%)</label><input id="m" type="number" step="any" inputmode="decimal" value="17"><div class="hint">This company isn't profitable yet, so growth from today's profit doesn't work. Set the margin you expect instead.</div></div>
-     <div><label for="s">Share count change a year (%)</label><input id="s" type="number" step="any" inputmode="decimal" value="-1.5"><div class="hint">Negative = buybacks. Positive = dilution.</div></div>
-     <div><label for="dy">Dividend yield (%)</label><input id="dy" type="number" step="any" inputmode="decimal" value="1"></div>
+     <div><label for="s">Change in number of shares a year (%)</label><input id="s" type="number" step="any" inputmode="decimal" value="-1.5"><div class="hint">Negative = buybacks. Positive = dilution.</div><span class="def"><b>Buybacks:</b> the company buys back its own shares, so each share left owns a bigger slice of the profit. <b>Dilution:</b> the company issues new shares (often to pay staff), so each share owns a smaller slice.</span></div>
+     <div><label for="dy">Dividend yield (%)</label><span class="def"><b>Dividend yield:</b> the cash the company pays you each year as a share of the price. 2% on a $50 share is $1 a year.</span><input id="dy" type="number" step="any" inputmode="decimal" value="1"></div>
     </div>
     <p class="hint" id="impl" style="margin-top:8px"></p>
     <input id="revH" type="hidden" value="">
    </fieldset>
    <fieldset><legend>What the market pays then</legend>
     <div class="row">
-     <div><label for="pe">Exit P/E</label><input id="pe" type="number" step="any" inputmode="decimal" value="22"></div>
+     <div><label for="pe">Exit P/E <span class="mute" style="font-weight:500">(price ÷ profit per share)</span></label><input id="pe" type="number" step="any" inputmode="decimal" value="22"></div>
      <div><label for="pl">Peer margin range (%)</label><div style="display:flex;gap:6px"><input id="pl" type="number" step="any" inputmode="decimal" value="12" aria-label="Peer margin low"><input id="ph" type="number" step="any" inputmode="decimal" value="20" aria-label="Peer margin high"></div><div class="hint">Mature, profitable peers. Optional.</div></div>
     </div>
     <div class="helper">
      <b>Help me pick a P/E.</b> Expected profit growth a year <i>after</i> the forecast year:
      <div style="display:flex;gap:8px;align-items:end;margin-top:6px"><div style="flex:1"><label for="pg" class="mute">Growth after (%)</label><input id="pg" type="number" step="any" inputmode="decimal" value="12"></div><button type="button" id="usePe">Use <span id="sugPe">—</span>×</button></div>
      <div class="hint">From the Easy Invest growth table: about 7× for no growth, 15–20× for 10–15%, 25–30× for 20–25%.</div>
+     <span class="def"><b>P/E (price to earnings):</b> the share price divided by one year's profit per share. A P/E of 20 means you pay $20 for every $1 of yearly profit. Companies expected to grow fast usually get a higher P/E. <b>Exit P/E</b> is the P/E you think investors will pay in the forecast year.</span>
     </div>
    </fieldset>
    <fieldset><legend>Saved scenarios</legend>
@@ -166,22 +168,21 @@ input,select{display:block;width:100%;font:500 16px Manrope,sans-serif;min-heigh
    </style>
    <p class="eduline" style="margin:0 0 12px;padding:8px 12px;border-left:4px solid #F4B742;background:rgba(244,183,66,.14);font-weight:700;font-size:15px">For educational purposes only. Not financial advice.</p>
    <div class="key">
-    <div style="font-weight:700">Yearly return if you buy today, on your numbers</div>
+    <div style="font-weight:700">Yearly return from today's price, on your numbers</div>
     <div class="big" id="ret">—</div>
     <div class="rate" id="rating">—</div>
     <div class="kf">
      <div><b id="val">—</b><span>Value per share, end of <span class="yH">2029</span></span></div>
      <div><b id="eps">—</b><span>Earnings per share, <span class="yH">2029</span></span></div>
      <div><b id="ni">—</b><span>Net income, <span class="yH">2029</span></span></div>
-     <div><b id="zone">—</b><span>Where today's price sits</span></div>
+     <div><b id="zone">—</b><span>Your value vs today's price</span></div>
     </div>
    </div>
 
-   <div class="ladder"><h2>Price for each yearly return</h2>
-    <div id="lad"></div>
-    <p class="hint">Prices that would earn 12%, 15% and 20% a year on your value, including the dividend.</p>
+   <div class="ladder" hidden><div id="lad"></div>
    </div>
 
+   <span class="def"><b>Value per share:</b> your forecast profit per share in the forecast year times your exit P/E. <b>Earnings per share (EPS):</b> the company's yearly profit divided by its number of shares. <b>Net income:</b> profit after all costs and tax. <b>Your value vs today's price:</b> how far your value is above or below what the share costs now.</span>
    <div class="chk"><h2>Reality checks</h2><ul id="checks"></ul></div>
 
    <div class="chk"><h2>What you need to believe</h2><p id="need"></p></div>
@@ -280,10 +281,10 @@ function draw(){
  else{$('ret').textContent=pct(c.ret);$('rating').textContent=touched?rateOf(c.ret)[0]:'Change any number to see how your forecast compares with the 12% hurdle';}
  $('impl').textContent=prof&&isFinite(c.mm)?`On your numbers: revenue ${mil(c.revH)} and net income ${mil(c.ni)} in ${o.H}, a net margin of ${pct(c.mm)} (today ${pct(o.ni0/o.rev0)}).`:'';
  const p=o.price,[a,b,d]=c.lad;
- $('zone').textContent=!(c.val>0)||!touched?'—':p<=d?'Below the 20% price':p<=b?'Between the 15% and 20% prices':p<=a?'Between the 12% and 15% prices':'Above the 12% price';
- const rows=[['Today\'s price',p,1],['Price for 12% a year',a],['Price for 15% a year',b],['Price for 20% a year',d],['Your value',c.val]];
+ $('zone').textContent=!(c.val>0)||!(p>0)?'—':(c.val>=p?'+':'−')+Math.abs(Math.round((c.val/p-1)*100))+'%';
+ const rows=[];
  const mx=Math.max(...rows.map(r=>r[1]).filter(isFinite),1);
- $('lad').innerHTML=rows.map(([l,v,now])=>`<div class="lrow${now?' now':''}"><span>${l}</span><div class="bar"><i style="width:${isFinite(v)&&v>0?Math.min(v/mx*100,100):0}%"></i></div><b style="text-align:end">${money(v)}</b></div>`).join('');
+ if(rows.length)$('lad').innerHTML=rows.map(([l,v,now])=>`<div class="lrow${now?' now':''}"><span>${l}</span><div class="bar"><i style="width:${isFinite(v)&&v>0?Math.min(v/mx*100,100):0}%"></i></div><b style="text-align:end">${money(v)}</b></div>`).join('');
  const ck=[],m0=o.ni0/o.rev0,cg=c.n>0?Math.pow(c.revH/o.rev0,1/c.n)-1:0;
  if(cg>.45)ck.push(['no',`Revenue growth of ${pct(cg)} a year is very rare: only about 1.5% of companies sustain over 45% a year for three years.`]);
  else if(cg>.25)ck.push(['wa',`Revenue growth of ${pct(cg)} a year is fast. Few large companies keep that up for long.`]);
@@ -300,12 +301,13 @@ function draw(){
  $('need').textContent=o.ni0>0?`To earn 12% a year from ${money(p)} at a ${o.pe.toFixed(1)}× exit P/E, net income needs to reach about ${mil(reqNI)} in ${o.H}: ${pct(reqG)} growth a year, against your ${pct(o.ng)}.`:`To earn 12% a year from ${money(p)} at a ${o.pe.toFixed(1)}× exit P/E, net income needs to reach about ${mil(reqNI)} in ${o.H}, against your ${mil(c.ni)}.`;
  const ps=[.75,.9,1,1.1,1.25],ds=[-.04,-.02,0,.02,.04],key=prof?'ng':'m';
  $('sens').innerHTML=`<tr><th>${prof?'Profit growth':'Margin'} \\ P/E</th>`+ps.map(f=>`<th>${(o.pe*f).toFixed(1)}×</th>`).join('')+'</tr>'+ds.map(dd=>'<tr><th>'+pct(o[key]+dd)+'</th>'+ps.map(f=>{const r=calc({...o,[key]:o[key]+dd,pe:o.pe*f}).ret,k=isFinite(r)?rateOf(r)[1]:'A';return`<td class="${k}${!dd&&f===1?' me':''}">${isFinite(r)?pct(r):'n/a'}</td>`}).join('')+'</tr>').join('');
- window._sum=`${o.name}: Easy Invest report builder (my numbers)\nFor educational purposes only. Not financial advice.\nPrice ${money(p)} · forecast year ${o.H}\nRevenue ${mil(c.revH)} (${pct(o.g)} a year) · net income ${mil(c.ni)} · margin ${pct(c.mm)}\nShares ${pct(o.s)} a year · EPS ${money(c.eps)} · exit P/E ${o.pe.toFixed(1)}×\nValue ${money(c.val)} · return ${pct(c.ret)} a year · ${$('rating').textContent}\nPrice for 12% a year ${money(a)} · for 15% ${money(b)} · for 20% ${money(d)}\nMy assumptions, not advice.`;
+ window._sum=`${o.name}: Easy Invest report builder (my numbers)\nFor educational purposes only. Not financial advice.\nPrice ${money(p)} · forecast year ${o.H}\nRevenue ${mil(c.revH)} (${pct(o.g)} a year) · net income ${mil(c.ni)} · margin ${pct(c.mm)}\nShares ${pct(o.s)} a year · EPS ${money(c.eps)} · exit P/E ${o.pe.toFixed(1)}×\nValue ${money(c.val)} · return ${pct(c.ret)} a year · ${$('rating').textContent}\nMy assumptions, not advice.`;
 }
 function setMode(x){mode='g';draw();}
 function fill(o){o={...o};const n=(+o.H||0)-(+o.y0||0),ni0=+o.ni0,rev0=+o.rev0,g=+o.g/100,m=+o.m/100;
  if((o.ng===undefined||o.ng==='')&&ni0>0&&rev0>0&&isFinite(g)&&isFinite(m)&&m>0&&n>0)o.ng=+((Math.pow(rev0*Math.pow(1+g,n)*m/ni0,1/n)-1)*100).toFixed(1);
- ids.forEach(i=>{if(o[i]!==undefined)$(i).value=o[i]});touched=false;setMode('g');}
+ const tidy=(x,id)=>{const n=Number(x);if(String(x).trim()===''||!isFinite(n))return x;return String(id==='price'?Math.round(n*100)/100:Math.abs(n)>=100?Math.round(n):Math.round(n*100)/100)};
+ ids.forEach(i=>{if(o[i]!==undefined)$(i).value=$(i).type==='number'?tidy(o[i],i):o[i]});touched=false;setMode('g');}
 window.eiLibLoaded=()=>{touched=true;draw();};
 const KEY='ei-builder-v1';
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}};
@@ -352,13 +354,11 @@ $('pdf').onclick=async()=>{const b=$('pdf');const o=read();if(![o.price,o.shares
  b.disabled=true;b.textContent='Making PDF…';try{const c=calc(o),p=o.price;
  const d=EIPDF.create({title:`${o.name} - my numbers`,footer:'Easy Invest NZ · @easyinvestnz · easyinvestnz.co.nz · Education only, not financial advice'});
  EIPDF.header(d,o.name||'My company','Your numbers report · built on your own forecast with the Easy Invest report builder',new Date().toLocaleDateString('en-NZ',{day:'numeric',month:'long',year:'numeric'}));
- d.stats([['Yearly return',$('ret').textContent],['Value per share',money(c.val)],['Price today',money(p)],['Against the 12% hurdle',touched?$('rating').textContent:'-'],['Price zone',$('zone').textContent],['Forecast year',String(o.H)]],{cols:3});
+ d.stats([['Yearly return',$('ret').textContent],['Value per share',money(c.val)],['Price today',money(p)],['Against the 12% hurdle',touched?$('rating').textContent:'-'],['Value vs price',$('zone').textContent],['Forecast year',String(o.H)]],{cols:3});
  d.heading('Your forecast');
  d.table(['Input','Your number'],[['Revenue now ('+o.y0+')',mil(o.rev0)],['Revenue growth a year',pct(o.g)],[c.prof?'Net income growth a year':'Net margin in '+o.H,c.prof?pct(o.ng):pct(o.m)],['Share count change a year',pct(o.s)],['Dividend yield',pct(o.dy)],['Exit P/E',o.pe.toFixed(1)+'x'],['Growth after '+o.H+' (for the P/E)',pct(o.pg)]],{widths:[300,211]});
  d.heading('What it adds up to in '+o.H);
  d.table(['Measure','Result'],[['Revenue',mil(c.revH)],['Net income',mil(c.ni)],['Net margin',pct(c.mm)],['Earnings per share',money(c.eps)],['Value per share',money(c.val)]],{widths:[300,211]});
- d.heading('Buying prices on your numbers');
- d.table(['Price','Per share'],[['Today',money(p)],['Price for 12% a year',money(c.lad[0])],['Price for 15% a year',money(c.lad[1])],['Price for 20% a year)',money(c.lad[2])]],{widths:[300,211]});
  const ck=[...document.querySelectorAll('#checks li')].map(x=>x.textContent);if(ck.length){d.heading('Reality checks');d.bullets(ck)}
  if($('need').textContent){d.box($('need').textContent,{title:'What you need to believe'})}
  const rows=[...document.querySelectorAll('#sens tr')].map(tr=>[...tr.children].map(td=>td.textContent));
