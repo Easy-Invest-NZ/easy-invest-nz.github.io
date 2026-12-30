@@ -49,7 +49,9 @@ input{display:block;width:100%;font:500 16px Manrope,sans-serif;min-height:44px;
  <div class="wrap">
   <p style="margin:0 0 10px"><a href="./" style="color:inherit;font-weight:700">← Easy Invest NZ</a></p>
   <h1>Easy Invest stock comparer</h1>
-  <p class="hint" style="font-size:15px;max-width:72ch">Every metric side by side, the best on each row highlighted, and what many stocks typically trade at, so you can see if a number is cheap, normal or rich. General education, not advice.</p>
+  <p class="hint" style="font-size:15px;max-width:72ch">Every metric side by side, the best on each row marked, and what many stocks typically trade at, so you can see if a number is cheap, normal or rich. General education, not advice.</p>
+  <p class="hint" style="font-size:15px;max-width:72ch;margin-top:8px"><b>Quick words:</b> <b>margin</b> = cents of profit kept from each dollar of sales. <b>Return on equity (ROE)</b> = yearly profit as a share of the money owners have in the business. <b>Net cash</b> = cash minus debt (negative means more debt than cash). <b>Buybacks</b> = the company buying its own shares, so each remaining share owns more. <b>P/E</b> = price ÷ yearly profit per share.</p>
+  <p class="hint" style="font-size:15px;max-width:72ch;margin-top:8px"><b>Compare like with like.</b> Banks and insurers carry customer money as debt, so their net cash and margins aren't comparable with other companies. Companies still losing money have no P/E.</p>
  </div>
 </header>
 
@@ -147,7 +149,7 @@ function draw(){document.dispatchEvent(new Event('ei-draw'));
   shown.forEach(([k,l,note,u,dir,lo,hi,txt])=>{
    let best=-1;if(dir&&n>1){const ok=S.map((s,i)=>[s[k],i]).filter(([v])=>isFinite(v)&&!((k==='pe'||k==='fpe'||k==='pfcf'||k==='peg')&&v<=0));if(ok.length>1)best=ok.reduce((a,b)=>dir*b[0]>dir*a[0]?b:a)[1];}
    if(best>=0)lead[k]=best;
-   h+=`<tr><td class="lbl">${l}${note?'<small>'+note+'</small>':''}</td>`+S.map((s,i)=>`<td class="${i===best?'best':''}">${fmt(s[k],u,s)}${tag(s[k],dir,lo,hi)}</td>`).join('')+`<td class="bench">${txt||''}</td></tr>`;});});
+   h+=`<tr><td class="lbl">${l}${note?'<small>'+note+'</small>':''}</td>`+S.map((s,i)=>`<td class="${i===best?'best':''}">${fmt(s[k],u,s)}${i===best?'<small style="display:block;font-weight:800">Best on this row</small>':''}${tag(s[k],dir,lo,hi)}</td>`).join('')+`<td class="bench">${txt||''}</td></tr>`;});});
  $('grid').innerHTML=h+'</tbody>';
  const nm=k=>lead[k]!==undefined?esc(S[lead[k]].ticker):'—';
  const cheap=lead.peg!==undefined?'peg':'fpe';
