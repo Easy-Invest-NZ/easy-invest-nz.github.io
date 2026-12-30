@@ -18,3 +18,18 @@
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
+
+/* Easy Invest NZ: Learn mode switch on every page that has plain-English notes */
+(function(){
+  function init(){
+    if(document.getElementById('lmt'))return;            // home page has its own switch
+    if(!document.querySelector('.def'))return;
+    var b=document.createElement('button');b.type='button';b.className='lmt-float';b.id='lmt';
+    b.title='Explain investing terms in plain English';b.innerHTML='<i aria-hidden="true"></i>Learn mode';
+    function set(on){document.body.classList.toggle('learn',on);b.setAttribute('aria-pressed',on?'true':'false');try{localStorage.setItem('ei_learn',on?'1':'0')}catch(e){}}
+    var on=false;try{on=localStorage.getItem('ei_learn')==='1'}catch(e){}
+    set(on);b.onclick=function(){set(b.getAttribute('aria-pressed')!=='true')};
+    document.body.appendChild(b);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
