@@ -65,14 +65,14 @@
    ['inflation',null,'Prices rising over time, so each dollar buys a little less.'],
    ['portfolio',null,'All the investments you own, taken together.']
   ];
-  var SKIP='script,style,nav,footer,button,a,input,select,textarea,label,code,h1,table,.def,.lm,.lmt,.lmt-float,svg,[data-nolearn]';
+  var SKIP='script,style,nav,footer,button,a,input,select,textarea,label,code,h1,h2,h3,h4,h5,h6,summary,legend,table,.def,.lm,.lmt,.lmt-float,svg,[data-nolearn]';
   var used={},added=0,timer=null;
   function esc(s){return s.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')}
   function blockOf(n){var e=n.parentElement;while(e&&e!==document.body){var d=getComputedStyle(e).display;if(d!=='inline'&&d!=='inline-block'&&d!=='contents')return e;e=e.parentElement}return null}
   function annotate(){
     var root=document.querySelector('main')||document.body;
-    var have={};document.querySelectorAll('.def b').forEach(function(b){have[b.textContent.replace(/[:\s]+$/,'').toLowerCase()]=1});
-    var terms=[];G.forEach(function(g){[g[0],g[1]].forEach(function(w){if(w&&!have[w.toLowerCase()])terms.push([w,g[0],g[2]])})});
+    var have={};document.querySelectorAll('.def:not(.auto) b').forEach(function(b){var t=b.textContent.toLowerCase();t.split(/[(:]/)[0].split(/,| and /).forEach(function(x){x=x.trim();if(x)have[x]=1});(t.match(/\(([^)]+)\)/g)||[]).forEach(function(x){have[x.replace(/[()]/g,'').trim()]=1})});
+    var terms=[];G.forEach(function(g){if(have[g[0].toLowerCase()]||(g[1]&&have[g[1].toLowerCase()]))return;[g[0],g[1]].forEach(function(w){if(w)terms.push([w,g[0],g[2]])})});
     terms.sort(function(a,b){return b[0].length-a[0].length});
     var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){if(!n.nodeValue||n.nodeValue.trim().length<3)return NodeFilter.FILTER_REJECT;var p=n.parentElement;if(!p||p.closest(SKIP)||p.closest('[hidden]'))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT}});
     var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
@@ -85,7 +85,7 @@
         var start=m.index+m[1].length,end=start+m[2].length;
         var after=n.splitText(start);after.splitText(end-start);
         var span=document.createElement('span');span.className='lm';span.textContent=after.nodeValue;after.parentNode.replaceChild(span,after);
-        var blk=blockOf(span);var def=document.createElement('span');def.className='def auto';
+        var blk=blockOf(span);if(blk&&/^H[1-6]$/.test(blk.tagName)){span.replaceWith(document.createTextNode(span.textContent));continue}var def=document.createElement('span');def.className='def auto';
         var b=document.createElement('b');b.textContent=m[2].charAt(0).toUpperCase()+m[2].slice(1)+':';def.appendChild(b);def.appendChild(document.createTextNode(' '+w[2]));
         var pd=blk&&blk.parentElement?getComputedStyle(blk.parentElement).display:'';
         if(blk&&(/^(TD|TH|LI|SUMMARY|LEGEND|LABEL)$/.test(blk.tagName)||/flex|grid/.test(pd)))blk.appendChild(def);
